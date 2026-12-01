@@ -78,7 +78,8 @@
                                     <li>
                                         <span class="icon flaticon-phone-call"></span>
                                         <strong>Phone</strong>
-                                        <a href="tel:+254724404935">0724 404935</a>
+                                        <a href="tel:+254724404935">0724 404935</a><br>
+                                        <a href="tel:+254713888130">0713 888130</a>
                                     </li>
                                     <li>
                                         <span class="icon flaticon-email-1"></span>
