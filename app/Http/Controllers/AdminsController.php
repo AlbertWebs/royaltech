@@ -1030,7 +1030,10 @@ class AdminsController extends Controller
             }
 
 
-        if($request->stock == 'on'){
+        // The admin toggle component submits "1" when checked. Use Laravel's
+        // boolean conversion so checked and unchecked submissions are handled
+        // consistently across checkbox value formats.
+        if($request->boolean('stock')){
             $new_stock = "In Stock";
         }else{
             $new_stock = 'Out Of Stock';
