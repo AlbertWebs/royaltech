@@ -3154,6 +3154,32 @@
     transform: none !important;
 }
 
+/* Use a single underline in the sticky menu instead of the base bar plus underline. */
+.sticky-header .main-menu .navigation > li::before {
+    display: none !important;
+}
+
+.sticky-header .main-menu .navigation > li.dropdown > a::before {
+    display: block !important;
+    content: '' !important;
+    position: absolute !important;
+    right: auto !important;
+    bottom: 2px !important;
+    left: 50% !important;
+    width: 0;
+    height: 2px;
+    line-height: 1 !important;
+    background: linear-gradient(90deg, #4a90e2, #6bb6ff);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.sticky-header .main-menu .navigation > li.dropdown:hover > a::before,
+.sticky-header .main-menu .navigation > li.dropdown.current > a::before {
+    width: 60%;
+}
+
 /* Navigation dropdowns with a compact hire panel and a multi-column services panel. */
 .main-header .main-menu .navigation > li.hire-dropdown > ul,
 .sticky-header .main-menu .navigation > li.hire-dropdown > ul,
