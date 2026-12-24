@@ -1,70 +1,51 @@
+@php
+    $clientele = [
+        ['image' => 'iebc.jpg', 'name' => 'IEBC'],
+        ['image' => 'golf.png', 'name' => 'Muthaiga Golf Club'],
+        ['image' => 'gtbank-logo.jpeg', 'name' => 'GTBank'],
+        ['image' => '1_2QQEZmuXPiUUfAT1SI4KpA@2x.png', 'name' => '5X'],
+        ['image' => 'sapro.jpg', 'name' => 'Sapro'],
+        ['image' => 'dalberg.jpg', 'name' => 'Dalberg'],
+        ['image' => 'timcon.jpg', 'name' => 'Timcon Associates'],
+        ['image' => 'cic.jpg', 'name' => 'CIC'],
+        ['image' => 'xeon.jpg', 'name' => 'Xeon Technologies'],
+        ['image' => 'logo-prialto.jpg', 'name' => 'Prialto'],
+        ['image' => '1648019306229.jpg', 'name' => 'Client'],
+        ['image' => 'Dimension_Data_logo.jpg', 'name' => 'Dimension Data'],
+        ['image' => 'brightermonday.webp', 'name' => 'BrighterMonday'],
+        ['image' => 'mydawa.jpg', 'name' => 'My Dawa'],
+        ['image' => 'Ledrad.jpg', 'name' => 'Ledrad'],
+        ['image' => 'pula_color_logo-1.svg', 'name' => 'Pula'],
+        ['image' => 'SunCulture-1024x387-1-1.png', 'name' => 'SunCulture'],
+        ['image' => 'Siginon-Group-main.png', 'name' => 'Siginon Group'],
+        ['image' => 'Educate.png', 'name' => 'Educate'],
+        ['image' => 'loho_learning_logo.jpeg', 'name' => 'Loho Learning'],
+    ];
+    $clientRows = array_chunk($clientele, (int) ceil(count($clientele) / 2));
+@endphp
+
 <section class="clientele-section sponsors-section style-two">
     <div class="auto-container">
         <div class="sec-title centered">
             <div class="title">Our Clientele</div>
         </div>
 
-        <div class="clientele-grid">
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/iebc.jpg" alt="IEBC">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/golf.png" alt="Muthaiga Golf Club">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/gtbank-logo.jpeg" alt="GTBank">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/1_2QQEZmuXPiUUfAT1SI4KpA@2x.png" alt="5X">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/sapro.jpg" alt="Sapro">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/dalberg.jpg" alt="Dalberg">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/timcon.jpg" alt="Timcon Associates">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/cic.jpg" alt="CIC">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/xeon.jpg" alt="Xeon Technologies">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/logo-prialto.jpg" alt="Prialto">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/1648019306229.jpg" alt="Client">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/Dimension_Data_logo.jpg" alt="Dimension Data">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/brightermonday.webp" alt="BrighterMonday">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/mydawa.jpg" alt="My Dawa">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/Ledrad.jpg" alt="Ledrad">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/pula_color_logo-1.svg" alt="Pula">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/SunCulture-1024x387-1-1.png" alt="SunCulture">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/Siginon-Group-main.png" alt="Siginon Group">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/Educate.png" alt="Educate">
-            </div>
-            <div class="clientele-item">
-                <img src="{{url('/')}}/uploads/clients/loho_learning_logo.jpeg" alt="Loho Learning">
-            </div>
+        <div class="clientele-carousel" aria-label="Our clients">
+            @foreach ($clientRows as $rowIndex => $clients)
+                <div class="clientele-track-window">
+                    <div class="clientele-track {{ $rowIndex === 1 ? 'clientele-track-reverse' : '' }}">
+                        @foreach ([false, true] as $isDuplicate)
+                            <div class="clientele-track-group" @if ($isDuplicate) aria-hidden="true" @endif>
+                                @foreach ($clients as $client)
+                                    <div class="clientele-item">
+                                        <img src="{{ url('/') }}/uploads/clients/{{ $client['image'] }}" alt="{{ $isDuplicate ? '' : $client['name'] }}" @if ($isDuplicate) tabindex="-1" @endif>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endforeach
         </div>
     </div>
 </section>
