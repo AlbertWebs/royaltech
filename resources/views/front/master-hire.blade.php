@@ -63,7 +63,7 @@
 
 <body class="hidden-bar-wrapper">
 
-<div class="page-wrapper">
+<div class="page-wrapper laptops-for-hire-page">
 
     <!-- Preloader -->
     <div class="preloader"></div>
