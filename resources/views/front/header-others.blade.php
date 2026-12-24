@@ -24,14 +24,6 @@
     box-shadow: 0 2px 8px rgba(29, 51, 92, 0.1) !important;
 }
 
-.header-others-white-bg .main-menu .navigation > li.dropdown > a {
-    padding-right: 25px !important;
-}
-
-.header-others-white-bg .main-menu .navigation > li.dropdown > a:before {
-    color: #222222 !important;
-}
-
 .header-others-white-bg .outer-box .nav-btn {
     color: #222222 !important;
 }
