@@ -13,7 +13,7 @@
                 </div>
             </div> --}}
 
-            <div class="column counter-column col-lg-12 col-md-6 col-sm-12">
+            <div class="column counter-column col-12">
                 <div class="lower-section" style="background-color: #ffffff; color:#000000">
                     <h3>Benefits of Renting Laptops</h3>
                     <p style="background-color: #ffffff; color:#000000">
@@ -36,7 +36,7 @@
 
                     <p style="background-color: #ffffff; color:#000000"><strong>Try before you buy:</strong> If you're considering purchasing a laptop, hiring one first can be a great way to test it out and see if it's the right fit for you.</p>
 
-                    <p style="background-color: #ffffff; color:#000000"><strong>Overall, hiring a laptop offers a cost-effective, flexible, and convenient solution for accessing the technology you need, when you need it.</p>
+                    <p style="background-color: #ffffff; color:#000000"><strong>Overall, hiring a laptop offers a cost-effective, flexible, and convenient solution for accessing the technology you need, when you need it.</strong></p>
 
                     <div class="btn-box ">
                         <a href="{{url('/')}}/laptops-for-hire" class="theme-btn btn-style-three"><span class="txt"><span class="fa fa-laptop"></span> Request Laptop </span></a>

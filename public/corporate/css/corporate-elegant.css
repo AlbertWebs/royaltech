@@ -12,11 +12,6 @@
     background: #fff;
 }
 
-.leasing-container {
-    width: min(1460px, 92%);
-    margin-inline: auto;
-}
-
 .about-section.leasing-services-section .sec-title {
     margin-bottom: 64px;
     text-align: center;
@@ -2998,4 +2993,15 @@
         display: inline-flex !important;
         visibility: visible !important;
     }
+}
+
+/* Keep homepage content aligned while backgrounds span the viewport. */
+.homepage > section > .auto-container,
+.homepage > .sponsors-section > .banner-image,
+.homepage .main-footer.style-two > .auto-container,
+.homepage .main-footer.style-two .footer-bottom-content {
+    width: min(1460px, 92%);
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
 }

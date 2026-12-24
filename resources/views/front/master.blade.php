@@ -50,7 +50,7 @@
 
 <body class="hidden-bar-wrapper">
 
-<div class="page-wrapper">
+<div @class(['page-wrapper', 'homepage' => request()->is('/')])>
 
     <!-- Preloader -->
     <div class="preloader"></div>

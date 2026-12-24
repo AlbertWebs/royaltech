@@ -36,7 +36,7 @@
 
 <!-- About Section -->
 <section class="about-section leasing-services-section">
-    <div class="leasing-container">
+    <div class="auto-container">
         <!-- Sec Title -->
         <div class="sec-title">
             <div class="title">Laptop Leasing Services</div>
