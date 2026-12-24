@@ -2,13 +2,13 @@
     <li class="current"><a href="{{url('/')}}"><span class="fa fa-home"></span> Home</a>
 
     </li> 
-    <li><a href="{{url('/')}}/laptops-for-hire"><span class="fa fa-laptop"></span> Hire </a>
-        {{-- <ul>
-
-            <li><a download href="{{url('/')}}/uploads/Laptops-Hire-Brochure.pdf">Download Profile <span class="fa fa-download"></span></a></li>
-
-        </ul> --}}
-
+    <li class="dropdown"><a href="#"><span class="fa fa-laptop"></span> Hire</a>
+        <ul>
+            <li><a href="{{url('/')}}/laptops-for-hire">Laptops</a></li>
+            <li><a href="{{url('/')}}/tablets-for-hire">Tablets</a></li>
+            <li><a href="{{url('/')}}/macbook-for-hire">MacBooks</a></li>
+            <li><a href="{{url('/')}}/projectors-for-hire">Projectors</a></li>
+        </ul>
     </li>
     <li><a href="{{url('/')}}/e-commerce"><span class="fa fa-shopping-cart"></span>&nbsp; Shop Online</a>
         {{-- <ul>
