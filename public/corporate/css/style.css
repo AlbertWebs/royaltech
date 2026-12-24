@@ -837,6 +837,7 @@ img{
 	position:relative;
 }
 
+.banner-section-three .slide > .outer-container,
 .main-header .header-upper .outer-container{
 	position:relative;
 	padding: 0px 30px;

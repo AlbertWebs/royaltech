@@ -1,5 +1,5 @@
 <!--Header-Upper-->
-<div class="header-upper">
+<div class="header-upper home-header">
     <div class="outer-container clearfix">
 
         <div class="pull-left logo-box">

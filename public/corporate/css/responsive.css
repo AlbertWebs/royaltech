@@ -91,6 +91,7 @@
 		display:none;
 	}
 	
+	.banner-section-three .slide > .outer-container,
 	.main-header .header-upper .outer-container{
 		padding:0px 15px;
 	}
@@ -185,6 +186,10 @@
 }
 
 @media only screen and (max-width: 1023px){
+	.main-header .header-upper.home-header .logo-box{
+		text-align:left;
+	}
+
 	
 	.main-header .main-box .logo-box {
 		position:relative;
