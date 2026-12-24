@@ -88,17 +88,50 @@
             @endforeach
             </div>
             <p id="empty" hidden>No matching products. Try another category or search.</p>
+            <p id="catalog-count" role="status" hidden></p>
             <button id="more" hidden>Show more products</button>
         </section>
     </div>
 </main>
-<footer class="navy"><div class="wrap">
-    <strong>© {{ date('Y') }} RoyalTech Computers Limited</strong>
-    <a href="{{ url('contact-us') }}">Contact Us</a>
-    <a href="{{ url('terms-and-conditions') }}">Terms &amp; Conditions</a>
-    <a href="{{ url('privacy-policy') }}">Privacy Policy</a>
-</div></footer>
-<a id="chat" href="https://wa.me/254724404935" target="_blank" rel="noopener"><i class="fa fa-comment"></i> Let's Chat</a>
+<footer class="navy">
+    <div class="wrap footer-columns">
+        <div class="footer-brand">
+            <a href="{{ url('/') }}"><img src="{{ asset('uploads/Royaltech-Original-White-1.png') }}" width="205" height="84" alt="RoyalTech Computers Limited"></a>
+            <p>Need help choosing a computer? Talk to our Nairobi team about buying or hiring equipment.</p>
+            <a id="chat" href="https://wa.me/254724404935" target="_blank" rel="noopener"><i class="fa fa-comment"></i> Let's Chat</a>
+        </div>
+        <nav aria-label="Store categories">
+            <h2>Shop by category</h2>
+            @php($stocked = $Products->pluck('category')->unique())
+            @foreach($categories->whereIn('id', $stocked->all())->take(5) as $cat)
+                <button type="button" data-category="{{ $cat->id }}">{{ $cat->title }}</button>
+            @endforeach
+            <button type="button" data-category="">All products <i class="fa fa-angle-right"></i></button>
+        </nav>
+        <nav aria-label="Customer support">
+            <h2>Customer support</h2>
+            <a href="{{ url('contact-us') }}">Help &amp; support</a>
+            <a href="https://wa.me/254724404935?text=Please%20help%20me%20track%20my%20order">Track my order</a>
+            <a href="{{ route('cart.list') }}">Shopping cart</a>
+            <a href="{{ url(auth()->check() ? 'dashboard' : 'login') }}">My account</a>
+            <a href="{{ url('laptops-for-hire') }}">Hire a laptop</a>
+        </nav>
+        <div>
+            <h2>Contact us</h2>
+            <address>
+                <a href="https://g.page/royaltech-computers-ltd?share"><i class="fa fa-map-marker"></i>Revlon Professional Plaza<br>2nd Floor, Suite 1<br>Biashara Street, Nairobi</a>
+                <a href="tel:+254724404935"><i class="fa fa-phone"></i>+254 724 404 935</a>
+                <a href="mailto:info@royaltech.co.ke"><i class="fa fa-envelope-o"></i>info@royaltech.co.ke</a>
+            </address>
+        </div>
+    </div>
+    <div class="wrap footer-legal">
+        <span>© {{ date('Y') }} RoyalTech Computers Limited</span>
+        <a href="{{ url('the-company') }}">About Us</a>
+        <a href="{{ url('terms-and-conditions') }}">Terms &amp; Conditions</a>
+        <a href="{{ url('privacy-policy') }}">Privacy Policy</a>
+    </div>
+</footer>
 @include('shop.cart-feedback')
 </body>
 </html>

@@ -50,7 +50,7 @@ button,a {
     background: var(--navy);
     color: white;
 }
-.actions,.heading,footer .wrap {
+.actions,.heading,.footer-legal {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -58,7 +58,7 @@ button,a {
 .actions i {
     margin-right: 5px;
 }
-footer a:hover {
+footer :is(a,button):hover {
     text-decoration: underline;
 }
 aside button:hover,aside [aria-pressed=true] {
@@ -340,18 +340,79 @@ article .actions a {
 }
 #more {
     display: block;
-    margin: 28px auto;
+    margin: 14px auto;
     padding: 12px 24px;
     border-radius: 8px;
 }
-footer {
-    margin-top: 48px;
-    padding: 30px 0;
+#catalog-count {
+    margin-top: 28px;
+    color: #526581;
+    text-align: center;
     font-size: 14px;
 }
-footer .wrap {
+footer {
+    margin-top: 40px;
+    font: 15px/1.55 Arial,sans-serif;
+    border-top: 4px solid #1672df;
+}
+.footer-columns {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1.15fr;
+    gap: 4vw;
+    padding-block: 44px;
+    color: #dce9fc;
+}
+.footer-columns h2 {
+    margin-bottom: 16px;
+    color: white;
+    font-size: 17px;
+}
+.footer-columns nav, .footer-columns address {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-style: normal;
+}
+.footer-columns :is(nav a,button,address a) {
+    padding: 5px 0;
+    text-align: left;
+}
+.footer-columns address a {
+    display: flex;
+    gap: 10px;
+}
+.footer-columns address i {
+    width: 18px;
+    margin-top: 4px;
+    color: #83c6ff;
+    text-align: center;
+}
+.footer-brand img {
+    max-width: 100%;
+    height: auto;
+}
+.footer-brand p {
+    max-width: 32ch;
+    margin: 12px 0 0;
+}
+.footer-legal {
+    border-top: 1px solid #ffffff38;
+    padding-block: 22px;
+    gap: 12px 28px;
     flex-wrap: wrap;
-    gap: 18px;
+    font-size: 14px;
+}
+.footer-legal span {
+    margin-right: auto;
+}
+@media(max-width:1000px) {
+    .footer-columns { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
+}
+@media(max-width:600px) {
+    .footer-columns { grid-template-columns: 1fr; padding: 30px 12px; }
+    .footer-columns h2 { margin-bottom: 8px; }
+    .footer-legal { padding-inline: 12px; }
+    .footer-legal span { width: 100%; }
 }
 @media(max-width:1250px) {
     .perks div {
@@ -466,10 +527,6 @@ footer .wrap {
         flex-direction: column;
         align-items: stretch;
         font-size: 13px;
-    }
-    footer .wrap {
-        flex-direction: column;
-        align-items: start;
     }
 }
 #chat {

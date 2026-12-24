@@ -31,6 +31,9 @@
             card.hidden = false;
             $('.grid').append(card);
         }
+        const count = $('#catalog-count');
+        count.hidden = matches.length === 0;
+        count.textContent = `Showing ${Math.min(limit, matches.length)} of ${matches.length} ${matches.length === 1 ? 'product' : 'products'}`;
         $('#more').hidden = matches.length <= limit;
         $('#empty').hidden = matches.length > 0;
         $('#empty').textContent = wishlist ? 'Your wishlist is empty. Save products using the heart icon.' : 'No matching products. Try another category or search.';
