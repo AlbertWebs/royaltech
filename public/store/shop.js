@@ -5,7 +5,6 @@
     const name = card => card.querySelector('h3').textContent;
     const catalog = $('#catalog');
     const saved = new Set();
-    const comparison = new Set();
     try {
         JSON.parse(localStorage.getItem('royaltech.saved') || '[]').forEach(id => saved.add(id));
     } catch { /* Keep session-only selections when storage is unavailable. */ }
@@ -107,32 +106,21 @@
     $('.next').onclick = () => showSlide(slide + 1);
     all('.dots button').forEach((dot,i) => dot.onclick = () => showSlide(i));
 
-    function updateButtons(card) {
+    function updateHeart(card) {
         const active = saved.has(card.dataset.id);
         const heart = card.querySelector('.save');
         heart.setAttribute('aria-pressed', active);
         heart.querySelector('i').className = active ? 'fa fa-heart' : 'fa fa-heart-o';
-        const pick = card.querySelector('.pick');
-        pick.setAttribute('aria-pressed', comparison.has(card));
-        pick.innerHTML = comparison.has(card) ? '✓ Selected' : '<i class="fa fa-exchange"></i> Compare';
-        $('#compare').lastChild.textContent = comparison.size ? 'Compare (' + comparison.size + ')' : 'Compare';
     }
     for (const card of products) {
-        updateButtons(card);
+        updateHeart(card);
         card.querySelector('.save').onclick = () => {
             const id = card.dataset.id;
             if (!saved.delete(id)) saved.add(id);
             try { localStorage.setItem('royaltech.saved', JSON.stringify([...saved])); }
             catch { notify('Wishlist available for this visit only.'); }
-            updateButtons(card);
+            updateHeart(card);
             if (wishlist) render(false);
-        };
-        card.querySelector('.pick').onclick = () => {
-            if (!comparison.delete(card)) {
-                if (comparison.size === 3) return notify('Choose up to three products.');
-                comparison.add(card);
-            }
-            updateButtons(card);
         };
         const add = card.querySelector('[data-add]');
         add.onclick = async () => {
@@ -150,21 +138,6 @@
         };
     }
 
-    function compare() {
-        const choices = $('#choices');
-        choices.replaceChildren();
-        if (!comparison.size) choices.textContent = 'Select Compare on up to three product cards to see them side by side.';
-        for (const card of comparison) {
-            const item = document.createElement('section');
-            const remove = document.createElement('button');
-            remove.textContent = 'Remove';
-            remove.onclick = () => { comparison.delete(card); updateButtons(card); compare(); };
-            item.append(card.querySelector('a').cloneNode(true), card.querySelector('.price').cloneNode(true), remove);
-            choices.append(item);
-        }
-        if (!$('dialog').open) $('dialog').showModal();
-    }
-    $('#compare').onclick = compare;
     render();
 })();
 

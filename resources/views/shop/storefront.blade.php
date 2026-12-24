@@ -49,7 +49,6 @@
         </form>
         <div class="tools">
             <button id="wishlist" aria-pressed="false"><i class="fa fa-heart-o"></i>Wishlist</button>
-            <button id="compare"><i class="fa fa-exchange"></i>Compare</button>
             <a class="cart" aria-label="View shopping cart" href="{{ route('cart.list') }}">
                 <i class="fa fa-shopping-cart"><b id="count">{{ Cart::getTotalQuantity() }}</b></i>
                 <span><strong>My Cart</strong><br><span id="total">KES {{ number_format(Cart::getTotal(),2) }}</span></span>
@@ -141,7 +140,6 @@
                         </div>
                         <h3>{{ $item->name }}</h3>
                     </a>
-                    <button class="pick" aria-pressed="false"><i class="fa fa-exchange"></i> Compare</button>
                     <div class="price">KES {{ number_format($price) }} @if($old > $price)<del>KES {{ number_format($old) }}</del>@endif</div>
                     <div class="actions">
                         <button data-add="{{ url('e-commerce/shopping-cart/add-to-cart/'.$item->id) }}"><i class="fa fa-shopping-cart"></i> Add to Cart</button>
@@ -162,7 +160,6 @@
     <a href="{{ url('privacy-policy') }}">Privacy Policy</a>
 </div></footer>
 <a id="chat" href="https://wa.me/254724404935" target="_blank" rel="noopener"><i class="fa fa-comment"></i> Let's Chat</a>
-<dialog><form method="dialog"><button aria-label="Close comparison">×</button></form><h2>Compare products</h2><div id="choices"></div></dialog>
 <div id="notice" role="status"></div>
 </body>
 </html>

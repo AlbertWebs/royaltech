@@ -340,7 +340,7 @@ h1 {
     align-items: start;
     scroll-margin-top: 15px;
 }
-aside,article,dialog {
+aside,article {
     border: 1px solid #e1e5ec;
     border-radius: 13px;
     box-shadow: 0 4px 10px #081c3620;
@@ -417,7 +417,7 @@ article:hover {
     border-color: #adc9e9;
 }
 .picture {
-    height: clamp(108px,8vw,126px);
+    height: clamp(124px,9vw,144px);
     padding-top: 8px;
 }
 .picture img {
@@ -461,17 +461,11 @@ h3 {
     margin: 5px 0;
     overflow-wrap: anywhere;
 }
-.pick {
-    align-self: start;
-    color: #456081;
-    font-size: 13px;
-    margin: auto 0 6px;
-    padding: 3px 0;
-}
-.pick[aria-pressed=true],.pick:hover,h3:hover,#clear {
+h3:hover,#clear {
     color: var(--blue);
 }
 .price {
+    margin-top: auto;
     font-size: 17px;
     color: #03245a;
 }
@@ -508,34 +502,6 @@ footer {
 footer .wrap {
     flex-wrap: wrap;
     gap: 18px;
-}
-dialog {
-    width: min(760px,95%);
-    max-height: 85dvh;
-    overflow: auto;
-    padding: 24px;
-    color: var(--ink);
-}
-dialog::backdrop {
-    background: #04193288;
-}
-dialog form {
-    float: right;
-    font-size: 26px;
-}
-#choices {
-    display: flex;
-    gap: 14px;
-    margin-top: 20px;
-    overflow: auto;
-}
-#choices section {
-    flex: 1;
-    min-width: 150px;
-}
-#choices button {
-    margin-top: 12px;
-    color: var(--blue);
 }
 #notice:not(:empty) {
     position: fixed;
@@ -738,7 +704,7 @@ dialog form {
         font-size: 14px;
     }
     .picture {
-        height: 110px;
+        height: 124px;
         padding-top: 18px;
     }
     .picture span {
@@ -813,10 +779,4 @@ dialog form {
     .panel {
         max-width: 90vw;
     }
-}
-#choices .picture {
-    position: relative;
-}
-#choices .sale {
-    right: 4px;
 }
