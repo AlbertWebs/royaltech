@@ -63,20 +63,21 @@
                         </div>
                     </div>
                     @endif
-                    <!-- Stock Badge -->
-                    @if($item->stock)
-                    <div class="absolute top-3 right-3">
-                        @if($item->stock == 'In Stock')
-                        <span class="bg-green-500 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
-                            <i class="fa fa-check-circle mr-1"></i> In Stock
-                        </span>
-                        @else
-                        <span class="bg-red-500 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
-                            <i class="fa fa-times-circle mr-1"></i> Out of Stock
-                        </span>
-                        @endif
-                    </div>
-                    @endif
+                    @php $inStock = $item->stock === 'In Stock'; @endphp
+                    <form method="POST" action="{{ route('admin.products.stock', $item->id) }}"
+                          class="absolute top-3 right-3 text-right" data-stock-form>
+                        @csrf
+                        <input type="hidden" name="stock" value="{{ $inStock ? '0' : '1' }}">
+                        <button type="submit" role="switch" aria-checked="{{ $inStock ? 'true' : 'false' }}"
+                                aria-label="In stock for {{ $item->name }}"
+                                class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-semibold text-gray-900 shadow-lg disabled:opacity-75 disabled:cursor-wait">
+                            <span class="relative h-5 w-9 rounded-full transition-colors {{ $inStock ? 'bg-green-600' : 'bg-red-600' }}">
+                                <span class="absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-white transition-transform {{ $inStock ? 'translate-x-4' : '' }}"></span>
+                            </span>
+                            <span>{{ $inStock ? 'In Stock' : 'Out of Stock' }}</span>
+                        </button>
+                        <p role="alert" class="mt-1 rounded bg-white text-xs text-red-700"></p>
+                    </form>
                     <!-- ID Badge -->
                     <div class="absolute top-3 left-3 bg-indigo-600 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
                         #{{ $item->id }}
@@ -170,4 +171,39 @@
     </div>
 </div>
 
+<script>
+    document.querySelectorAll('[data-stock-form]').forEach(form => {
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            const button = form.querySelector('button');
+            if (button.disabled) return;
+
+            const error = form.querySelector('[role="alert"]');
+            error.textContent = '';
+            button.disabled = true;
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { Accept: 'application/json' },
+                    body: new FormData(form),
+                });
+                if (!response.ok) throw new Error();
+                const { inStock } = await response.json();
+                if (typeof inStock !== 'boolean') throw new Error();
+
+                form.elements.stock.value = inStock ? '0' : '1';
+                button.setAttribute('aria-checked', String(inStock));
+                const track = button.firstElementChild;
+                track.classList.toggle('bg-green-600', inStock);
+                track.classList.toggle('bg-red-600', !inStock);
+                track.firstElementChild.classList.toggle('translate-x-4', inStock);
+                button.lastElementChild.textContent = inStock ? 'In Stock' : 'Out of Stock';
+            } catch {
+                error.textContent = 'Could not confirm stock. Refresh and try again.';
+            } finally {
+                button.disabled = false;
+            }
+        });
+    });
+</script>
 @endsection

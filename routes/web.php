@@ -213,6 +213,8 @@ Route::post('admin/edit_Brand/{id}', [AdminsController::class, 'edit_Brand'])->m
 Route::get('admin/deleteBrand/{id}', [AdminsController::class, 'deleteBrand'])->middleware('is_admin');
 
 // Products
+Route::post('admin/products/{product}/stock', [AdminsController::class, 'updateProductStock'])
+    ->middleware('is_admin')->name('admin.products.stock');
 Route::get('admin/products', [AdminsController::class, 'products'])->middleware('is_admin');
 Route::get('admin/addProduct', [AdminsController::class, 'addProduct'])->middleware('is_admin');
 Route::post('admin/add_Product', [AdminsController::class, 'add_Product'])->middleware('is_admin');

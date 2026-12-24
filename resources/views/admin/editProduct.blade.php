@@ -171,6 +171,10 @@
             </script>
         </div>
 
+        @if ($errors->any())
+            <div role="alert" class="mt-4 text-sm text-red-600">{{ $errors->first() }}</div>
+        @endif
+
         <!-- Product Images -->
         <div class="mt-6">
             <h4 class="text-sm font-medium text-gray-900 mb-4">Product Images (600px x 600px recommended)</h4>
@@ -197,7 +201,6 @@
                     <div class="mt-4 bg-gray-200 rounded-lg border-2 border-gray-200 p-4 flex items-center justify-center h-32 overflow-hidden">
                         <img :src="preview" alt="Preview" class="max-h-full max-w-full w-auto h-auto object-contain">
                     </div>
-                    <input type="hidden" name="image_one_cheat" value="{{$Product->image_one}}">
                 </div>
 
                 <!-- Image Two -->
@@ -222,7 +225,6 @@
                     <div class="mt-4 bg-gray-200 rounded-lg border-2 border-gray-200 p-4 flex items-center justify-center h-32 overflow-hidden">
                         <img :src="preview" alt="Preview" class="max-h-full max-w-full w-auto h-auto object-contain">
                     </div>
-                    <input type="hidden" name="image_two_cheat" value="{{$Product->image_two}}">
                 </div>
 
                 <!-- Image Three -->
@@ -247,7 +249,6 @@
                     <div class="mt-4 bg-gray-200 rounded-lg border-2 border-gray-200 p-4 flex items-center justify-center h-32 overflow-hidden">
                         <img :src="preview" alt="Preview" class="max-h-full max-w-full w-auto h-auto object-contain">
                     </div>
-                    <input type="hidden" name="image_three_cheat" value="{{$Product->image_three}}">
                 </div>
 
                 <!-- Image Four -->
@@ -272,7 +273,6 @@
                     <div class="mt-4 bg-gray-200 rounded-lg border-2 border-gray-200 p-4 flex items-center justify-center h-32 overflow-hidden">
                         <img :src="preview" alt="Preview" class="max-h-full max-w-full w-auto h-auto object-contain">
                     </div>
-                    <input type="hidden" name="image_four_cheat" value="{{$Product->image_four}}">
                 </div>
             </div>
         </div>

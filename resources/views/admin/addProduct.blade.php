@@ -1,6 +1,9 @@
 @extends('admin.master')
 
 @section('content')
+<style>
+    label[for^="image_"]:focus-within { outline: 2px solid #4f46e5; outline-offset: 3px; border-radius: 0.5rem; }
+</style>
 <!-- Breadcrumbs -->
 <div class="mb-6">
     <nav class="flex" aria-label="Breadcrumb">
@@ -239,6 +242,10 @@
             </div>
         </div>
 
+        @if ($errors->any())
+            <div role="alert" class="mt-4 text-sm text-red-600">{{ $errors->first() }}</div>
+        @endif
+
         <!-- Product Images Section -->
         <div class="mb-8">
             <div class="flex items-center mb-4 pb-2 border-b border-gray-200">
@@ -263,7 +270,7 @@
                         Main Image <span class="text-red-500">*</span>
                     </label>
                     <div class="mt-1 flex items-center mb-3">
-                        <label for="image_one" class="cursor-pointer">
+                        <label for="image_one" class="relative inline-flex cursor-pointer">
                             <span class="inline-flex items-center px-4 py-2 border-2 border-indigo-300 rounded-lg shadow-sm text-sm font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors">
                                 <i class="fa fa-upload mr-2"></i> Upload
                             </span>
@@ -273,7 +280,7 @@
                                 id="image_one"
                                 accept="image/*"
                                 required
-                                class="sr-only"
+                                class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                                 @change="fileName = $event.target.files[0]?.name || ''; if ($event.target.files[0]) { const reader = new FileReader(); reader.onload = (e) => preview = e.target.result; reader.readAsDataURL($event.target.files[0]); }"
                             >
                         </label>
@@ -302,7 +309,7 @@
                      @drop.prevent="isDragging = false; handleDrop($event, 'image_two')">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Image Two</label>
                     <div class="mt-1 flex items-center mb-3">
-                        <label for="image_two" class="cursor-pointer">
+                        <label for="image_two" class="relative inline-flex cursor-pointer">
                             <span class="inline-flex items-center px-4 py-2 border-2 border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
                                 <i class="fa fa-upload mr-2"></i> Upload
                             </span>
@@ -311,7 +318,7 @@
                                 name="image_two"
                                 id="image_two"
                                 accept="image/*"
-                                class="sr-only"
+                                class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                                 @change="fileName = $event.target.files[0]?.name || ''; if ($event.target.files[0]) { const reader = new FileReader(); reader.onload = (e) => preview = e.target.result; reader.readAsDataURL($event.target.files[0]); }"
                             >
                         </label>
@@ -337,7 +344,7 @@
                      @drop.prevent="isDragging = false; handleDrop($event, 'image_three')">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Image Three</label>
                     <div class="mt-1 flex items-center mb-3">
-                        <label for="image_three" class="cursor-pointer">
+                        <label for="image_three" class="relative inline-flex cursor-pointer">
                             <span class="inline-flex items-center px-4 py-2 border-2 border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
                                 <i class="fa fa-upload mr-2"></i> Upload
                             </span>
@@ -346,7 +353,7 @@
                                 name="image_three"
                                 id="image_three"
                                 accept="image/*"
-                                class="sr-only"
+                                class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                                 @change="fileName = $event.target.files[0]?.name || ''; if ($event.target.files[0]) { const reader = new FileReader(); reader.onload = (e) => preview = e.target.result; reader.readAsDataURL($event.target.files[0]); }"
                             >
                         </label>
@@ -372,7 +379,7 @@
                      @drop.prevent="isDragging = false; handleDrop($event, 'image_four')">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Image Four</label>
                     <div class="mt-1 flex items-center mb-3">
-                        <label for="image_four" class="cursor-pointer">
+                        <label for="image_four" class="relative inline-flex cursor-pointer">
                             <span class="inline-flex items-center px-4 py-2 border-2 border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
                                 <i class="fa fa-upload mr-2"></i> Upload
                             </span>
@@ -381,7 +388,7 @@
                                 name="image_four"
                                 id="image_four"
                                 accept="image/*"
-                                class="sr-only"
+                                class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                                 @change="fileName = $event.target.files[0]?.name || ''; if ($event.target.files[0]) { const reader = new FileReader(); reader.onload = (e) => preview = e.target.result; reader.readAsDataURL($event.target.files[0]); }"
                             >
                         </label>

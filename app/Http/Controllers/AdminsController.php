@@ -918,7 +918,7 @@ class AdminsController extends Controller
     // Products
     public function products(){
         activity()->log('Accessed All Products');
-        $Product = Product::all();
+        $Product = Product::latest()->orderByDesc('id')->get();
         $page_title = 'list';
         $page_name = 'Products';
         return view('admin.products',compact('page_title','Product','page_name'));
@@ -932,36 +932,29 @@ class AdminsController extends Controller
         return view('admin.addProduct',compact('page_title','page_name','Category'));
     }
 
+    private function storeProductImages(Request $request): array
+    {
+        $slots = ['image_one' => 1, 'image_two' => 2, 'image_three' => 3, 'image_four' => 4];
+        $request->validate(['title' => 'required|string'] + array_fill_keys(array_keys($slots), 'nullable|image'));
+
+        $slug = substr(Str::slug($request->title), 0, 160) ?: 'product';
+        $batch = Str::lower(Str::random(12));
+        $images = [];
+        foreach ($slots as $field => $number) {
+            if ($request->hasFile($field)) {
+                $file = $request->file($field);
+                $filename = "{$slug}-{$batch}-image-{$number}.{$file->extension()}";
+                $file->move(public_path('uploads/products'), $filename);
+                $images[$field] = $filename;
+            }
+        }
+
+        return $images;
+    }
+
     public function add_Product(Request $request){
         activity()->log('Evoked add Product Operation');
-        $path = 'public/uploads/products';
-        if(isset($request->image_one)){
-            $file = $request->file('image_one');
-            $filename = $file->getClientOriginalName();
-            $file->move($path, $filename);
-            $image_one = $filename;
-        }else{
-            $image_one = "0";
-        }
-
-        if(isset($request->image_two)){
-            $file = $request->file('image_two');
-            $filename = $file->getClientOriginalName();
-            $file->move($path, $filename);
-            $image_two = $filename;
-        }else{
-            $image_two = "0";
-        }
-
-        if(isset($request->image_three)){
-            $file = $request->file('image_three');
-            $filename = $file->getClientOriginalName();
-            $file->move($path, $filename);
-            $image_three = $filename;
-        }else{
-            $image_three = "0";
-        }
-
+        $images = $this->storeProductImages($request);
         $Product = new Product;
         $Product->name = $request->title;
         $Product->slung = Str::slug($request->title);
@@ -973,12 +966,26 @@ class AdminsController extends Controller
         $Product->price_raw = $request->price;
         $Product->price = $request->price;
         $Product->content = $request->content;
-        $Product->image_one = $image_one;
-        $Product->image_two = $image_two;
-        $Product->image_three = $image_three;
+        $Product->image_one = $images['image_one'] ?? '0';
+        $Product->image_two = $images['image_two'] ?? '0';
+        $Product->image_three = $images['image_three'] ?? '0';
+        $Product->image_four = $images['image_four'] ?? '0';
         $Product->save();
         Session::flash('message', "Product Has Been Added");
         return Redirect::back();
+    }
+
+    public function updateProductStock(Request $request, Product $product)
+    {
+        $request->validate(['stock' => 'required|boolean']);
+        $inStock = $request->boolean('stock');
+        DB::table('products')->where('id', $product->id)->update([
+            'stock' => $inStock ? 'In Stock' : 'Out Of Stock',
+        ]);
+
+        return $request->expectsJson()
+            ? response()->json(['inStock' => $inStock])
+            : back()->with('message', 'Stock status updated.');
     }
 
     public function editProducts($id){
@@ -992,43 +999,7 @@ class AdminsController extends Controller
     }
 
     public function edit_Product(Request $request, $id){
-        // activity()->log('Evoked Edit Product For Product ID number '.$id.' ');
-        $path = 'public/uploads/products';
-            if(isset($request->image_one)){
-                $file = $request->file('image_one');
-                $filename = $file->getClientOriginalName();
-                $file->move($path, $filename);
-                $image_one = $filename;
-            }else{
-                $image_one = $request->image_one_cheat;
-            }
-
-            if(isset($request->image_two)){
-                $file = $request->file('image_two');
-                $filename = $file->getClientOriginalName();
-                $file->move($path, $filename);
-                $image_two = $filename;
-            }else{
-                $image_two = $request->image_two_cheat;
-            }
-
-            if(isset($request->image_three)){
-                $file = $request->file('image_three');
-                $filename = $file->getClientOriginalName();
-                $file->move($path, $filename);
-                $image_three = $filename;
-            }else{
-                $image_three = $request->image_three_cheat;
-            }
-            if(isset($request->image_four)){
-                $file = $request->file('image_four');
-                $filename = $file->getClientOriginalName();
-                $file->move($path, $filename);
-                $image_four = $filename;
-            }else{
-                $image_four = $request->image_four_cheat;
-            }
-
+        $images = $this->storeProductImages($request);
 
         // The admin toggle component submits "1" when checked. Use Laravel's
         // boolean conversion so checked and unchecked submissions are handled
@@ -1048,12 +1019,7 @@ class AdminsController extends Controller
             'price'=>$request->price,
             'category'=>$request->category,
             'brand'=>$request->brand,
-            'image_one'=>$image_one,
-            'image_two'=>$image_two,
-            'image_three'=>$image_three,
-            'image_four'=>$image_four
-
-        );
+        ) + $images;
         DB::table('products')->where('id',$id)->update($updateDetails);
         Session::flash('message', "Changes have been saved");
         return Redirect::back();

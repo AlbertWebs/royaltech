@@ -208,7 +208,7 @@
         <!-- Main Content -->
         <main class="flex-1 overflow-y-auto bg-gradient-to-br from-gray-50/50 to-white">
             <div class="py-6">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="w-full">
                     <!-- Flash Messages -->
                     @if(Session::has('message'))
                         <div class="mb-4 p-4 bg-green-50 border-l-4 border-green-500 rounded-lg shadow-sm">
