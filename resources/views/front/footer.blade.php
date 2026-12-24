@@ -53,7 +53,7 @@
                                     <?php $Ser = DB::table('services')->get(); ?>
                                     @foreach ($Ser as $ser)
                                     <li>
-                                        <a href="{{url('/')}}/center-of-excellence/{{$ser->slung}}">{{$ser->title}}</a>
+                                        <a href="{{ route('center-of-excellence', service_slug($ser->slung)) }}">{{$ser->title}}</a>
                                     </li>
                                     @endforeach
                                 </ul>

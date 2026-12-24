@@ -34,7 +34,18 @@ class HomeController extends Controller
     }
 
     public function center_of_excellence($slung){
-        $Service = DB::table('services')->where('slung',$slung)->get();
+        $canonical = service_slug($slung);
+        $Service = DB::table('services')->where('slung', $canonical)->get();
+        if ($Service->isEmpty()) {
+            $legacy = DB::table('services')->where('slung', 'like', '% %')->get(['id', 'slung'])
+                ->first(fn ($row) => service_slug($row->slung) === $canonical);
+            abort_unless($legacy, 404);
+            $Service = DB::table('services')->where('id', $legacy->id)->get();
+        }
+        if ($slung !== $canonical) {
+            return redirect()->route('center-of-excellence', $canonical, 301);
+        }
+
         foreach ($Service as $key => $value) {
             # code...
             SEOMeta::setTitle(''.$value->title.' In Kenya | RoyalTech Computers Limited | Laptops For Hire');

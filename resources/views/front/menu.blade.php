@@ -29,7 +29,7 @@
         <ul class="mega-dropdown-menu">
             <?php $Services = DB::table('services')->get(); ?>
             @foreach ($Services as $Ser)
-            <li><a href="{{url('/')}}/center-of-excellence/{{$Ser->slung}}">{{$Ser->title}}</a></li>
+            <li><a href="{{ route('center-of-excellence', service_slug($Ser->slung)) }}">{{$Ser->title}}</a></li>
             @endforeach
         </ul>
     </li>

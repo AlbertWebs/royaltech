@@ -3028,6 +3028,10 @@
 }
 
 /* Keep homepage content aligned while backgrounds span the viewport. */
+.service-page > .sidebar-page-container > .auto-container,
+.service-page > .page-title > .auto-container,
+.service-page .main-footer.style-two > .auto-container,
+.service-page .main-footer.style-two .footer-bottom-content,
 .homepage > section > .auto-container,
 .homepage .main-footer.style-two > .auto-container,
 .homepage .main-footer.style-two .footer-bottom-content {

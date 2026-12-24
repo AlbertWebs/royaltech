@@ -1,9 +1,22 @@
 @extends('front.master-other')
 
+@section('page-class', 'service-page')
 @section('content')
 @foreach ($Service as $service)
 
 <style>
+/* Match plain text and formatted editor content to the site typography. */
+.services-detail .service-copy {
+    color: #000;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.service-copy,
+.service-copy :not(.fa, .fas, .far, .fab, .glyphicon, [class*="flaticon-"]) {
+    font-family: 'Montserrat', sans-serif !important;
+}
+
 /* Fix breadcrumb overlap with header */
 .page-title {
     padding-top: 160px !important;
@@ -66,9 +79,9 @@
                                 <?php $Servicess = DB::table('services')->get(); ?>
                                 @foreach ($Servicess as $Ser)
                                 @if($Ser->id == $service->id)
-                                   <li class="current"><a href="{{url('/')}}/center-of-excellence/{{$Ser->slung}}"><span class="arrow fa fa-angle-double-right"></span> {{$Ser->title}}</a></li>
+                                   <li class="current"><a href="{{ route('center-of-excellence', service_slug($Ser->slung)) }}"><span class="arrow fa fa-angle-double-right"></span> {{$Ser->title}}</a></li>
                                 @else
-                                   <li><a href="{{url('/')}}/center-of-excellence/{{$Ser->slung}}"><span class="arrow fa fa-angle-double-right"></span> {{$Ser->title}}</a></li>
+                                   <li><a href="{{ route('center-of-excellence', service_slug($Ser->slung)) }}"><span class="arrow fa fa-angle-double-right"></span> {{$Ser->title}}</a></li>
                                 @endif
                                 @endforeach
                             </ul>
@@ -101,7 +114,9 @@
 							<div class="image">
 								<img style="border:6px solid #1c2c52; border-radius:10px;" src="{{url('/')}}/uploads/services/{{$service->image}}" alt="{{$service->title}}" />
 							</div>
-							{!! html_entity_decode($service->content, ENT_QUOTES, 'UTF-8') !!}
+							<div class="service-copy">
+								{!! html_entity_decode($service->content, ENT_QUOTES, 'UTF-8') !!}
+							</div>
 
 							<div class="image-two">
 								<img style="border:6px solid #1c2c52; border-radius:10px;" src="{{url('/')}}/uploads/services/{{$service->image}}" alt="{{$service->title}}" />
@@ -110,7 +125,9 @@
 								</div>
 							</div>
 							<h3>{{$service->title}}</h3>
-                            {!! html_entity_decode($service->content_one, ENT_QUOTES, 'UTF-8') !!}
+                            <div class="service-copy">
+                                {!! html_entity_decode($service->content_one, ENT_QUOTES, 'UTF-8') !!}
+                            </div>
 						</div>
 					</div>
 				</div>

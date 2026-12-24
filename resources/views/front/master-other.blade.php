@@ -34,7 +34,7 @@
 
 <body class="hidden-bar-wrapper">
 
-<div class="page-wrapper">
+<div class="page-wrapper @yield('page-class')">
 
     <!-- Preloader -->
     <div class="preloader"></div>
@@ -82,7 +82,7 @@
 
 		<!-- Sticky Header  -->
         <div class="sticky-header">
-            <div class="auto-container clearfix">
+            <div class="outer-container clearfix">
                 <!--Logo-->
                 <div class="logo pull-left">
                     <a href="{{url('/')}}" title=""><img style="max-height:70px"  src="{{url('/')}}/uploads/logo-theme.png" alt="" title=""></a>

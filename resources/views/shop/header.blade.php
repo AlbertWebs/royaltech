@@ -265,7 +265,7 @@
                                                                 <ul class="row-list">
                                                                     <?php $Services = DB::table('services')->get(); ?>
                                                                     @foreach ($Services as $Ser)
-                                                                    <li><a target="new" href="{{url('/')}}/center-of-excellence/{{$Ser->slung}}">{{$Ser->title}}</a></li>
+                                                                    <li><a target="new" href="{{ route('center-of-excellence', service_slug($Ser->slung)) }}">{{$Ser->title}}</a></li>
                                                                     @endforeach
                                                                 </ul>
 

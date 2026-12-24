@@ -126,7 +126,7 @@
                                 <?php $Services = DB::table('services')->get(); ?>
 								<div class="widget-content">
                                     @foreach ($Services as $services)
-                                    <a href="{{url('/')}}/center-of-excellence/{{$services->slung}}">{{$services->title}}</a>
+                                    <a href="{{ route('center-of-excellence', service_slug($services->slung)) }}">{{$services->title}}</a>
                                     @endforeach
 								</div>
 							</div>
