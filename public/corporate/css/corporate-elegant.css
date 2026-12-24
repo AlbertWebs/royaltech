@@ -2561,14 +2561,16 @@
     width: auto;
     height: auto;
     object-fit: contain;
-    filter: grayscale(5%) brightness(0.98);
+    opacity: 1 !important;
+    filter: grayscale(0%) brightness(1) !important;
     transition: all 0.4s ease;
     border-radius: 8px;
     padding: 10px;
 }
 
 .brands-carousel-section .brand-card:hover img {
-    filter: grayscale(0%) brightness(1);
+    opacity: 1 !important;
+    filter: grayscale(0%) brightness(1) !important;
     transform: scale(1.05);
 }
 
@@ -3017,4 +3019,18 @@
     left: 24px;
     right: 24px;
     bottom: 22px;
+}
+
+/* Keep the scrolled navigation aligned and spaced like the regular header. */
+.sticky-header .main-menu .navbar-collapse,
+.sticky-header .main-menu .navigation,
+.sticky-header .main-menu .navigation.clearfix {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.sticky-header .main-menu .navigation > li > a,
+.sticky-header .main-menu .navigation.clearfix > li > a {
+    padding: 33px 12px !important;
+    line-height: 1.2 !important;
 }
