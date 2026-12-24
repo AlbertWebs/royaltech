@@ -50,7 +50,7 @@ button,a {
     background: var(--navy);
     color: white;
 }
-.actions,.heading,.footer-legal {
+.actions,.heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -267,11 +267,11 @@ article:hover {
     border-color: #adc9e9;
 }
 .picture {
-    height: clamp(124px,9vw,144px);
-    padding-top: 8px;
+    padding: 24px 0 6px;
 }
 .picture img {
-    height: 100%;
+    display: block;
+    aspect-ratio: 6 / 5;
     width: 100%;
     object-fit: contain;
 }
@@ -350,69 +350,104 @@ article .actions a {
     text-align: center;
     font-size: 14px;
 }
-footer {
+.main-footer {
     margin-top: 40px;
-    font: 15px/1.55 Arial,sans-serif;
-    border-top: 4px solid #1672df;
-}
-.footer-columns {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr 1.15fr;
-    gap: 4vw;
-    padding-block: 44px;
-    color: #dce9fc;
-}
-.footer-columns h2 {
-    margin-bottom: 16px;
+    background-color: #141e39;
     color: white;
-    font-size: 17px;
+    font: 13px/22px Montserrat,Arial,sans-serif;
+    overflow-wrap: anywhere;
 }
-.footer-columns nav, .footer-columns address {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    font-style: normal;
+.main-footer .content {
+    width: min(1170px, 92%);
+    margin: auto;
+    padding-top: 30px;
+    display: flow-root;
 }
-.footer-columns :is(nav a,button,address a) {
-    padding: 5px 0;
-    text-align: left;
+.main-footer .content > .row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 30px;
+    row-gap: 26px;
 }
-.footer-columns address a {
-    display: flex;
-    gap: 10px;
+.main-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
-.footer-columns address i {
-    width: 18px;
-    margin-top: 4px;
-    color: #83c6ff;
-    text-align: center;
-}
-.footer-brand img {
-    max-width: 100%;
-    height: auto;
-}
-.footer-brand p {
-    max-width: 32ch;
-    margin: 12px 0 0;
-}
-.footer-legal {
-    border-top: 1px solid #ffffff38;
-    padding-block: 22px;
-    gap: 12px 28px;
-    flex-wrap: wrap;
+.main-footer .modtitle {
+    margin: 0 0 14px;
     font-size: 14px;
+    color: #bedaff;
 }
-.footer-legal span {
-    margin-right: auto;
+.main-footer .menu a::before {
+    content: "» ";
+}
+.main-footer .contact-address li {
+    display: flex;
+    gap: 11px;
+    margin-bottom: 10px;
+    line-height: 18px;
+    align-items: center;
+}
+.main-footer .contact-address .fa {
+    flex: 0 0 30px;
+    text-align: center;
+    background: #ffffff40;
+    border-radius: 2px;
+    font-size: 17px;
+    line-height: 30px;
+}
+.footer-links {
+    grid-column: 1 / -1;
+    font-size: 11px;
+    padding-bottom: 40px;
+}
+.footer-lines {
+    border: 0;
+    border-top: 1px solid #ffffffbf;
+    margin: 14px 0 34px;
+}
+.footer-links h4 {
+    font-size: inherit;
+    margin: 0 0 16px;
+}
+.footer-directory h4 {
+    display: inline;
+    text-transform: uppercase;
+    margin-right: 4px;
+}
+.footer-directory li {
+    margin-bottom: 2px;
+    color: #8799ba;
+}
+.footer-directory :is(a,h4) {
+    color: white;
+}
+.main-footer .footer-bottom {
+    border-top: 1px solid #215085;
+    padding: 20px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+.main-footer .footer-bottom .row, .main-footer .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+}
+.main-footer .footer-nav li + li::before {
+    content: "|";
+    margin-right: 20px;
 }
 @media(max-width:1000px) {
-    .footer-columns { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
+    .main-footer .content > .row { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:600px) {
-    .footer-columns { grid-template-columns: 1fr; padding: 30px 12px; }
-    .footer-columns h2 { margin-bottom: 8px; }
-    .footer-legal { padding-inline: 12px; }
-    .footer-legal span { width: 100%; }
+    .main-footer .content > .row { grid-template-columns: 1fr; }
+    .main-footer .modtitle { margin-bottom: 8px; }
+    .footer-links { font-size: 12px; line-height: 24px; }
+    .footer-directory li { margin-bottom: 12px; }
+    .main-footer .footer-nav li + li::before { content: none; }
 }
 @media(max-width:1250px) {
     .perks div {
@@ -514,9 +549,8 @@ footer {
     .price {
         font-size: 14px;
     }
-    .picture {
-        height: 124px;
-        padding-top: 18px;
+    .picture img {
+        aspect-ratio: 1;
     }
     .picture span {
         font-size: 10px;

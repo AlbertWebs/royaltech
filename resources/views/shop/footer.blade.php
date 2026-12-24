@@ -22,7 +22,7 @@
                             <li><a href="{{url('/')}}/">Home</a></li>
                             <li><a href="{{url('/')}}/contact-us">Contact Us</a></li>
                             <li><a href="{{url('/')}}/the-company">About Us</a></li>
-                            <li><a href="{{url('/')}}//e-commerce">Shop Online</a></li>
+                            <li><a href="{{ url('e-commerce') }}">Shop Online</a></li>
                             <li><a href="{{url('/')}}/dashboard">My Account</a></li>
                         </ul>
                     </div>
@@ -34,7 +34,12 @@
                     <h3 class="modtitle">We Excell In</h3>
                     <div class="modcontent">
                         <ul class="menu">
-                            <?php $Services = DB::table('services')->inRandomOrder()->limit('5')->get(); ?>
+                            @php
+                                $preferred = ['AI Consulting & Custom AI Integration Services', 'Softwares', 'Mobile & Card Payment Intergration', 'Software Consulting Services', 'Computers Sale'];
+                                $Services = isset($directoryServices)
+                                    ? $directoryServices->sortBy(fn($service) => array_flip($preferred)[$service->title] ?? count($preferred))->take(5)
+                                    : DB::table('services')->inRandomOrder()->limit(5)->get();
+                            @endphp
                             @foreach ($Services as $Ser)
                             <li><a target="new" href="{{ route('center-of-excellence', service_slug($Ser->slung)) }}">{{$Ser->title}}</a></li>
                             @endforeach
@@ -66,14 +71,16 @@
 
                             <li>
                                <h4>MOST SEARCHED KEYWORDS MARKET:</h4>
-                               <a href="#">Xiaomi Mi3</a> | <a href="#">HP Envy 360</a> | <a href="{{url('/')}}/laptops-for-hire">Laptops For Hire</a> | <a href="#">View all</a>
+                               <a href="{{ url('e-commerce') }}?q=Xiaomi%20Mi3#catalog">Xiaomi Mi3</a> | <a href="{{ url('e-commerce') }}?q=HP%20Envy%20360#catalog">HP Envy 360</a> | <a href="{{url('/')}}/laptops-for-hire">Laptops For Hire</a> | <a href="{{ url('e-commerce') }}#catalog">View all</a>
                             </li>
                             <?php
                                $Categories = DB::table('categories')->get();
                             ?>
                             @foreach ($Categories as $Cat)
                             <?php
-                                $Product = DB::table('products')->where('category',$Cat->id)->limit('5')->get();
+                                $Product = isset($directoryProducts)
+                                    ? $directoryProducts->get($Cat->id, collect())->take(5)
+                                    : DB::table('products')->where('category',$Cat->id)->limit(5)->get();
                             ?>
                             @if($Product->isEmpty())
 
@@ -81,9 +88,9 @@
                             <li>
                                 <h4>{{$Cat->title}}:</h4>
                                 @foreach($Product as $Pro)
-                                <a href="#">{{$Pro->name}}</a> |
+                                <a href="{{ url('e-commerce/product/'.$Pro->slung) }}">{{$Pro->name}}</a> |
                                 @endforeach
-                                <a href="{{url('/')}}/e-commerce/product/tags/{{$Cat->slung}}">View all {{$Cat->title}}</a>
+                                <a href="{{ url('e-commerce').'?category='.$Cat->id.'#catalog' }}">View all {{$Cat->title}}</a>
                              </li>
                             @endif
 
@@ -108,7 +115,7 @@
                             @endif
 
                             <?php
-                                $Product = DB::table('categories')->limit('10')->get();
+                                $Product = $Categories->take(10);
                             ?>
                             @if($Product->isEmpty())
 
@@ -116,7 +123,7 @@
                             <li>
                                 <h4>Categories:</h4>
                                 @foreach($Product as $Pro)
-                                <a href="{{url('/')}}/e-commerce/product/tags/{{$Pro->slung}}">{{$Pro->title}}</a> |
+                                <a href="{{ url('e-commerce').'?category='.$Pro->id.'#catalog' }}">{{$Pro->title}}</a> |
                                 @endforeach
 
                             </li>
@@ -124,38 +131,25 @@
 
 
                             {{--  --}}
-                            <li>
-                               <h4>MOBILES:</h4>
-                               <a href="#">Moto E</a> | <a href="#">Samsung Mobile</a> | <a href="#">Micromax Mobile</a> | <a href="#">Nokia Mobile</a> | <a href="#">HTC Mobile</a> | <a href="#">Sony Mobile</a> | <a href="#">Apple Mobile</a> | <a href="#">LG Mobile</a> | <a href="#">Karbonn Mobile</a> | <a href="#">View all</a>
-                            </li>
-                            <li>
-                               <h4>CAMERA:</h4>
-                               <a href="#">Nikon Camera</a> | <a href="#">Canon Camera</a> | <a href="#">Sony Camera</a> | <a href="#">Samsung Camera</a> | <a href="#">Point shoot camera</a> | <a href="#">Camera Lens</a> | <a href="#">Camera Tripod</a> | <a href="#">Camera Bag</a> | <a href="#">View all</a>
-                            </li>
-                            <li>
-                               <h4>LAPTOPS:</h4>
-                               <a href="#">Apple Laptop</a> | <a href="#">Acer Laptop</a> | <a href="#">Sony Laptop</a> | <a href="#">Dell Laptop</a> | <a href="#">Asus Laptop</a> | <a href="#">Toshiba Laptop</a> | <a href="#">LG Laptop</a> | <a href="#">HP Laptop</a> | <a href="#">Notebook</a> | <a href="#">View all</a>
-                            </li>
-                            <li>
-                               <h4>TVS:</h4>
-                               <a href="#">Sony TV</a> | <a href="#">Samsung TV</a> | <a href="#">LG TV</a> | <a href="#">Panasonic TV</a> | <a href="#">Onida TV</a> | <a href="#">Toshiba TV</a> | <a href="#">Philips TV</a> | <a href="#">Micromax TV</a> | <a href="#">LED TV</a> | <a href="#">LCD TV</a> | <a href="#">Plasma TV</a> | <a href="#">3D TV</a> | <a href="#">Smart TV</a> | <a href="#">View all</a>
-                            </li>
-                            <li>
-                               <h4>TABLETS:</h4>
-                               <a href="#">Micromax Tablets</a> | <a href="#">HCL Tablets</a> | <a href="#">Samsung Tablets</a> | <a href="#">Lenovo Tablets</a> | <a href="#">Karbonn Tablets</a> | <a href="#">Asus Tablets</a> | <a href="#">Apple Tablets</a> | <a href="#">View all</a>
-                            </li>
-                            <li>
-                               <h4>WATCHES:</h4>
-                               <a href="#">FCUK Watches</a> | <a href="#">Titan Watches</a> | <a href="#">Casio Watches</a> | <a href="#">Fastrack Watches</a> | <a href="#">Timex Watches</a> | <a href="#">Fossil Watches</a> | <a href="#">Diesel Watches</a> | <a href="#">Luxury Watches</a> | <a href="#">View all</a>
-                            </li>
-                            {{-- <li>
-                               <h4>CLOTHING:</h4>
-                               <a href="#">Shirts</a> | <a href="#">Jeans</a> | <a href="#">T shirts</a> | <a href="#">Kurtis</a> | <a href="#">Sarees</a> | <a href="#">Levis Jeans</a> | <a href="#">Killer Jeans</a> | <a href="#">Pepe Jeans</a> | <a href="#">Arrow Shirts</a> | <a href="#">Ethnic Wear</a> | <a href="#">Formal Shirts</a> | <a href="#">Peter England Shirts</a> | <a href="#">View all</a>
-                            </li>
-                            <li>
-                               <h4>FOOTWEAR:</h4>
-                               <a href="#">Shoes</a> | <a href="#">Casual Shoes</a> | <a href="#">Adidas Shoes</a> | <a href="#">Gas Shoes</a> | <a href="#">Puma Shoes</a> | <a href="#">Reebok Shoes</a> | <a href="#">Woodland Shoes</a> | <a href="#">Red tape Shoes</a> | <a href="#">Nike Shoes</a> | <a href="#">View all</a>
-                            </li> --}}
+                            @php
+                                $directorySearches = [
+                                   'MOBILES' => ['Moto E', 'Samsung Mobile', 'Micromax Mobile', 'Nokia Mobile', 'HTC Mobile', 'Sony Mobile', 'Apple Mobile', 'LG Mobile', 'Karbonn Mobile'],
+                                   'CAMERA' => ['Nikon Camera', 'Canon Camera', 'Sony Camera', 'Samsung Camera', 'Point shoot camera', 'Camera Lens', 'Camera Tripod', 'Camera Bag'],
+                                   'LAPTOPS' => ['Apple Laptop', 'Acer Laptop', 'Sony Laptop', 'Dell Laptop', 'Asus Laptop', 'Toshiba Laptop', 'LG Laptop', 'HP Laptop', 'Notebook'],
+                                   'TVS' => ['Sony TV', 'Samsung TV', 'LG TV', 'Panasonic TV', 'Onida TV', 'Toshiba TV', 'Philips TV', 'Micromax TV', 'LED TV', 'LCD TV', 'Plasma TV', '3D TV', 'Smart TV'],
+                                   'TABLETS' => ['Micromax Tablets', 'HCL Tablets', 'Samsung Tablets', 'Lenovo Tablets', 'Karbonn Tablets', 'Asus Tablets', 'Apple Tablets'],
+                                   'WATCHES' => ['FCUK Watches', 'Titan Watches', 'Casio Watches', 'Fastrack Watches', 'Timex Watches', 'Fossil Watches', 'Diesel Watches', 'Luxury Watches'],
+                                ];
+                            @endphp
+                            @foreach ($directorySearches as $section => $keywords)
+                                <li>
+                                    <h4>{{ $section }}:</h4>
+                                    @foreach ($keywords as $keyword)
+                                        <a href="{{ url('e-commerce').'?q='.rawurlencode($keyword).'#catalog' }}">{{ $keyword }}</a> |
+                                    @endforeach
+                                    <a href="{{ url('e-commerce') }}#catalog">View all</a>
+                                </li>
+                            @endforeach
                          </ul>
                       </div>
                    </div>
@@ -182,6 +176,9 @@
                         </div>
                     </div>
                 </div>
+                @isset($directoryProducts)
+                    <a id="chat" href="https://wa.me/254724404935" target="_blank" rel="noopener"><i class="fa fa-comment"></i> Let's Chat</a>
+                @endisset
                 <!-- /Footer Bottom Container -->
        </div>
     </section>
