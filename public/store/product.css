@@ -129,3 +129,43 @@
         transform: translateY(-2px) scale(1.06);
     }
 }
+
+/* Match the square image and four-line title on the reference card. */
+.related .releate-products .owl2-stage {
+    display: flex;
+}
+.related .releate-products .owl2-item {
+    flex: none;
+}
+.related .product-layout {
+    display: flex;
+    height: 100%;
+}
+.related .product-item-container,
+.related .right-block,
+.related .caption {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+.related .product-image-container {
+    aspect-ratio: 1;
+}
+.related .product-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: white;
+}
+.related .caption h4 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    height: 4lh;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+.related.products-list .product-layout .button-group {
+    margin-top: 6px;
+}
