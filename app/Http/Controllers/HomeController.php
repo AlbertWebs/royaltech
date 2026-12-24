@@ -107,12 +107,14 @@ class HomeController extends Controller
 
     public function equipmentHire(Request $request)
     {
-        $path = $request->path();
-        $equipment = config('hire')[$path] ?? null;
+        $path = $request->route()->uri();
+        $options = require resource_path('data/hire.php');
+        $equipment = $options[$path] ?? null;
         abort_unless($equipment, 404);
 
         return view('front.equipment-hire', [
             'equipment' => $equipment,
+            'options' => $options,
             'path' => $path,
             'name' => $equipment['name'],
             'title' => ucfirst($equipment['name']).'s for hire in Nairobi | RoyalTech Computers Limited',
@@ -312,7 +314,8 @@ class HomeController extends Controller
                     $phone = $request->phone;
                     $number = $request->number;
                     $path = $request->input('equipment', 'laptops-for-hire');
-                    $equipment = is_string($path) ? (config('hire')[$path] ?? null) : null;
+                    $options = require resource_path('data/hire.php');
+                    $equipment = is_string($path) ? ($options[$path] ?? null) : null;
                     if (!$equipment) {
                         return response()->json(['success' => false, 'message' => 'Please select valid equipment.'], 422);
                     }

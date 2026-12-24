@@ -18,7 +18,7 @@
     </section>
     <nav class="rent-links auto-container" aria-label="Other equipment">
         <strong>Also available</strong>
-        @foreach(config('hire') as $link => $option)
+        @foreach($options as $link => $option)
             @continue($link === $path)
             <a href="{{ url($link) }}"><i class="fa fa-{{ $option['icon'] }}"></i>{{ ucfirst($option['name']) }}s <i class="fa fa-angle-right"></i></a>
         @endforeach

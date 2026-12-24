@@ -14,6 +14,7 @@ class EquipmentHireTest extends TestCase
         Mail::fake();
         config([
             'app.key' => 'base64:'.base64_encode(random_bytes(32)),
+            'hire' => null, // Simulate a configuration cache built before the hire pages were added.
             'database.default' => 'hire_test',
             'database.connections.hire_test' => ['driver' => 'sqlite', 'database' => ':memory:'],
         ]);
@@ -29,6 +30,7 @@ class EquipmentHireTest extends TestCase
                 ->assertViewIs('front.equipment-hire')
                 ->assertSee('class="rent-hero"', false)
                 ->assertSee($name.'s for hire')
+                ->assertSee($name === 'MacBook' ? 'Tablets' : 'MacBooks')
                 ->assertSee('name="equipment" value="'.$path.'"', false);
 
             $this->postJson(route('hire'), [
