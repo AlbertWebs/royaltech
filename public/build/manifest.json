@@ -1,11 +1,20 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-Dh8WW82D.css",
+    "file": "assets/app-pfOBvgns.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
     "names": [
       "app.css"
+    ]
+  },
+  "resources/css/typography.css": {
+    "file": "assets/typography-92Neq4xO.css",
+    "src": "resources/css/typography.css",
+    "isEntry": true,
+    "name": "typography",
+    "names": [
+      "typography.css"
     ]
   },
   "resources/js/app.js": {

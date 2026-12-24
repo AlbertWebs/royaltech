@@ -2,6 +2,7 @@
 <html lang="en">
    <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
    <head>
+    @include('partials.fonts')
       <!-- Basic page needs -->
       <meta charset="utf-8">
       {!! SEOMeta::generate() !!}
@@ -20,7 +21,6 @@
       @include('tawkto')
       
       <!-- Google web fonts -->
-      <link href='{{asset('commerce/fonts.googleapis.com/css2d0f.css?family=Open+Sans:400,700,300')}}' rel='stylesheet' type='text/css'>
       
       <!-- Libs CSS -->
       <link rel="stylesheet" href="{{asset('commerce/css/bootstrap/css/bootstrap.min.css')}}">
@@ -46,7 +46,7 @@
       <link href="{{asset('corporate/css/style.css')}}" rel="stylesheet">
       <link href="{{asset('corporate/css/responsive.css')}}" rel="stylesheet">
       <link href="{{asset('corporate/css/corporate-elegant.css')}}" rel="stylesheet">
-      <link href="{{asset('fonts.googleapis.com/css26778.css?family=Montserrat:wght@300;400;500;600;700;800;900&amp;family=Nunito+Sans:wght@300;600;700;800;900&amp;display=swap')}}" rel="stylesheet">
+    @vite('resources/css/typography.css')
    </head>
    <body class="res layout-subpage">
       <div id="wrapper" class="wrapper-full">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    @include('partials.fonts')
 <title>{{config('app.name')}}</title>
 <?php $SiteSettings = DB::table('_site_settings')->get(); ?>
 @foreach($SiteSettings as $Settings)
@@ -117,7 +118,7 @@
                 <tr>
                     <td align="center" valign="top" style="padding: 15px 0;" class="logo">
                         <a href="{{url('/')}}" target="_blank">
-                            <img alt="Royaltech Computers Limited" src="https://royaltech.co.ke/uploads/Royaltech-Original-1.png"  width="200" height="160" style="display: block; font-family: Helvetica, Arial, sans-serif; color: #ffffff; font-size: 16px;" border="0">
+                            <img alt="Royaltech Computers Limited" src="https://royaltech.co.ke/uploads/Royaltech-Original-1.png"  width="200" height="160" style="display: block; font-family: 'Montserrat', sans-serif; color: #ffffff; font-size: 16px;" border="0">
                         </a>
                     </td>
                 </tr>
@@ -142,10 +143,10 @@
                         <!-- COPY -->
                         <table width="100%" border="0" cellspacing="0" cellpadding="0">
                             <tr>
-                                <td align="center" style="font-size: 32px; font-family: Helvetica, Arial, sans-serif; color: #333333; padding-top: 30px;" class="padding-copy">Your Order Has Been Posted</td>
+                                <td align="center" style="font-size: 32px; font-family: 'Montserrat', sans-serif; color: #333333; padding-top: 30px;" class="padding-copy">Your Order Has Been Posted</td>
                             </tr>
                             <tr>
-                                <td align="left" style="padding: 20px 0 0 0; font-size: 16px; line-height: 25px; font-family: Helvetica, Arial, sans-serif; color: #666666;" class="padding-copy">{{$content}}</td>
+                                <td align="left" style="padding: 20px 0 0 0; font-size: 16px; line-height: 25px; font-family: 'Montserrat', sans-serif; color: #666666;" class="padding-copy">{{$content}}</td>
                             </tr>
                         </table>
                     </td>
@@ -178,7 +179,7 @@
                                             <td style="padding: 0 0 10px 0;">
                                                 <table cellpadding="0" cellspacing="0" border="0" width="100%">
                                                     <tr>
-                                                        <!-- <td align="left" style="font-family: Arial, sans-serif; color: #333333; font-size: 16px;">Sales Tax</td> -->
+                                                        <!-- <td align="left" style="font-family: 'Montserrat', sans-serif; color: #333333; font-size: 16px;">Sales Tax</td> -->
                                                     </tr>
                                                 </table>
                                             </td>
@@ -190,7 +191,7 @@
                                             <td style="padding: 0 0 10px 0;">
                                                 <table cellpadding="0" cellspacing="0" border="0" width="100%">
                                                     <tr>
-                                                        <!-- <td align="right" style="font-family: Arial, sans-serif; color: #333333; font-size: 16px;">$X.XX</td> -->
+                                                        <!-- <td align="right" style="font-family: 'Montserrat', sans-serif; color: #333333; font-size: 16px;">$X.XX</td> -->
                                                     </tr>
                                                 </table>
                                             </td>
@@ -222,7 +223,7 @@
             <!-- UNSUBSCRIBE COPY -->
             <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center" style="max-width: 500px;" class="responsive-table">
                 <tr>
-                    <td align="center" style="font-size: 12px; line-height: 18px; font-family: Helvetica, Arial, sans-serif; color:#666666;">
+                    <td align="center" style="font-size: 12px; line-height: 18px; font-family: 'Montserrat', sans-serif; color:#666666;">
                         <?php $SiteSettings = DB::table('_site_settings')->get() ?>
                         @foreach($SiteSettings as $Set)
                         {{$Set->location}}
@@ -230,7 +231,7 @@
                         {{$Set->mobile_one}}|{{$Set->mobile_one}}|{{$Set->mobile_two}}
                         <br>
                         <a href="{{url('/')}}" target="_blank" style="color: #666666; text-decoration: none;">{{$Set->sitename}}</a>
-                        <span style="font-family: Arial, sans-serif; font-size: 12px; color: #444444;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+                        <span style="font-family: 'Montserrat', sans-serif; font-size: 12px; color: #444444;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
                         Powered By <a href="https://www.designekta.com/" target="_blank" style="color: #666666; text-decoration: none;">Designekta Studios</a>
                         @endforeach
                     </td>

@@ -3,6 +3,7 @@
 
 <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
 <head>
+    @include('partials.fonts')
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 
      <!-- Basic page needs
@@ -24,9 +25,6 @@
 	============================================ -->
     @include('favicon')
 
-	 <!-- Google web fonts
-	============================================ -->
-     <link href='../../../../fonts.googleapis.com/css2d0f.css?family=Open+Sans:400,700,300' rel='stylesheet' type='text/css'>
 
      <!-- Libs CSS
 	============================================ -->
@@ -51,6 +49,7 @@
 {{--  --}}
 
 
+    @vite('resources/css/typography.css')
  </head>
 
  <body class="res layout-subpage">

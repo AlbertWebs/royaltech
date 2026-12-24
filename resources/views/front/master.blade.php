@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    @include('partials.fonts')
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
@@ -30,7 +31,6 @@
 <link href="{{asset('corporate/css/responsive.css')}}" rel="stylesheet">
 <link href="{{asset('corporate/css/corporate-elegant.css')}}" rel="stylesheet">
 
-<link href="{{asset('fonts.googleapis.com/css26778.css?family=Montserrat:wght@300;400;500;600;700;800;900&amp;family=Nunito+Sans:wght@300;600;700;800;900&amp;display=swap')}}" rel="stylesheet">
 
 @include('favicon')
 @include('tawkto')
@@ -45,6 +45,7 @@
 
 <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
 <!--[if lt IE 9]><script src="{{asset('corporate/js/respond.js')}}"></script><![endif]-->
+    @vite('resources/css/typography.css')
 </head>
 
 <body class="hidden-bar-wrapper">

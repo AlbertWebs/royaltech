@@ -2,6 +2,7 @@
 <html lang="en">
    <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
    <head>
+    @include('partials.fonts')
       <!-- Basic page needs
          ============================================ -->
 
@@ -34,9 +35,6 @@
          ============================================ -->
       @include('favicon')
       @include('tawkto')
-      <!-- Google web fonts
-         ============================================ -->
-      <link href='{{asset('commerce/fonts.googleapis.com/css2d0f.css?family=Open+Sans:400,700,300')}}' rel='stylesheet' type='text/css'>
       <!-- Libs CSS
          ============================================ -->
       <link rel="stylesheet" href="{{asset('commerce/css/bootstrap/css/bootstrap.min.css')}}">
@@ -56,6 +54,7 @@
       <link href="{{asset('commerce/css/responsive.css')}}" rel="stylesheet">
       <!-- E-Commerce Optimized CSS -->
       <link href="{{asset('commerce/css/e-commerce-optimized.css')}}" rel="stylesheet">
+    @vite('resources/css/typography.css')
    </head>
    <body class="res layout-subpage">
       <div id="wrapper" class="wrapper-full ">

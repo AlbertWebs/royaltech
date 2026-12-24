@@ -2,6 +2,7 @@
 <html lang="en">
    <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
    <head>
+    @include('partials.fonts')
       <!-- Basic page needs
          ============================================ -->
       <title>RoyalTech Market - E-commerce</title>
@@ -16,9 +17,6 @@
          ============================================ -->
       @include('favicon')
       @include('tawkto')
-      <!-- Google web fonts
-         ============================================ -->
-      <link href='{{asset('commerce/fonts.googleapis.com/css2d0f.css?family=Open+Sans:400,700,300')}}' rel='stylesheet' type='text/css'>
       <!-- Libs CSS
          ============================================ -->
       <link rel="stylesheet" href="{{asset('commerce/css/bootstrap/css/bootstrap.min.css')}}">
@@ -62,6 +60,7 @@
       <script type="text/javascript" src="{{asset('commerce/js/themejs/application.js')}}"></script>
 
       {{--  --}}
+    @vite('resources/css/typography.css')
    </head>
    <body class="res layout-subpage">
       <div id="wrapper" class="wrapper-full ">

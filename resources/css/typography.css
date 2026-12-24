@@ -1,0 +1,27 @@
+/* Shared by the Tailwind admin and the Bootstrap storefront. */
+html, body {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+}
+
+body :is(.tooltip, .popover, .ui-widget, .fancybox-container, .form-control, input, select, textarea, button):not(.fa, .fas, .far, .fab, .glyphicon) {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Legacy themes and inline styles set weights on individual components. */
+body :is(p, input, select, textarea, .form-control) {
+    font-weight: 400 !important;
+}
+
+body :is(nav, nav a, .navigation a, .navbar-nav a, .nav-link, label, button, .btn, .theme-btn, input[type="submit"], input[type="button"]):not(.fa, .fas, .far, .fab, .glyphicon) {
+    font-weight: 500 !important;
+}
+
+body :is(h1, h2, h3),
+body :is(h1, h2, h3) > :is(a, span, strong) {
+    font-weight: 700 !important;
+}
+
+body h1, body h1 > :is(a, span, strong) {
+    font-weight: 800 !important;
+}

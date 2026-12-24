@@ -2407,7 +2407,7 @@ body {
   color: #555555;
   font-size: 13px;
   line-height: 22px;
-  font-family: Open Sans, sans-serif; }
+  font-family: 'Montserrat', sans-serif; }
 
 .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
   font-family: inherit;
@@ -2781,7 +2781,7 @@ ul.yt-accordion li.accordion-group {
       line-height: 24px; }
     ul.yt-accordion li.accordion-group h3.accordion-heading .fa {
       margin: 0px;
-      font-family: verdana;
+      font-family: 'Montserrat', sans-serif;
       font-size: 17px;
       width: 40px;
       background: #A0A0A0;
