@@ -3342,6 +3342,10 @@
     width: auto !important;
 }
 
+.sticky-header .main-menu .navigation > li.home-link > a::before {
+    content: none !important;
+}
+
 .sticky-header .main-menu .navigation > li > a {
     padding-left: 20px !important;
 }

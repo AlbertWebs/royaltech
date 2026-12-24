@@ -1,7 +1,7 @@
 <ul class="navigation clearfix">
-    <li class="current"><a href="{{url('/')}}"><span class="fa fa-home"></span> Home</a>
-
-    </li> 
+    <li @class(['home-link', 'current' => request()->is('/')])>
+        <a href="{{ url('/') }}" @if(request()->is('/')) aria-current="page" @endif><span class="fa fa-home"></span> Home</a>
+    </li>
     <li class="dropdown hire-dropdown"><a href="#"><span class="fa fa-laptop"></span> Hire</a>
         <ul class="hire-dropdown-menu">
             <li><a href="{{url('/')}}/laptops-for-hire">Laptops</a></li>
