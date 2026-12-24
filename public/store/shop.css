@@ -197,9 +197,16 @@ aside,article {
     overflow: hidden;
 }
 aside {
+    position: sticky;
+    top: 15px;
+    max-height: calc(100vh - 30px);
+    overflow-y: auto;
+    scroll-padding-top: 60px;
     padding-bottom: 12px;
 }
 aside h2 {
+    position: sticky;
+    top: 0;
     background: var(--navy);
     color: white;
     font-size: 18px;
