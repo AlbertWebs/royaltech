@@ -49,6 +49,15 @@
                 <p>Laptop hire offers a range of benefits over purchasing laptops outright. For starters, it can save you money in the long run, as you won't have to pay for the cost of buying new laptops every time your needs change. Additionally, you can rent the latest models and technology, without having to worry about maintenance, repairs or upgrades.</p>
 
                 <p>At the same time, laptop hire is a flexible option, allowing you to rent the equipment for the specific duration you need, from just a few days to several months. You can choose the number of laptops required, the software and specifications that best suit your needs, and even have them delivered and collected from your location.</p>
+
+                <div class="btn-box">
+                    <a href="{{url('/')}}/laptops-for-hire#hire" class="theme-btn btn-style-three btn-primary-large">
+                        <span class="txt">Get Started Now <span class="fa fa-arrow-right"></span></span>
+                    </a>
+                    <a href="{{url('/')}}/e-commerce" class="theme-btn btn-style-three btn-secondary-large">
+                        <span class="txt">View Our Products <span class="fa fa-shopping-cart"></span></span>
+                    </a>
+                </div>
             </div>
             <div class="leasing-gallery">
                 <div class="leasing-photo">
@@ -116,15 +125,6 @@
                 <div class="stat-number">24/7</div>
                 <div class="stat-label">Support</div>
             </div>
-        </div>
-
-        <div class="btn-box">
-            <a href="{{url('/')}}/laptops-for-hire#hire" class="theme-btn btn-style-three btn-primary-large">
-                <span class="txt">Get Started Now <span class="fa fa-arrow-right"></span></span>
-            </a>
-            <a href="{{url('/')}}/e-commerce" class="theme-btn btn-style-three btn-secondary-large">
-                <span class="txt">View Our Products <span class="fa fa-shopping-cart"></span></span>
-            </a>
         </div>
     </div>
 </section>
