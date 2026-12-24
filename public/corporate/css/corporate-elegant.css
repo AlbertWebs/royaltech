@@ -3153,3 +3153,131 @@
     box-shadow: none !important;
     transform: none !important;
 }
+
+/* Navigation dropdowns with a compact hire panel and a multi-column services panel. */
+.main-header .main-menu .navigation > li.hire-dropdown > ul,
+.sticky-header .main-menu .navigation > li.hire-dropdown > ul,
+.main-header .main-menu .navigation > li.mega-dropdown > ul,
+.sticky-header .main-menu .navigation > li.mega-dropdown > ul {
+    top: calc(100% - 4px) !important;
+    display: none !important;
+    gap: 6px 10px;
+    padding: 14px !important;
+    border: 1px solid rgba(29, 51, 92, 0.1) !important;
+    border-top: 3px solid #4a90e2 !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+    box-shadow: 0 18px 45px rgba(18, 35, 67, 0.18) !important;
+    transform: none !important;
+    max-height: min(70vh, 560px);
+    overflow-y: auto;
+}
+
+.main-header .main-menu .navigation > li.hire-dropdown > ul,
+.sticky-header .main-menu .navigation > li.hire-dropdown > ul {
+    left: 0 !important;
+    right: auto !important;
+    width: 400px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.main-header .main-menu .navigation > li.mega-dropdown > ul,
+.sticky-header .main-menu .navigation > li.mega-dropdown > ul {
+    left: auto !important;
+    right: 0 !important;
+    width: min(760px, calc(100vw - 40px)) !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.main-header .main-menu .navigation > li.hire-dropdown:hover > ul,
+.main-header .main-menu .navigation > li.hire-dropdown:focus-within > ul,
+.sticky-header .main-menu .navigation > li.hire-dropdown:hover > ul,
+.sticky-header .main-menu .navigation > li.hire-dropdown:focus-within > ul,
+.main-header .main-menu .navigation > li.mega-dropdown:hover > ul,
+.main-header .main-menu .navigation > li.mega-dropdown:focus-within > ul,
+.sticky-header .main-menu .navigation > li.mega-dropdown:hover > ul,
+.sticky-header .main-menu .navigation > li.mega-dropdown:focus-within > ul {
+    display: grid !important;
+    left: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.main-header .main-menu .navigation > li.hire-dropdown:hover > ul,
+.main-header .main-menu .navigation > li.hire-dropdown:focus-within > ul,
+.sticky-header .main-menu .navigation > li.hire-dropdown:hover > ul,
+.sticky-header .main-menu .navigation > li.hire-dropdown:focus-within > ul {
+    left: 0 !important;
+}
+
+.main-header .main-menu .navigation > li.mega-dropdown:hover > ul,
+.main-header .main-menu .navigation > li.mega-dropdown:focus-within > ul,
+.sticky-header .main-menu .navigation > li.mega-dropdown:hover > ul,
+.sticky-header .main-menu .navigation > li.mega-dropdown:focus-within > ul {
+    right: 0 !important;
+}
+
+.main-header .main-menu .navigation > li.hire-dropdown > ul > li,
+.sticky-header .main-menu .navigation > li.hire-dropdown > ul > li,
+.main-header .main-menu .navigation > li.mega-dropdown > ul > li,
+.sticky-header .main-menu .navigation > li.mega-dropdown > ul > li {
+    width: auto !important;
+    border: 0 !important;
+}
+
+.main-header .main-menu .navigation > li.hire-dropdown > ul > li > a,
+.sticky-header .main-menu .navigation > li.hire-dropdown > ul > li > a,
+.main-header .main-menu .navigation > li.mega-dropdown > ul > li > a,
+.sticky-header .main-menu .navigation > li.mega-dropdown > ul > li > a {
+    min-height: 44px;
+    display: flex !important;
+    align-items: center;
+    padding: 10px 12px !important;
+    margin: 0 !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    color: #243858 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    text-transform: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease !important;
+}
+
+.main-header .main-menu .navigation > li.hire-dropdown > ul > li > a:hover,
+.main-header .main-menu .navigation > li.hire-dropdown > ul > li > a:focus-visible,
+.sticky-header .main-menu .navigation > li.hire-dropdown > ul > li > a:hover,
+.sticky-header .main-menu .navigation > li.hire-dropdown > ul > li > a:focus-visible,
+.main-header .main-menu .navigation > li.mega-dropdown > ul > li > a:hover,
+.main-header .main-menu .navigation > li.mega-dropdown > ul > li > a:focus-visible,
+.sticky-header .main-menu .navigation > li.mega-dropdown > ul > li > a:hover,
+.sticky-header .main-menu .navigation > li.mega-dropdown > ul > li > a:focus-visible {
+    border-color: rgba(74, 144, 226, 0.2) !important;
+    color: #1d335c !important;
+    background: #f1f6fc !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+@media (max-width: 991px) {
+    .main-header .main-menu .navigation > li.hire-dropdown > ul,
+    .sticky-header .main-menu .navigation > li.hire-dropdown > ul,
+    .main-header .main-menu .navigation > li.mega-dropdown > ul,
+    .sticky-header .main-menu .navigation > li.mega-dropdown > ul {
+        width: min(560px, calc(100vw - 40px)) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .main-header .main-menu .navigation > li.hire-dropdown > ul,
+    .sticky-header .main-menu .navigation > li.hire-dropdown > ul,
+    .main-header .main-menu .navigation > li.mega-dropdown > ul,
+    .sticky-header .main-menu .navigation > li.mega-dropdown > ul {
+        width: min(360px, calc(100vw - 32px)) !important;
+        grid-template-columns: 1fr;
+    }
+}

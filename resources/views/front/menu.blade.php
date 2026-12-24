@@ -2,8 +2,8 @@
     <li class="current"><a href="{{url('/')}}"><span class="fa fa-home"></span> Home</a>
 
     </li> 
-    <li class="dropdown"><a href="#"><span class="fa fa-laptop"></span> Hire</a>
-        <ul>
+    <li class="dropdown hire-dropdown"><a href="#"><span class="fa fa-laptop"></span> Hire</a>
+        <ul class="hire-dropdown-menu">
             <li><a href="{{url('/')}}/laptops-for-hire">Laptops</a></li>
             <li><a href="{{url('/')}}/tablets-for-hire">Tablets</a></li>
             <li><a href="{{url('/')}}/macbook-for-hire">MacBooks</a></li>
@@ -25,8 +25,8 @@
 
     </li>
 
-    <li class="dropdown"><a href="#">Our Services</a>
-        <ul>
+    <li class="dropdown mega-dropdown"><a href="#">Our Services</a>
+        <ul class="mega-dropdown-menu">
             <?php $Services = DB::table('services')->get(); ?>
             @foreach ($Services as $Ser)
             <li><a href="{{url('/')}}/center-of-excellence/{{$Ser->slung}}">{{$Ser->title}}</a></li>
