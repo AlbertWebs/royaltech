@@ -44,7 +44,7 @@
     </div>
     
     <div class="p-6">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             @forelse($Product as $item)
             <div class="bg-white rounded-xl border border-gray-200 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
                 <!-- Product Image Section -->
@@ -128,12 +128,12 @@
                 
                 <!-- Actions Section with Background -->
                 <div class="bg-gradient-to-r from-gray-50 to-gray-100 px-6 py-4 border-t border-gray-200">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <a href="{{url('/')}}/e-commerce/product/{{$item->slung}}" target="_blank" 
                            class="text-sm text-indigo-600 hover:text-indigo-700 font-medium inline-flex items-center">
                             <i class="fa fa-external-link mr-1.5"></i> View Product
                         </a>
-                        <div class="flex items-center space-x-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <a href="{{url('/')}}/admin/editProducts/{{$item->id}}" 
                                class="inline-flex items-center px-5 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all shadow-md hover:shadow-lg">
                                 <i class="fa fa-pencil mr-2"></i> Edit
