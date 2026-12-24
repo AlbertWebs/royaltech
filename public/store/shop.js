@@ -109,9 +109,12 @@
             if (wishlist) render(false);
         };
         const add = card.querySelector('[data-add]');
+        const idleLabel = add.innerHTML;
         add.onclick = async () => {
             if (add.disabled) return;
             all('[data-add]').forEach(button => button.disabled = true);
+            add.setAttribute('aria-busy', 'true');
+            add.innerHTML = '<i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Adding…';
             try {
                 const response = await fetch(add.dataset.add, {cache:'no-store', headers:{Accept:'application/json'}});
                 if (!response.ok) throw Error();
@@ -120,7 +123,11 @@
                 $('#total').textContent = 'KES ' + Number(data.cartTotal).toLocaleString('en-KE',{minimumFractionDigits:2});
                 confirmAddition(card);
             } catch { notify('Unable to confirm. Check your cart before retrying.'); }
-            finally { all('[data-add]').forEach(button => button.disabled = false); }
+            finally {
+                add.innerHTML = idleLabel;
+                add.removeAttribute('aria-busy');
+                all('[data-add]').forEach(button => button.disabled = false);
+            }
         };
     }
 

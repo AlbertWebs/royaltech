@@ -338,6 +338,18 @@ article .actions a {
     background: #103b76;
     color: white;
 }
+article [data-add]:disabled {
+    cursor: wait;
+}
+article [data-add][aria-busy="true"] {
+    background: var(--navy);
+    color: white;
+}
+@media (prefers-reduced-motion: reduce) {
+    article [data-add] .fa-spin {
+        animation: none;
+    }
+}
 #more {
     display: block;
     margin: 28px auto;
@@ -358,7 +370,7 @@ footer .wrap {
     top: max(16px, env(safe-area-inset-top));
     right: 16px;
     width: min(380px, 100vw - 32px);
-    z-index: 10;
+    z-index: 110;
     border-radius: 15px;
     overflow: hidden;
     box-shadow: 0 12px 36px #08295730, 0 2px 6px #08295718;
