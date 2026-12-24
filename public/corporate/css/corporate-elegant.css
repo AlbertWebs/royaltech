@@ -3078,8 +3078,10 @@
 
 .sticky-header .pull-right {
     float: none !important;
+    flex: 1 1 auto !important;
     display: flex !important;
     align-items: center !important;
+    justify-content: flex-end !important;
     height: 100% !important;
     margin: 0 !important;
 }
@@ -3093,6 +3095,10 @@
     padding: 0 !important;
     margin: 0 !important;
     float: none !important;
+}
+
+.sticky-header .main-menu {
+    flex: 0 1 auto !important;
 }
 
 .sticky-header .main-menu .navigation,
