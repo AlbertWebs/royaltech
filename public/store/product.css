@@ -1,0 +1,124 @@
+#product {
+    display: flow-root;
+    clear: both;
+    container-type: inline-size;
+}
+#product .purchase-row {
+    display: grid;
+    grid-template-columns: auto 1.15fr 1fr auto;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+}
+.purchase-qty,
+.purchase-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border-radius: 9px;
+    white-space: nowrap;
+}
+.purchase-qty {
+    border: 1px solid #cad5e5;
+    background: #f5f8fd;
+    color: #092957;
+}
+.purchase-qty label {
+    margin: 0 4px 0 10px;
+    font-size: 13px;
+}
+.purchase-qty .input-group-addon {
+    width: 30px;
+    height: 100%;
+    padding: 0;
+    font-size: 18px;
+    background: transparent;
+    border: 0;
+    color: inherit;
+}
+.purchase-qty .form-control {
+    width: 34px;
+    padding: 0;
+    text-align: center;
+    border: 0;
+    box-shadow: none;
+    color: inherit;
+}
+#product .purchase-action {
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #00851d;
+    color: white;
+    border: 1px solid transparent;
+}
+#product .add-to-cart {
+    background: white;
+    color: #092957;
+    border-color: currentColor;
+}
+#product .purchase-action:hover,
+#product .purchase-action:focus-visible {
+    background: #092957;
+    color: white;
+}
+#product .purchase-row .list-inline {
+    margin: 0;
+}
+#product .purchase-row .wishlist {
+    padding: 0;
+}
+@container (max-width: 460px) {
+    #product .purchase-row {
+        grid-template-columns: auto 1.15fr 1fr;
+        gap: 7px;
+    }
+    .purchase-row .add-to-links {
+        grid-column: 1 / -1;
+        justify-self: end;
+    }
+}
+@container (max-width: 365px) {
+    .purchase-qty label {
+        margin: 0 0 0 5px;
+        font-size: 11px;
+    }
+    #product .purchase-action i {
+        display: none;
+    }
+    #product .purchase-action {
+        font-size: 12px;
+    }
+    .purchase-qty .input-group-addon {
+        width: 26px;
+    }
+}
+
+/* Highlight the whole policy tile without moving adjacent tiles. */
+.slider-products .policy-detail .banner-policy .policy {
+    transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+.slider-products .banner-policy .policy a {
+    display: flow-root;
+    transition: color 180ms ease;
+}
+.slider-products .banner-policy .policy:is(:hover, :focus-within) {
+    background-color: #e1efff;
+    box-shadow: inset 4px 0 #105dc5;
+}
+.slider-products .banner-policy .policy:is(:hover, :focus-within) a {
+    color: #092957;
+}
+.slider-products .banner-policy .policy a:focus-visible {
+    outline: 2px solid #105dc5;
+    outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .slider-products .policy .ico-policy {
+        transition: transform 180ms ease;
+    }
+    .slider-products .policy:is(:hover, :focus-within) .ico-policy {
+        transform: translateY(-2px) scale(1.06);
+    }
+}

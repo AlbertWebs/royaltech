@@ -122,31 +122,25 @@
 
 
 
-                                <div class="form-group box-info-product">
-                                    <div class="option quantity">
-                                        <div class="input-group quantity-control" unselectable="on" style="-webkit-user-select: none;">
-                                            <label>Qty </label>
-                                            <input class="form-control" type="text" name="quantity" value="1" />
-                                            <input type="hidden" name="product_id" value="50" />
-                                            <span class="input-group-addon product_quantity_down">− </span>
-                                            <span class="input-group-addon product_quantity_up">+ </span>
-                                        </div>
+                                <div class="form-group box-info-product purchase-row">
+                                    <div class="quantity-control purchase-qty">
+                                        <label for="product-qty">Qty</label>
+                                        <button type="button" class="input-group-addon" aria-label="Decrease quantity">−</button>
+                                        <input class="form-control" id="product-qty" inputmode="numeric" name="quantity" value="1">
+                                        <button type="button" class="input-group-addon" aria-label="Increase quantity">+</button>
+                                        <input type="hidden" name="product_id" value="{{ $Pro->id }}">
                                     </div>
-                                    <div class="cart">
-                                       <a style="border:2px solid #1c2c52; border-radius:10px;" href="{{url('/')}}/e-commerce/shopping-cart/add-to-cart/{{$Pro->id}}" data-url="{{url('/')}}/e-commerce/shopping-cart/add-to-cart/{{$Pro->id}}" class="addToCart add-to-cart btn btn-mega btn-lg" data-toggle="tooltip" title="" onclick="cart.add('{{$Pro->id}}', '1');" data-original-title="Add to Cart"><i class="fa fa-shopping-cart"></i> <span class="hidden-xs">Add to Cart</span></a>
+                                       <a href="{{url('/')}}/e-commerce/shopping-cart/add-to-cart/{{$Pro->id}}" data-url="{{url('/')}}/e-commerce/shopping-cart/add-to-cart/{{$Pro->id}}" class="addToCart add-to-cart purchase-action" data-toggle="tooltip" title="" onclick="cart.add('{{$Pro->id}}', '1');" data-original-title="Add to Cart"><i class="fa fa-shopping-cart"></i> <span>Add to Cart</span></a>
                                        <a
-                                            style="border:2px solid #1c2c52; border-radius:10px;"
                                             href="https://wa.me/254724404935?text=Hello%20I%20would%20like%20to%20buy%20this%20product:%20{{$Pro->name}}%20-%20{{url('/')}}/e-commerce/product/{{$Pro->slung}}"
                                             target="_blank"
-                                            class="btn btn-mega btn-lg"
+                                            class="purchase-action"
                                             data-toggle="tooltip"
                                             title="Buy Now on WhatsApp"
                                         >
                                             <i class="fa fa-whatsapp"></i>
-                                            <span class="hidden-xs">Buy Now</span>
+                                            <span>Buy Now</span>
                                         </a>
-
-                                    </div>
                                     <div class="add-to-links wish_comp">
                                         <ul class="blank list-inline">
                                             <li class="wishlist">

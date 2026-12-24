@@ -89,6 +89,7 @@
 </script>
     @vite('resources/css/typography.css')
     <link rel="stylesheet" href="{{ asset('store/header.css') }}?v={{ filemtime(public_path('store/header.css')) }}">
+    <link rel="stylesheet" href="{{ asset('store/product.css') }}?v={{ filemtime(public_path('store/product.css')) }}">
     <script defer src="{{ asset('store/header.js') }}?v={{ filemtime(public_path('store/header.js')) }}"></script>
    </head>
    <body class="res layout-subpage">
