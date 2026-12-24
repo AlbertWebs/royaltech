@@ -3341,3 +3341,51 @@
 .sticky-header .main-menu .navigation > li > a {
     padding-left: 20px !important;
 }
+
+/* Dropdown links use one trailing arrow instead of the legacy double-slash marker. */
+.main-header .main-menu .navigation > li.hire-dropdown > ul > li > a::before,
+.main-header .main-menu .navigation > li.mega-dropdown > ul > li > a::before,
+.sticky-header .main-menu .navigation > li.hire-dropdown > ul > li > a::before,
+.sticky-header .main-menu .navigation > li.mega-dropdown > ul > li > a::before {
+    content: '→' !important;
+    position: absolute !important;
+    top: 50% !important;
+    right: 12px !important;
+    left: auto !important;
+    opacity: 0 !important;
+    color: #4a90e2 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    transform: translate(-4px, -50%) !important;
+    transition: opacity 160ms ease, transform 160ms ease !important;
+}
+
+.main-header .main-menu .navigation > li.hire-dropdown > ul > li > a,
+.main-header .main-menu .navigation > li.mega-dropdown > ul > li > a,
+.sticky-header .main-menu .navigation > li.hire-dropdown > ul > li > a,
+.sticky-header .main-menu .navigation > li.mega-dropdown > ul > li > a {
+    padding-left: 12px !important;
+    padding-right: 34px !important;
+}
+
+.main-header .main-menu .navigation > li.hire-dropdown > ul > li:hover > a::before,
+.main-header .main-menu .navigation > li.hire-dropdown > ul > li > a:focus-visible::before,
+.main-header .main-menu .navigation > li.mega-dropdown > ul > li:hover > a::before,
+.main-header .main-menu .navigation > li.mega-dropdown > ul > li > a:focus-visible::before,
+.sticky-header .main-menu .navigation > li.hire-dropdown > ul > li:hover > a::before,
+.sticky-header .main-menu .navigation > li.hire-dropdown > ul > li > a:focus-visible::before,
+.sticky-header .main-menu .navigation > li.mega-dropdown > ul > li:hover > a::before,
+.sticky-header .main-menu .navigation > li.mega-dropdown > ul > li > a:focus-visible::before {
+    opacity: 1 !important;
+    transform: translate(0, -50%) !important;
+}
+
+.main-header .main-menu .navigation > li.hire-dropdown > ul > li:hover > a,
+.main-header .main-menu .navigation > li.mega-dropdown > ul > li:hover > a,
+.sticky-header .main-menu .navigation > li.hire-dropdown > ul > li:hover > a,
+.sticky-header .main-menu .navigation > li.mega-dropdown > ul > li:hover > a {
+    padding-left: 12px !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
