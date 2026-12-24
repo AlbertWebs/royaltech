@@ -3051,16 +3051,80 @@
     bottom: 22px;
 }
 
-/* Keep the scrolled navigation aligned and spaced like the regular header. */
-.sticky-header .main-menu .navbar-collapse,
+/* Keep the scrolled header compact, with the same menu alignment and item spacing. */
+.sticky-header {
+    height: 90px !important;
+    min-height: 90px !important;
+    padding: 0 !important;
+}
+
+.sticky-header > .auto-container {
+    height: 100% !important;
+    min-height: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.sticky-header .logo.pull-left {
+    float: none !important;
+    flex: 0 0 auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.sticky-header .pull-right {
+    float: none !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    margin: 0 !important;
+}
+
+.sticky-header .main-menu,
+.sticky-header .main-menu .navbar-collapse {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    float: none !important;
+}
+
 .sticky-header .main-menu .navigation,
 .sticky-header .main-menu .navigation.clearfix {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.sticky-header .main-menu .navigation > li,
+.sticky-header .main-menu .navigation.clearfix > li {
+    display: flex !important;
+    align-items: center !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 3px !important;
 }
 
 .sticky-header .main-menu .navigation > li > a,
 .sticky-header .main-menu .navigation.clearfix > li > a {
-    padding: 33px 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 12px !important;
     line-height: 1.2 !important;
+}
+
+.sticky-header .outer-box {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    margin: 0 0 0 18px !important;
 }
