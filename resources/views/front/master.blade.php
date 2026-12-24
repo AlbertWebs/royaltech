@@ -29,7 +29,7 @@
 <link href="{{asset('corporate/css/bootstrap.css')}}" rel="stylesheet">
 <link href="{{ asset('corporate/css/style.css') }}?v={{ filemtime(public_path('corporate/css/style.css')) }}" rel="stylesheet">
 <link href="{{ asset('corporate/css/responsive.css') }}?v={{ filemtime(public_path('corporate/css/responsive.css')) }}" rel="stylesheet">
-<link href="{{asset('corporate/css/corporate-elegant.css')}}" rel="stylesheet">
+<link href="{{ asset('corporate/css/corporate-elegant.css') }}?v={{ filemtime(public_path('corporate/css/corporate-elegant.css')) }}" rel="stylesheet">
 
 
 @include('favicon')

@@ -36,7 +36,7 @@
 
 .about-section.leasing-services-section .sec-title {
     margin-bottom: 70px;
-    text-align: center;
+    text-align: left;
 }
 
 .about-section.leasing-services-section .sec-title .title {
@@ -55,8 +55,7 @@
     content: '';
     position: absolute;
     bottom: -15px;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
     width: 80px;
     height: 4px;
     background: linear-gradient(90deg, #1c2c52, #4a90e2, #1c2c52);
@@ -1486,7 +1485,7 @@
     
     .about-section.leasing-services-section .content-column,
     .about-section.leasing-services-section .images-column {
-        padding: 0;
+        padding: 0 15px;
         margin-bottom: 40px;
     }
     
