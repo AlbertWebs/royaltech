@@ -309,7 +309,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/GT-1.jpeg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                     <div class="category">Guaranty Trust Bank</div>
                                 </div>
@@ -327,7 +326,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/GT-2.jpeg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                     <div class="category">Guaranty Trust Bank</div>
                                 </div>
@@ -345,7 +343,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/GT-3.jpeg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                     <div class="category">Guaranty Trust Bank</div>
                                 </div>
@@ -363,7 +360,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/g3.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                     <div class="category">Muthaiga Golf Club</div>
                                 </div>
@@ -381,7 +377,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/g1.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                     <div class="category">Muthaiga Golf Club</div>
                                 </div>
@@ -399,7 +394,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/g2.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                     <div class="category">Muthaiga Golf Club</div>
                                 </div>
@@ -417,7 +411,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/index1.jpeg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                     <div class="category">IEBC Tallying Center 2022 General Elections</div>
                                 </div>
@@ -435,7 +428,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/index2.jpeg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                     <div class="category">IEBC Tallying Center 2022 General Elections</div>
                                 </div>
@@ -453,7 +445,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/index.jpeg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                     <div class="category">IEBC Tallying Center 2022 General Elections</div>
                                 </div>
@@ -471,7 +462,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/mwalimu-1.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                     <div class="category">Mwalimu Sacco</div>
                                 </div>
@@ -489,7 +479,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/mwalimu-2.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                     <div class="category">Mwalimu Sacco</div>
                                 </div>
@@ -507,7 +496,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/mwalimu-3.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                     <div class="category">Mwalimu Sacco</div>
                                 </div>
@@ -526,7 +514,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/p1.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                 </div>
                                 <a href="#" class="arrow flaticon-long-arrow-pointing-to-the-right"></a>
@@ -543,7 +530,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/p2.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                 </div>
                                 <a href="#" class="arrow flaticon-long-arrow-pointing-to-the-right"></a>
@@ -560,7 +546,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/p3.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                 </div>
                                 <a href="#" class="arrow flaticon-long-arrow-pointing-to-the-right"></a>
@@ -577,7 +562,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/p4.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                 </div>
                                 <a href="#" class="arrow flaticon-long-arrow-pointing-to-the-right"></a>
@@ -594,7 +578,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/p5.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                 </div>
                                 <a href="#" class="arrow flaticon-long-arrow-pointing-to-the-right"></a>
@@ -611,7 +594,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/p6.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                 </div>
                                 <a href="#" class="arrow flaticon-long-arrow-pointing-to-the-right"></a>
@@ -628,7 +610,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/p7.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                 </div>
                                 <a href="#" class="arrow flaticon-long-arrow-pointing-to-the-right"></a>
@@ -645,7 +626,6 @@ breaking your savings account.
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/p8.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">RoyalTech Computers LTD</a></h4>
                                     <div class="category">Custom High Performance Laptops</div>
                                 </div>
                                 <a href="#" class="arrow flaticon-long-arrow-pointing-to-the-right"></a>
