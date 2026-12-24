@@ -8,35 +8,18 @@
    ============================================ */
 
 .about-section.leasing-services-section {
-    padding: 120px 0;
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
-    position: relative;
-    overflow: hidden;
+    padding: 64px 0 80px;
+    background: #fff;
 }
 
-.about-section.leasing-services-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #e0e0e0 50%, transparent);
-}
-
-.about-section.leasing-services-section::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #e0e0e0 50%, transparent);
+.leasing-container {
+    width: min(1460px, 92%);
+    margin-inline: auto;
 }
 
 .about-section.leasing-services-section .sec-title {
-    margin-bottom: 70px;
-    text-align: left;
+    margin-bottom: 64px;
+    text-align: center;
 }
 
 .about-section.leasing-services-section .sec-title .title {
@@ -44,7 +27,8 @@
     font-weight: 800;
     color: #1c2c52;
     letter-spacing: -1px;
-    margin-bottom: 20px;
+    margin-bottom: 0;
+    line-height: 1.2;
     position: relative;
     display: inline-block;
     font-family: 'Montserrat', sans-serif;
@@ -54,8 +38,9 @@
 .about-section.leasing-services-section .sec-title .title::after {
     content: '';
     position: absolute;
-    bottom: -15px;
-    left: 0;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
     width: 80px;
     height: 4px;
     background: linear-gradient(90deg, #1c2c52, #4a90e2, #1c2c52);
@@ -71,24 +56,15 @@
     font-family: 'Montserrat', sans-serif;
 }
 
-.about-section.leasing-services-section .content-column {
-    padding-right: 50px;
-    display: flex;
-    align-items: center;
-}
-
-.about-section.leasing-services-section .content {
-    position: relative;
-}
-
-.about-section.leasing-services-section .content-wrapper {
-    max-width: 100%;
-    margin-bottom: 40px;
+.leasing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+    gap: clamp(28px, 2vw, 40px);
 }
 
 .about-section.leasing-services-section .content .lead-text {
     font-size: 18px;
-    line-height: 1.9;
+    line-height: 1.75;
     color: #1c2c52;
     margin-bottom: 30px;
     font-weight: 600;
@@ -100,7 +76,7 @@
 
 .about-section.leasing-services-section .content p {
     font-size: 16px;
-    line-height: 1.85;
+    line-height: 1.75;
     color: #4a5568;
     margin-bottom: 22px;
     font-weight: 400;
@@ -114,7 +90,7 @@
 /* Features Grid */
 .about-section.leasing-services-section .features-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
     gap: 25px;
     margin: 45px 0 40px;
     padding: 35px;
@@ -202,7 +178,8 @@
 
 /* Button Styles */
 .about-section.leasing-services-section .btn-box {
-    margin-top: 45px;
+    margin-top: 36px;
+    justify-content: center;
     display: flex;
     gap: 15px;
     flex-wrap: wrap;
@@ -247,193 +224,48 @@
     box-shadow: 0 5px 20px rgba(28, 44, 82, 0.3);
 }
 
-/* Images Column Enhanced */
-.about-section.leasing-services-section .images-column {
+.leasing-gallery {
     position: relative;
-    padding-left: 50px;
+    display: grid;
+    grid-template-rows: 5fr 4fr;
+    gap: 26px;
 }
 
-.about-section.leasing-services-section .images-column .pattern-layer {
-    position: absolute;
-    top: -40px;
-    right: -40px;
-    width: 250px;
-    height: 250px;
-    opacity: 0.06;
-    z-index: 1;
-    background-image: url('../images/background/pattern-1.png');
-    background-repeat: no-repeat;
-    background-size: contain;
-}
-
-.about-section.leasing-services-section .images-outer {
-    position: relative;
-    z-index: 2;
-    margin-bottom: 30px;
-    display: flex !important;
-    flex-direction: column;
-    gap: 25px;
-    width: 100%;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
-
-.about-section.leasing-services-section .images-outer.parallax-scene-1 {
-    pointer-events: auto;
-}
-
-.about-section.leasing-services-section .images-outer .image-wrapper,
-.about-section.leasing-services-section .images-outer .image-wrapper-second {
-    visibility: visible !important;
-    opacity: 1 !important;
-    display: block !important;
-    width: 100% !important;
-}
-
-.about-section.leasing-services-section .images-outer .image {
-    visibility: visible !important;
-    opacity: 1 !important;
-    display: block !important;
-}
-
-.about-section.leasing-services-section .image-wrapper {
-    position: relative !important;
-    width: 100% !important;
-    display: block !important;
-    overflow: visible !important;
-    margin-bottom: 25px;
-}
-
-.about-section.leasing-services-section .image-wrapper-second {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    position: relative !important;
-    width: 100% !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    clear: both;
-}
-
-.about-section.leasing-services-section .image-wrapper-second .image {
-    width: 100% !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    position: relative !important;
-}
-
-.about-section.leasing-services-section .image-wrapper-second .image img {
-    width: 100% !important;
-    height: auto !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    border-radius: 16px;
-}
-
-.about-section.leasing-services-section .image-wrapper-second .image {
-    width: 100% !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
-
-.about-section.leasing-services-section .image-wrapper-second .image img {
-    width: 100% !important;
-    height: auto !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    border-radius: 16px;
-}
-
-.about-section.leasing-services-section .images-outer .image {
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 25px 70px rgba(28, 44, 82, 0.2);
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-    position: relative;
-    width: 100% !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    margin-bottom: 0;
-}
-
-.about-section.leasing-services-section .images-outer .image::before {
+.leasing-gallery::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(28, 44, 82, 0.1) 0%, transparent 100%);
-    z-index: 1;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    top: -45px;
+    right: -12px;
+    width: 180px;
+    height: 90px;
+    background: radial-gradient(#c8e5ff 1.5px, transparent 2px) 0 0 / 16px 16px;
 }
 
-.about-section.leasing-services-section .images-outer .image:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 30px 80px rgba(28, 44, 82, 0.25);
-}
-
-.about-section.leasing-services-section .images-outer .image:hover::before {
-    opacity: 1;
-}
-
-.about-section.leasing-services-section .images-outer .image img {
-    width: 100%;
-    height: auto;
-    display: block !important;
-    border-radius: 16px;
-    transition: transform 0.4s ease;
+.leasing-photo {
     position: relative;
-    z-index: 1;
-    visibility: visible !important;
-    opacity: 1 !important;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(28, 44, 82, 0.1);
 }
 
-.about-section.leasing-services-section .images-outer .image:hover img {
-    transform: scale(1.05);
+.leasing-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 17%;
 }
 
-/* Image Badge */
 .about-section.leasing-services-section .image-badge {
-    position: absolute !important;
-    top: 20px !important;
-    right: 20px !important;
-    background: #1d335c !important;
-    padding: 15px 20px !important;
+    position: absolute;
+    top: 30px;
+    right: 16px;
+    background: #102b55;
+    padding: 15px 20px;
     border-radius: 12px;
-    box-shadow: 0 8px 25px rgba(29, 51, 92, 0.4) !important;
-    z-index: 1000 !important;
     text-align: center;
-    color: #ffffff !important;
-    animation: pulse 2s infinite;
-    pointer-events: none;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    width: auto !important;
-    height: auto !important;
-    min-width: auto !important;
-    min-height: auto !important;
-    transform: none !important;
-    -webkit-transform: none !important;
-    -moz-transform: none !important;
-    -ms-transform: none !important;
-    -o-transform: none !important;
-}
-
-@keyframes pulse {
-    0%, 100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.05);
-    }
+    color: white;
 }
 
 .about-section.leasing-services-section .image-badge .badge-text {
@@ -1483,16 +1315,27 @@
         padding: 80px 0;
     }
     
-    .about-section.leasing-services-section .content-column,
-    .about-section.leasing-services-section .images-column {
-        padding: 0 15px;
-        margin-bottom: 40px;
+    .leasing-layout {
+        grid-template-columns: 1fr;
     }
-    
-    .about-section.leasing-services-section .images-column {
-        margin-bottom: 0;
+
+    .leasing-gallery {
+        grid-template-rows: auto auto;
+        gap: 16px;
     }
-    
+
+    .leasing-gallery::before {
+        display: none;
+    }
+
+    .leasing-photo {
+        aspect-ratio: 2 / 1;
+    }
+
+    .about-section.leasing-services-section .sec-title {
+        margin-bottom: 36px;
+    }
+
     .about-section.leasing-services-section .features-grid {
         grid-template-columns: 1fr;
         gap: 20px;

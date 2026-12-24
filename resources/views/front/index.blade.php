@@ -36,122 +36,95 @@
 
 <!-- About Section -->
 <section class="about-section leasing-services-section">
-    <div class="outer-container">
+    <div class="leasing-container">
         <!-- Sec Title -->
         <div class="sec-title">
             <div class="title">Laptop Leasing Services</div>
             <p class="section-subtitle">Premium Technology Solutions for Your Business Needs</p>
         </div>
-        <div class="row clearfix">
+        <div class="leasing-layout">
+            <div class="content">
+                <p class="lead-text">If you're looking for a reliable and cost-effective solution for short-term computer needs, laptop hire is an excellent choice. Whether you're a small business, a conference organizer, or an individual, renting laptops can provide you with the technology you need, when you need it.</p>
 
-            <!-- Content Column -->
-            <div class="content-column col-lg-6 col-md-12 col-sm-12">
-                <div class="inner-column">
-                    {{--  --}}
-                    <div class="content">
-                        <div class="content-wrapper">
-                            <p class="lead-text">If you're looking for a reliable and cost-effective solution for short-term computer needs, laptop hire is an excellent choice. Whether you're a small business, a conference organizer, or an individual, renting laptops can provide you with the technology you need, when you need it.</p>
+                <p>Laptop hire offers a range of benefits over purchasing laptops outright. For starters, it can save you money in the long run, as you won't have to pay for the cost of buying new laptops every time your needs change. Additionally, you can rent the latest models and technology, without having to worry about maintenance, repairs or upgrades.</p>
 
-                            <p>Laptop hire offers a range of benefits over purchasing laptops outright. For starters, it can save you money in the long run, as you won't have to pay for the cost of buying new laptops every time your needs change. Additionally, you can rent the latest models and technology, without having to worry about maintenance, repairs or upgrades.</p>
-
-                            <p>At the same time, laptop hire is a flexible option, allowing you to rent the equipment for the specific duration you need, from just a few days to several months. You can choose the number of laptops required, the software and specifications that best suit your needs, and even have them delivered and collected from your location.</p>
-                        </div>
-
-                        <!-- Key Features -->
-                        <div class="features-grid">
-                            <div class="feature-item">
-                                <div class="feature-icon">
-                                    <span class="fa fa-check-circle"></span>
-                                </div>
-                                <div class="feature-content">
-                                    <h5>Latest Technology</h5>
-                                    <p>Access to newest models & specs</p>
-                                </div>
-                            </div>
-                            <div class="feature-item">
-                                <div class="feature-icon">
-                                    <span class="fa fa-usd"></span>
-                                </div>
-                                <div class="feature-content">
-                                    <h5>Cost Effective</h5>
-                                    <p>Save money without long-term commitment</p>
-                                </div>
-                            </div>
-                            <div class="feature-item">
-                                <div class="feature-icon">
-                                    <span class="fa fa-calendar"></span>
-                                </div>
-                                <div class="feature-content">
-                                    <h5>Flexible Duration</h5>
-                                    <p>Rent from days to months</p>
-                                </div>
-                            </div>
-                            <div class="feature-item">
-                                <div class="feature-icon">
-                                    <span class="fa fa-wrench"></span>
-                                </div>
-                                <div class="feature-content">
-                                    <h5>Full Support</h5>
-                                    <p>Maintenance & technical assistance included</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="btn-box">
-                            <a href="{{url('/')}}/laptops-for-hire#hire" class="theme-btn btn-style-three btn-primary-large">
-                                <span class="txt">Get Started Now <span class="fa fa-arrow-right"></span></span>
-                            </a>
-                            <a href="{{url('/')}}/e-commerce" class="theme-btn btn-style-three btn-secondary-large">
-                                <span class="txt">View Our Products <span class="fa fa-shopping-cart"></span></span>
-                            </a>
-                            {{-- <a href="http://localhost:8000/macbook-for-hire" class="theme-btn btn-style-three"><span class="txt"><span class="fa fa-desktop"></span> Rent Macbook Instead</span></a>
-                            <a href="http://localhost:8000/e-commerce" class="theme-btn btn-style-three"><span class="txt"><span class="fa fa-shopping-cart"></span> Shop Online</span></a> --}}
-                        </div>
-                    </div>
-                    {{--  --}}
-                </div>
+                <p>At the same time, laptop hire is a flexible option, allowing you to rent the equipment for the specific duration you need, from just a few days to several months. You can choose the number of laptops required, the software and specifications that best suit your needs, and even have them delivered and collected from your location.</p>
             </div>
-
-            <!-- Images Column -->
-            <div class="images-column col-lg-6 col-md-12 col-sm-12">
-                <div class="pattern-layer"></div>
-                <div class="images-outer parallax-scene-1">
-                    <div class="image-wrapper">
-                        <div class="image" data-depth="0.10">
-                            <img src="{{url('/')}}/uploads/portfolio/GT-2.jpeg" alt="Laptop Leasing Services" />
-                        </div>
-                        <div class="image-badge">
-                            <span class="badge-text">10+ Years</span>
-                            <span class="badge-subtext">Experience</span>
-                        </div>
-                    </div>
-                    <div class="image-wrapper image-wrapper-second">
-                        <div class="image" data-depth="0.10">
-                            <img src="{{url('/')}}/uploads/portfolio/GT-1.jpeg" alt="Laptop Leasing Services" />
-                        </div>
+            <div class="leasing-gallery">
+                <div class="leasing-photo">
+                    <img src="{{ asset('uploads/portfolio/GT-2.jpeg') }}" alt="Rental laptops set up for a training session">
+                    <div class="image-badge">
+                        <span class="badge-text">10+ Years</span>
+                        <span class="badge-subtext">Experience</span>
                     </div>
                 </div>
-                <!-- Stats Box -->
-                <div class="stats-box">
-                    <div class="stat-item">
-                        <div class="stat-number">1000+</div>
-                        <div class="stat-label">Laptops Available</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">500+</div>
-                        <div class="stat-label">Happy Clients</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">24/7</div>
-                        <div class="stat-label">Support</div>
-                    </div>
+                <div class="leasing-photo">
+                    <img src="{{ asset('uploads/portfolio/GT-1.jpeg') }}" alt="Rows of laptops in a conference room">
                 </div>
             </div>
-                {{-- <a href="{{url('/')}}/laptops-for-hire" class="learn"><span class="arrow flaticon-long-arrow-pointing-to-the-right"></span>Learn More About Our Story</a> --}}
+        </div>
 
-
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <span class="fa fa-check-circle"></span>
+                </div>
+                <div class="feature-content">
+                    <h5>Latest Technology</h5>
+                    <p>Access to newest models & specs</p>
+                </div>
             </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <span class="fa fa-usd"></span>
+                </div>
+                <div class="feature-content">
+                    <h5>Cost Effective</h5>
+                    <p>Save money without long-term commitment</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <span class="fa fa-calendar"></span>
+                </div>
+                <div class="feature-content">
+                    <h5>Flexible Duration</h5>
+                    <p>Rent from days to months</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <span class="fa fa-wrench"></span>
+                </div>
+                <div class="feature-content">
+                    <h5>Full Support</h5>
+                    <p>Maintenance & technical assistance included</p>
+                </div>
+            </div>
+        </div>
 
+        <div class="stats-box">
+            <div class="stat-item">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Laptops Available</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Support</div>
+            </div>
+        </div>
+
+        <div class="btn-box">
+            <a href="{{url('/')}}/laptops-for-hire#hire" class="theme-btn btn-style-three btn-primary-large">
+                <span class="txt">Get Started Now <span class="fa fa-arrow-right"></span></span>
+            </a>
+            <a href="{{url('/')}}/e-commerce" class="theme-btn btn-style-three btn-secondary-large">
+                <span class="txt">View Our Products <span class="fa fa-shopping-cart"></span></span>
+            </a>
         </div>
     </div>
 </section>
