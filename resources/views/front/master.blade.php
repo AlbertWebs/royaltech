@@ -114,18 +114,7 @@
                     </nav><!-- Main Menu End-->
 
 					<!-- Main Menu End-->
-					<div class="outer-box clearfix">
-
-						<!-- Cart Box -->
-						{{-- @include('front.carts') --}}
-
-						<!-- Search Btn -->
-						<div class="search-box-btn search-box-outer"><span class="icon fa fa-search"></span></div>
-
-						<!-- Nav Btn -->
-						<div class="nav-btn navSidebar-button"><span class="icon flaticon-menu"></span></div>
-
-					</div>
+					@include('front.sticky-actions')
 
                 </div>
             </div>
@@ -137,7 +126,7 @@
             <div class="close-btn"><span class="icon flaticon-multiply"></span></div>
 
             <nav class="menu-box">
-                <div class="nav-logo"><a href="{{url('/')}}"><img src="#" alt="" title=""></a></div>
+                <div class="nav-logo"><a href="{{url('/')}}"><img src="{{ asset('uploads/Royaltech-Original-1.png') }}" alt="RoyalTech Computers Limited"></a></div>
                 <div class="menu-outer"><!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header--></div>
             </nav>
         </div><!-- End Mobile Menu -->
@@ -209,9 +198,9 @@
 <div class="search-popup">
 	<button class="close-search style-two"><span class="flaticon-multiply"></span></button>
 	<button class="close-search"><span class="flaticon-up-arrow-1"></span></button>
-	<form method="post" action="#">
+	<form method="get" action="{{ url('e-commerce') }}#catalog">
 		<div class="form-group">
-			<input type="search" name="search-field" value="" placeholder="Search Here" required="">
+			<input type="search" name="q" aria-label="Search products" placeholder="Search products" required="">
 			<button type="submit"><i class="fa fa-search"></i></button>
 		</div>
 	</form>

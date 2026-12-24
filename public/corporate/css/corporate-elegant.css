@@ -2968,46 +2968,6 @@
         overflow: hidden !important;
     }
     
-    /* Hide sticky header navigation menu on mobile - use bottom nav instead */
-    .sticky-header .main-menu,
-    .sticky-header .main-menu .navbar-collapse,
-    .sticky-header .main-menu .navigation {
-        display: none !important;
-    }
-    
-    /* Show only logo and icons in sticky header on mobile */
-    .sticky-header .logo {
-        display: flex !important;
-    }
-    
-    .sticky-header .outer-box {
-        display: flex !important;
-    }
-    
-    /* Position logo on far left in sticky header on mobile */
-    .sticky-header .auto-container {
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        width: 100% !important;
-        padding-left: 15px !important;
-        padding-right: 15px !important;
-    }
-    
-    .sticky-header .logo.pull-left {
-        margin-left: 0 !important;
-        margin-right: auto !important;
-        order: 1 !important;
-    }
-    
-    .sticky-header .pull-right {
-        margin-left: auto !important;
-        margin-right: 0 !important;
-        order: 2 !important;
-        display: flex !important;
-        align-items: center !important;
-    }
-    
     /* Hide all buttons in hero section except Download Profile on mobile */
     .banner-section-three .button-box a:not([download]) {
         display: none !important;
@@ -3396,4 +3356,52 @@
     padding-left: 12px !important;
     border-color: transparent !important;
     box-shadow: none !important;
+}
+
+
+.sticky-header .outer-box button {
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+.sticky-header .mobile-nav-toggler {
+    display: none;
+}
+@media (max-width: 991px) {
+    .main-header .sticky-header .main-menu,
+    .main-header .sticky-header .navSidebar-button,
+    .mobile-menu .navbar-header {
+        display: none !important;
+    }
+    .mobile-menu-visible .mobile-menu .menu-box {
+        transition: transform 220ms ease-out;
+    }
+    .mobile-menu .navbar-collapse {
+        display: block !important;
+    }
+    .main-header .sticky-header > .outer-container {
+        padding: 0 15px !important;
+    }
+    .sticky-header .logo.pull-left {
+        width: auto;
+    }
+    .main-header .sticky-header .outer-box {
+        position: static;
+        margin: 0 !important;
+        padding: 0;
+        gap: 4px;
+    }
+    .main-header .sticky-header .outer-box button:is(.search-box-btn, .mobile-nav-toggler) {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        color: #1d335c;
+        font-size: 20px;
+        cursor: pointer;
+    }
+    .main-header .sticky-header .outer-box button.mobile-nav-toggler {
+        font-size: 26px;
+    }
 }
