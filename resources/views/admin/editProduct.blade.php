@@ -1,6 +1,9 @@
 @extends('admin.master')
 
 @section('content')
+<style>
+    label[for^="image_"]:focus-within { outline: 2px solid #4f46e5; outline-offset: 3px; border-radius: 0.5rem; }
+</style>
 <!-- Breadcrumbs -->
 <div class="mb-6">
     <nav class="flex" aria-label="Breadcrumb">
@@ -183,7 +186,7 @@
                 <div x-data="{ preview: '{{url('/')}}/uploads/products/{{$Product->image_one}}', fileName: '' }">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Image One</label>
                     <div class="mt-1 flex items-center mb-3">
-                        <label for="image_one" class="cursor-pointer">
+                        <label for="image_one" class="relative inline-flex cursor-pointer shrink-0">
                             <span class="inline-flex items-center px-4 py-2 border-2 border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
                                 <i class="fa fa-upload mr-2"></i> Choose File
                             </span>
@@ -192,11 +195,11 @@
                                 name="image_one"
                                 id="image_one"
                                 accept="image/*"
-                                class="sr-only"
+                                class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                                 @change="fileName = $event.target.files[0]?.name || ''; if ($event.target.files[0]) { const reader = new FileReader(); reader.onload = (e) => preview = e.target.result; reader.readAsDataURL($event.target.files[0]); }"
                             >
                         </label>
-                        <span x-show="fileName" class="ml-3 text-sm text-gray-600 font-medium" x-text="fileName"></span>
+                        <span x-show="fileName" class="ml-3 text-sm text-gray-600 font-medium truncate" x-text="fileName" :title="fileName"></span>
                     </div>
                     <div class="mt-4 bg-gray-200 rounded-lg border-2 border-gray-200 p-4 flex items-center justify-center h-32 overflow-hidden">
                         <img :src="preview" alt="Preview" class="max-h-full max-w-full w-auto h-auto object-contain">
@@ -207,7 +210,7 @@
                 <div x-data="{ preview: '{{url('/')}}/uploads/products/{{$Product->image_two}}', fileName: '' }">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Image Two</label>
                     <div class="mt-1 flex items-center mb-3">
-                        <label for="image_two" class="cursor-pointer">
+                        <label for="image_two" class="relative inline-flex cursor-pointer shrink-0">
                             <span class="inline-flex items-center px-4 py-2 border-2 border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
                                 <i class="fa fa-upload mr-2"></i> Choose File
                             </span>
@@ -216,11 +219,11 @@
                                 name="image_two"
                                 id="image_two"
                                 accept="image/*"
-                                class="sr-only"
+                                class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                                 @change="fileName = $event.target.files[0]?.name || ''; if ($event.target.files[0]) { const reader = new FileReader(); reader.onload = (e) => preview = e.target.result; reader.readAsDataURL($event.target.files[0]); }"
                             >
                         </label>
-                        <span x-show="fileName" class="ml-3 text-sm text-gray-600 font-medium" x-text="fileName"></span>
+                        <span x-show="fileName" class="ml-3 text-sm text-gray-600 font-medium truncate" x-text="fileName" :title="fileName"></span>
                     </div>
                     <div class="mt-4 bg-gray-200 rounded-lg border-2 border-gray-200 p-4 flex items-center justify-center h-32 overflow-hidden">
                         <img :src="preview" alt="Preview" class="max-h-full max-w-full w-auto h-auto object-contain">
@@ -231,7 +234,7 @@
                 <div x-data="{ preview: '{{url('/')}}/uploads/products/{{$Product->image_three}}', fileName: '' }">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Image Three</label>
                     <div class="mt-1 flex items-center mb-3">
-                        <label for="image_three" class="cursor-pointer">
+                        <label for="image_three" class="relative inline-flex cursor-pointer shrink-0">
                             <span class="inline-flex items-center px-4 py-2 border-2 border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
                                 <i class="fa fa-upload mr-2"></i> Choose File
                             </span>
@@ -240,11 +243,11 @@
                                 name="image_three"
                                 id="image_three"
                                 accept="image/*"
-                                class="sr-only"
+                                class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                                 @change="fileName = $event.target.files[0]?.name || ''; if ($event.target.files[0]) { const reader = new FileReader(); reader.onload = (e) => preview = e.target.result; reader.readAsDataURL($event.target.files[0]); }"
                             >
                         </label>
-                        <span x-show="fileName" class="ml-3 text-sm text-gray-600 font-medium" x-text="fileName"></span>
+                        <span x-show="fileName" class="ml-3 text-sm text-gray-600 font-medium truncate" x-text="fileName" :title="fileName"></span>
                     </div>
                     <div class="mt-4 bg-gray-200 rounded-lg border-2 border-gray-200 p-4 flex items-center justify-center h-32 overflow-hidden">
                         <img :src="preview" alt="Preview" class="max-h-full max-w-full w-auto h-auto object-contain">
@@ -255,7 +258,7 @@
                 <div x-data="{ preview: '{{url('/')}}/uploads/products/{{$Product->image_four}}', fileName: '' }">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Image Four</label>
                     <div class="mt-1 flex items-center mb-3">
-                        <label for="image_four" class="cursor-pointer">
+                        <label for="image_four" class="relative inline-flex cursor-pointer shrink-0">
                             <span class="inline-flex items-center px-4 py-2 border-2 border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
                                 <i class="fa fa-upload mr-2"></i> Choose File
                             </span>
@@ -264,11 +267,11 @@
                                 name="image_four"
                                 id="image_four"
                                 accept="image/*"
-                                class="sr-only"
+                                class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                                 @change="fileName = $event.target.files[0]?.name || ''; if ($event.target.files[0]) { const reader = new FileReader(); reader.onload = (e) => preview = e.target.result; reader.readAsDataURL($event.target.files[0]); }"
                             >
                         </label>
-                        <span x-show="fileName" class="ml-3 text-sm text-gray-600 font-medium" x-text="fileName"></span>
+                        <span x-show="fileName" class="ml-3 text-sm text-gray-600 font-medium truncate" x-text="fileName" :title="fileName"></span>
                     </div>
                     <div class="mt-4 bg-gray-200 rounded-lg border-2 border-gray-200 p-4 flex items-center justify-center h-32 overflow-hidden">
                         <img :src="preview" alt="Preview" class="max-h-full max-w-full w-auto h-auto object-contain">
