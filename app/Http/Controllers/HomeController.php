@@ -105,83 +105,19 @@ class HomeController extends Controller
         return view('front.company');
     }
 
-    public function laptops_for_hire(){
-        SEOMeta::setTitle('Laptops For Hire in Nairobi Kenya | Leasing | RoyalTech Computers Limited');
-        SEOMeta::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        SEOMeta::setCanonical(''.url('/').'/laptops-for-hire');
+    public function equipmentHire(Request $request)
+    {
+        $path = $request->path();
+        $equipment = config('hire')[$path] ?? null;
+        abort_unless($equipment, 404);
 
-        OpenGraph::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        OpenGraph::setTitle('Laptops For Hire in Nairobi Kenya | Leasing | RoyalTech Computers Limited');
-        OpenGraph::setUrl(''.url('/').'/laptops-for-hire');
-        OpenGraph::addProperty('type', 'website');
-
-        TwitterCard::setTitle('Laptops For Hire in Nairobi Kenya | Leasing | RoyalTech Computers Limited');
-        TwitterCard::setSite('@RoyaltechC');
-
-        JsonLd::setTitle('Laptops For Hire in Nairobi Kenya | Leasing | RoyalTech Computers Limited');
-        JsonLd::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        JsonLd::addImage(''.url('/').'/uploads/Royaltech-Original-1.png');
-        return view('front.laptops-for-hire');
+        return view('front.equipment-hire', [
+            'equipment' => $equipment,
+            'path' => $path,
+            'name' => $equipment['name'],
+            'title' => ucfirst($equipment['name']).'s for hire in Nairobi | RoyalTech Computers Limited',
+        ]);
     }
-
-    public function macbooks_for_hire(){
-        SEOMeta::setTitle('Macbooks for Hire | Apple Rentals | RoyalTech Computers Limited');
-        SEOMeta::setDescription('Experience the power of innovation with our MacBook for hire service. Rent the latest MacBook models for short-term needs. Discover the convenience and performance of Apple technology without the commitment of ownership. Contact us today');
-        SEOMeta::setCanonical(''.url('/').'/macbooks-for-hire');
-
-        OpenGraph::setDescription('Experience the power of innovation with our MacBook for hire service. Rent the latest MacBook models for short-term needs. Discover the convenience and performance of Apple technology without the commitment of ownership. Contact us today');
-        OpenGraph::setTitle('Macbooks for Hire | Apple Rentals | RoyalTech Computers Limited');
-        OpenGraph::setUrl(''.url('/').'/macbooks-for-hire');
-        OpenGraph::addProperty('type', 'website');
-
-        TwitterCard::setTitle('Macbooks for Hire | Apple Rentals | RoyalTech Computers Limited');
-        TwitterCard::setSite('@RoyaltechC');
-
-        JsonLd::setTitle('Macbooks for Hire | Apple Rentals | RoyalTech Computers Limited');
-        JsonLd::setDescription('Experience the power of innovation with our MacBook for hire service. Rent the latest MacBook models for short-term needs. Discover the convenience and performance of Apple technology without the commitment of ownership. Contact us today');
-        JsonLd::addImage(''.url('/').'/uploads/m2-macbook-air-hero-4.webp');
-        return view('front.macbook-for-hire');
-    }
-
-    public function tablets_for_hire(){
-        SEOMeta::setTitle('Tablets for Hire | Tablets Rentals | RoyalTech Computers Limited');
-        SEOMeta::setDescription('Experience the power of innovation with our MacBook for hire service. Rent the latest MacBook models for short-term needs. Discover the convenience and performance of Tablets technology without the commitment of ownership. Contact us today');
-        SEOMeta::setCanonical(''.url('/').'/tablets-for-hire');
-
-        OpenGraph::setDescription('Experience the power of innovation with our MacBook for hire service. Rent the latest MacBook models for short-term needs. Discover the convenience and performance of Tablets technology without the commitment of ownership. Contact us today');
-        OpenGraph::setTitle('Tablets for Hire | Tablets Rentals | RoyalTech Computers Limited');
-        OpenGraph::setUrl(''.url('/').'/tablets-for-hire');
-        OpenGraph::addProperty('type', 'website');
-
-        TwitterCard::setTitle('Tablets for Hire | Tablets Rentals | RoyalTech Computers Limited');
-        TwitterCard::setSite('@RoyaltechC');
-
-        JsonLd::setTitle('Tablets for Hire | Tablets Rentals | RoyalTech Computers Limited');
-        JsonLd::setDescription('Experience the power of innovation with our MacBook for hire service. Rent the latest MacBook models for short-term needs. Discover the convenience and performance of Tablets technology without the commitment of ownership. Contact us today');
-        JsonLd::addImage(''.url('/').'/uploads/m2-macbook-air-hero-4.webp');
-        return view('front.tablets-for-hire');
-    }
-    
-    public function projectors_for_hire(){
-        SEOMeta::setTitle('Projectors for Hire | Projectors Rentals | RoyalTech Computers Limited');
-        SEOMeta::setDescription('Experience the power of innovation with our MacBook for hire service. Rent the latest MacBook models for short-term needs. Discover the convenience and performance of Projectors technology without the commitment of ownership. Contact us today');
-        SEOMeta::setCanonical(''.url('/').'/projectors-for-hire');
-
-        OpenGraph::setDescription('Experience the power of innovation with our MacBook for hire service. Rent the latest MacBook models for short-term needs. Discover the convenience and performance of Projectors technology without the commitment of ownership. Contact us today');
-        OpenGraph::setTitle('Projectors for Hire | Projectors Rentals | RoyalTech Computers Limited');
-        OpenGraph::setUrl(''.url('/').'/projectors-for-hire');
-        OpenGraph::addProperty('type', 'website');
-
-        TwitterCard::setTitle('Projectors for Hire | Projectors Rentals | RoyalTech Computers Limited');
-        TwitterCard::setSite('@RoyaltechC');
-
-        JsonLd::setTitle('Projectors for Hire | Projectors Rentals | RoyalTech Computers Limited');
-        JsonLd::setDescription('Experience the power of innovation with our MacBook for hire service. Rent the latest MacBook models for short-term needs. Discover the convenience and performance of Projectors technology without the commitment of ownership. Contact us today');
-        JsonLd::addImage(''.url('/').'/uploads/m2-macbook-air-hero-4.webp');
-        return view('front.projectors-for-hire');
-    }
-
-
 
     public function terms_and_conditions(){
         SEOMeta::setTitle('Terms and Conditions | RoyalTech Computers Limited');
@@ -363,7 +299,7 @@ class HomeController extends Controller
                 ]);
                 return response()->json([
                     'success' => false, 
-                    'message' => 'Please provide a valid number of laptops (1-1000).'
+                    'message' => 'Please enter a quantity between 1 and 1000.'
                 ], 422);
             }
             
@@ -375,7 +311,12 @@ class HomeController extends Controller
                     $date = $request->date;
                     $phone = $request->phone;
                     $number = $request->number;
-                    $message = $request->message;
+                    $path = $request->input('equipment', 'laptops-for-hire');
+                    $equipment = is_string($path) ? (config('hire')[$path] ?? null) : null;
+                    if (!$equipment) {
+                        return response()->json(['success' => false, 'message' => 'Please select valid equipment.'], 422);
+                    }
+                    $message = ucfirst($equipment['name'])." hire\n".$request->message;
 
                     // Save to database first
                     $hireRequest = null;

@@ -25,7 +25,7 @@ Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('ho
 Route::get('/the-company', [App\Http\Controllers\HomeController::class, 'company'])->name('company');
 Route::get('/contact-us', [App\Http\Controllers\HomeController::class, 'contact_us'])->name('contact-us');
 Route::get('/center-of-excellence/{slung}', [App\Http\Controllers\HomeController::class, 'center_of_excellence'])->name('center-of-excellence');
-Route::get('/laptops-for-hire', [App\Http\Controllers\HomeController::class, 'laptops_for_hire'])->name('laptops-for-hire');
+Route::get('/laptops-for-hire', [App\Http\Controllers\HomeController::class, 'equipmentHire'])->name('laptops-for-hire');
 Route::get('/copyright', [App\Http\Controllers\HomeController::class, 'copyright'])->name('copyright');
 Route::get('/terms-and-conditions', [App\Http\Controllers\HomeController::class, 'terms_and_conditions'])->name('terms-and-conditions');
 Route::get('/privacy-policy', [App\Http\Controllers\HomeController::class, 'privacy_policy'])->name('privacy-policy');
@@ -35,9 +35,9 @@ Route::get('/blogs/{slung}', [App\Http\Controllers\HomeController::class, 'blogs
 Route::get('/show', [App\Http\Controllers\HomeController::class, 'show'])->name('show');
 Route::get('/show', [App\Http\Controllers\HomeController::class, 'show'])->name('show');
 Route::post('/laptops-for-hire', [App\Http\Controllers\HomeController::class, 'hire'])->name('hire');
-Route::get('/macbook-for-hire', [App\Http\Controllers\HomeController::class, 'macbooks_for_hire'])->name('macbook');
-Route::get('/tablets-for-hire', [App\Http\Controllers\HomeController::class, 'tablets_for_hire'])->name('tablets');
-Route::get('/projectors-for-hire', [App\Http\Controllers\HomeController::class, 'projectors_for_hire'])->name('projectors-for-hire');
+Route::get('/macbook-for-hire', [App\Http\Controllers\HomeController::class, 'equipmentHire'])->name('macbook');
+Route::get('/tablets-for-hire', [App\Http\Controllers\HomeController::class, 'equipmentHire'])->name('tablets');
+Route::get('/projectors-for-hire', [App\Http\Controllers\HomeController::class, 'equipmentHire'])->name('projectors-for-hire');
 Route::post('/send-message', [App\Http\Controllers\HomeController::class, 'message'])->name('message');
 Route::get('/url', [App\Http\Controllers\HomeController::class, 'has_url'])->name('has_url');
 Route::get('/recommended', [App\Http\Controllers\HomeController::class, 'hire'])->name('hire-secondary');

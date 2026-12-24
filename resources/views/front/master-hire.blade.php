@@ -9,34 +9,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 <meta name="robots" content="index,follow">
 <meta name="googlebot" content="index,follow"><!-- Google Specific -->
-<meta name="subject" content="Laptops For Leasing in Nairobi Kenya | RoyalTech Computers Limited">
+<meta name="subject" content="{{ $title }}">
 <meta name="rating" content="General">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1c2c52">
 
-{{--  --}}
-<title>Laptops for Leasing in Nairobi Kenya | RoyalTech Computers Limited - Laptops for Hire - Laptops Rentals Etc</title>
-<meta name="description" content="Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories">
-<link rel="canonical" href="https://royaltech.co.ke/laptops-for-hire"/>
-<meta name="description" content="Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories">
-
-<meta property="og:description" content="Leasing Laptops in Nairobi,Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories" />
-<meta property="og:title" content="Laptops For Leasing in Nairobi Kenya | RoyalTech Computers Limited - Laptops Rentals Etc" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://royaltech.co.ke/laptops-for-hire" />
-<meta property="og:image" content="{{url('/')}}/uploads/hire.jpg" />
-<meta property="og:site_name" content="Royaltech Computers Limited">
-<meta property="og:locale" content="en_US">
-
-{!! Twitter::generate() !!}
-<meta name="twitter:card" content="summary">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $equipment['intro'] }}">
+<link rel="canonical" href="{{ url($path) }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $equipment['intro'] }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ url($path) }}">
+<meta property="og:image" content="{{ asset($equipment['image']) }}">
+<meta property="og:site_name" content="RoyalTech Computers Limited">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@RoyaltechC">
-<meta name="twitter:url" content="{{url('/')}}">
-<meta name="twitter:description" content="Rent Laptops, Lease Laptops, Laptops for Hire,  Laptops in Kenya, Laptop Rentals in Kenya, Laptops Leasing in Kenya">
-<meta name="twitter:image" content="{{url('/')}}/uploads/products/1_062eeb89-ffbf-474a-8443-1285ea8a9b41.jpg">
-{{-- JSON --}}
-@verbatim<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Laptops For Leasing in Nairobi Kenya | RoyalTech Computers Limited","description":"Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories","image":"https://royaltech.co.ke/uploads/Royaltech-Original-1.png"}</script>
-@endverbatim
+@php
+    $schema = ['@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => $title,
+        'description' => $equipment['intro'], 'image' => asset($equipment['image']), 'url' => url($path)];
+@endphp
+<script type="application/ld+json">@json($schema)</script>
 
 <!-- Stylesheets -->
 <link href="{{asset('corporate/css/bootstrap.css')}}" rel="stylesheet">
@@ -306,8 +299,7 @@
             item.classList.add('active');
         }
         
-        // Special handling for laptops-for-hire pages - mark hire button as active
-        if (itemPage === 'hire' && currentPath.includes('/laptops-for-hire')) {
+        if (itemPage === 'hire') {
             item.classList.add('active');
         }
         
