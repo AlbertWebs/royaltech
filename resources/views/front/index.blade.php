@@ -58,6 +58,45 @@
                         <span class="txt">View Our Products <span class="fa fa-shopping-cart"></span></span>
                     </a>
                 </div>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <span class="fa fa-check-circle"></span>
+                        </div>
+                        <div class="feature-content">
+                            <h5>Latest Technology</h5>
+                            <p>Access to newest models & specs</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <span class="fa fa-usd"></span>
+                        </div>
+                        <div class="feature-content">
+                            <h5>Cost Effective</h5>
+                            <p>Save money without long-term commitment</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <span class="fa fa-calendar"></span>
+                        </div>
+                        <div class="feature-content">
+                            <h5>Flexible Duration</h5>
+                            <p>Rent from days to months</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <span class="fa fa-wrench"></span>
+                        </div>
+                        <div class="feature-content">
+                            <h5>Full Support</h5>
+                            <p>Maintenance & technical assistance included</p>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="leasing-gallery">
                 <div class="leasing-photo">
@@ -69,45 +108,6 @@
                 </div>
                 <div class="leasing-photo">
                     <img src="{{ asset('uploads/portfolio/GT-1.jpeg') }}" alt="Rows of laptops in a conference room">
-                </div>
-            </div>
-        </div>
-
-        <div class="features-grid">
-            <div class="feature-item">
-                <div class="feature-icon">
-                    <span class="fa fa-check-circle"></span>
-                </div>
-                <div class="feature-content">
-                    <h5>Latest Technology</h5>
-                    <p>Access to newest models & specs</p>
-                </div>
-            </div>
-            <div class="feature-item">
-                <div class="feature-icon">
-                    <span class="fa fa-usd"></span>
-                </div>
-                <div class="feature-content">
-                    <h5>Cost Effective</h5>
-                    <p>Save money without long-term commitment</p>
-                </div>
-            </div>
-            <div class="feature-item">
-                <div class="feature-icon">
-                    <span class="fa fa-calendar"></span>
-                </div>
-                <div class="feature-content">
-                    <h5>Flexible Duration</h5>
-                    <p>Rent from days to months</p>
-                </div>
-            </div>
-            <div class="feature-item">
-                <div class="feature-icon">
-                    <span class="fa fa-wrench"></span>
-                </div>
-                <div class="feature-content">
-                    <h5>Full Support</h5>
-                    <p>Maintenance & technical assistance included</p>
                 </div>
             </div>
         </div>
