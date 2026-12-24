@@ -275,6 +275,25 @@ article:hover {
     width: 100%;
     object-fit: contain;
 }
+@keyframes catalog-shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+}
+.picture img.loading {
+    border-radius: 8px;
+    background: linear-gradient(105deg, #edf2f8 35%, #fafcff 50%, #edf2f8 65%) 0 0 / 200% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .picture img.loading {
+        animation: catalog-shimmer 1.3s linear infinite;
+    }
+    .grid article:not([hidden]) {
+        animation: catalog-reveal .25s ease-out;
+    }
+}
+@keyframes catalog-reveal {
+    from { opacity: 0; transform: translateY(8px); }
+}
 .picture span {
     position: absolute;
     top: 12px;
