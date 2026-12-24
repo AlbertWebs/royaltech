@@ -160,6 +160,17 @@
     <a href="{{ url('privacy-policy') }}">Privacy Policy</a>
 </div></footer>
 <a id="chat" href="https://wa.me/254724404935" target="_blank" rel="noopener"><i class="fa fa-comment"></i> Let's Chat</a>
-<div id="notice" role="status"></div>
+<template id="cart-confirmation">
+    <div class="cart-toast">
+        <img alt="">
+        <div>
+            <strong><i class="fa fa-check-circle" aria-hidden="true"></i> Added to your cart</strong>
+            <p></p>
+            <a href="{{ route('cart.list') }}">View Cart <span aria-hidden="true">→</span></a>
+        </div>
+        <button aria-label="Dismiss cart notification">×</button>
+    </div>
+</template>
+<div id="notice" role="status" aria-atomic="true"></div>
 </body>
 </html>

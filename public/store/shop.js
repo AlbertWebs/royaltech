@@ -12,8 +12,20 @@
     let timer;
     function notify(message) {
         clearTimeout(timer);
-        $('#notice').textContent = message;
-        timer = setTimeout(() => $('#notice').textContent = '', 3200);
+        const notice = $('#notice');
+        notice.replaceChildren(message);
+        timer = setTimeout(() => notice.replaceChildren(), 3000);
+    }
+
+    function confirmAddition(card) {
+        const toast = $('#cart-confirmation').content.cloneNode(true);
+        toast.querySelector('img').src = card.querySelector('.picture img').src;
+        toast.querySelector('p').textContent = name(card);
+        toast.querySelector('button').onclick = () => {
+            clearTimeout(timer);
+            $('#notice').replaceChildren();
+        };
+        notify(toast);
     }
 
     let category = '', wishlist = false, limit = 16;
@@ -132,7 +144,7 @@
                 const data = await response.json();
                 $('#count').textContent = data.cartCount;
                 $('#total').textContent = 'KES ' + Number(data.cartTotal).toLocaleString('en-KE',{minimumFractionDigits:2});
-                notify('Added to your cart');
+                confirmAddition(card);
             } catch { notify('Unable to confirm. Check your cart before retrying.'); }
             finally { all('[data-add]').forEach(button => button.disabled = false); }
         };
