@@ -43,8 +43,7 @@
 <link href="{{asset('corporate/css/style.css')}}" rel="stylesheet">
 <link href="{{asset('corporate/css/responsive.css')}}" rel="stylesheet">
 <link href="{{asset('corporate/css/corporate-elegant.css')}}?v={{ filemtime(public_path('corporate/css/corporate-elegant.css')) }}" rel="stylesheet">
-<link href="{{asset('corporate/css/hire-form-elegant.css')}}" rel="stylesheet">
-<link href="{{asset('corporate/css/breadcrumb-elegant.css')}}" rel="stylesheet">
+<link href="{{asset('corporate/css/laptop-hire.css')}}?v={{ filemtime(public_path('corporate/css/laptop-hire.css')) }}" rel="stylesheet">
 
 
 @include('favicon')
@@ -89,8 +88,8 @@
                     <div class="top-right pull-right clearfix">
 						<!-- Info List -->
 						<ul class="info-list">
-							<li><a href="mailto:info@webmail.com"><span class="icon flaticon-email"></span> info@royaltech.co.ke</a></li>
-							<li><a href="tel:786-875-864-75"><span class="icon flaticon-telephone"></span> 0724 404935</a></li>
+							<li><a href="mailto:info@royaltech.co.ke"><span class="icon flaticon-email"></span> info@royaltech.co.ke</a></li>
+							<li><a href="tel:+254724404935"><span class="icon flaticon-telephone"></span> 0724 404935</a></li>
 						</ul>
 						<!-- Social Box -->
 						<ul class="social-box">
@@ -260,7 +259,7 @@
         <span class="nav-icon fa fa-home"></span>
         <span class="nav-label">Home</span>
     </a>
-    <a href="{{url('/')}}/laptops-for-hire" class="nav-item" data-page="hire">
+    <a href="#hire" class="nav-item" data-page="hire">
         <span class="nav-icon fa fa-laptop"></span>
         <span class="nav-label">Hire</span>
     </a>

@@ -74,7 +74,7 @@
       <!-- Theme files
          ============================================ -->
       <script type="text/javascript" src="{{asset('commerce/js/themejs/so_megamenu.js')}}"></script>
-      <script type="text/javascript" src="{{asset('commerce/js/themejs/addtocart.js')}}"></script>
+      <script type="text/javascript" src="{{asset('commerce/js/themejs/addtocart.js')}}?v={{ filemtime(public_path('commerce/js/themejs/addtocart.js')) }}"></script>
       <script type="text/javascript" src="{{asset('commerce/js/themejs/application.js')}}"></script>
 
       {{--  --}}
@@ -88,11 +88,13 @@
   gtag('config', 'AW-10800260283');
 </script>
     @vite('resources/css/typography.css')
+    <link rel="stylesheet" href="{{ asset('store/header.css') }}?v={{ filemtime(public_path('store/header.css')) }}">
+    <script defer src="{{ asset('store/header.js') }}?v={{ filemtime(public_path('store/header.js')) }}"></script>
    </head>
    <body class="res layout-subpage">
       <div id="wrapper" class="wrapper-full ">
          <!-- Header Container  -->
-         @include('shop.header')
+         @include('shop.store-header')
          <!-- //Header Container  -->
           @yield('content')
          <!-- Footer Container -->

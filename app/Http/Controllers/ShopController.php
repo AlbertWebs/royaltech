@@ -22,6 +22,21 @@ use Artesaos\SEOTools\Facades\JsonLd;
 
 class ShopController extends Controller
 {
+    private function storeCategories()
+    {
+        $icons = ['laptop'=>'laptop','desktop'=>'desktop','accessor'=>'headphones','monitor'=>'desktop','print'=>'print','network'=>'wifi','camera'=>'camera','storage'=>'hdd-o','bag'=>'briefcase','audio'=>'volume-up','watch'=>'clock-o','software'=>'code'];
+        return DB::table('categories')->get(['id', 'title'])->sortBy(function ($cat) use ($icons) {
+            $cat->icon = 'th-large';
+            foreach (array_keys($icons) as $rank => $key) {
+                if (str_contains(strtolower($cat->title), $key)) {
+                    $cat->icon = $icons[$key];
+                    return $rank;
+                }
+            }
+            return 99;
+        });
+    }
+
     public function index()
     {
         Session::forget('tags');
@@ -43,7 +58,7 @@ class ShopController extends Controller
         JsonLd::addImage(''.$url.'/uploads/Royaltech-Original-1.png');
         $Products = DB::table('products')->orderBy('id','DESC')->get();
         $title = "All Products";
-        $categories = DB::table('categories')->get(['id', 'title']);
+        $categories = $this->storeCategories();
         $services = DB::table('services')->get(['slung', 'title']);
         return view('shop.storefront', compact('Products', 'title', 'categories', 'services'));
     }
@@ -70,7 +85,9 @@ class ShopController extends Controller
             JsonLd::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
             JsonLd::addImage(''.$url.'/uploads/Royaltech-Original-1.png');
 
-            return view('shop.product', compact('Products'));
+            $categories = $this->storeCategories();
+            $services = DB::table('services')->get(['slung', 'title']);
+            return view('shop.product', compact('Products', 'categories', 'services'));
         }
     }
 

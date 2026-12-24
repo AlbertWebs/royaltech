@@ -31,7 +31,12 @@
                     var cart = "/e-commerce/shopping-cart/"
                     var url = "/e-commerce/product/"+slung
 
-                    $("#cart").load(" #cart");
+                    if ($(".store-header").length) {
+                        $(".store-header #count").text(data.cartCount);
+                        $(".store-header #total").text("KES " + Number(data.cartTotal).toLocaleString("en-KE", {minimumFractionDigits: 2}));
+                    } else {
+                        $("#cart").load(" #cart");
+                    }
 
                     addProductNotice('Product added to Cart', '<img src="' +image_url+'">', '<h3><a href="#">'+name+'</a> added to <a href="'+cart+'">shopping cart</a>!</h3>', 'success');
                 })

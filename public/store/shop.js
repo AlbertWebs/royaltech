@@ -30,14 +30,6 @@
 
     let category = '', wishlist = false, limit = 16;
     const search = $('#search input');
-    const fullHint = search.placeholder;
-    const phone = matchMedia('(max-width: 600px)');
-    function updateHint() {
-        search.placeholder = phone.matches ? 'Search products…' : fullHint;
-    }
-    phone.addEventListener('change', updateHint);
-    updateHint();
-
     function render(reset = true) {
         if (reset) limit = 16;
         const query = search.value.trim().toLowerCase();
@@ -83,24 +75,6 @@
         catalog.scrollIntoView();
     };
     search.oninput = () => { if (!search.value) render(); };
-
-    function toggleMenu(open) {
-        $('#links').classList.toggle('open', open);
-        $('#toggle').setAttribute('aria-expanded', open);
-    }
-    $('#toggle').onclick = () => toggleMenu(!$('#links').classList.contains('open'));
-    document.addEventListener('click', event => {
-        all('details[open]').forEach(menu => {
-            if (!menu.querySelector('summary').contains(event.target)) menu.open = false;
-        });
-        if (!event.target.closest('#toggle,#links summary')) toggleMenu(false);
-    });
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-            all('details[open]').forEach(menu => menu.open = false);
-            toggleMenu(false);
-        }
-    });
 
     const slides = [
         [$('h1').innerHTML, $('.copy p').textContent],
@@ -150,6 +124,10 @@
         };
     }
 
+    const params = new URLSearchParams(location.search);
+    search.value = params.get('q') || '';
+    category = params.get('category') || '';
+    wishlist = params.get('wishlist') === '1';
     render();
 })();
 

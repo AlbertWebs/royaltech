@@ -11,80 +11,17 @@
     @include('partials.fonts')
     <link rel="stylesheet" href="{{ asset('corporate/css/font-awesome.css') }}">
     <link rel="stylesheet" href="{{ asset('store/shop.css') }}?v={{ filemtime(public_path('store/shop.css')) }}">
+    <link rel="stylesheet" href="{{ asset('store/header.css') }}?v={{ filemtime(public_path('store/header.css')) }}">
+    <script defer src="{{ asset('store/header.js') }}?v={{ filemtime(public_path('store/header.js')) }}"></script>
     <script defer src="{{ asset('store/shop.js') }}?v={{ filemtime(public_path('store/shop.js')) }}"></script>
     <script>window.Tawk_API = {onLoad() { window.Tawk_API.hideWidget(); }};</script>
     @include('tawkto')
 </head>
 <body>
 @php
-    $icons = ['laptop'=>'laptop','desktop'=>'desktop','accessor'=>'headphones','monitor'=>'desktop','print'=>'print','network'=>'wifi','camera'=>'camera','storage'=>'hdd-o','bag'=>'briefcase','audio'=>'volume-up','watch'=>'clock-o','software'=>'code'];
-    $categories = $categories->sortBy(function ($cat) use ($icons) {
-        $cat->icon = 'th-large';
-        foreach (array_keys($icons) as $rank => $key) {
-            if (str_contains(strtolower($cat->title), $key)) {
-                $cat->icon = $icons[$key];
-                return $rank;
-            }
-        }
-        return 99;
-    });
     $laptop = $categories->first(fn($cat) => str_contains(strtolower($cat->title), 'laptop'));
 @endphp
-<header>
-    <div class="navy">
-        <div class="wrap utility">
-            <a href="tel:+254724404935"><i class="fa fa-phone"></i> +254 724 404 935</a>
-            <a href="mailto:info@royaltech.co.ke"><i class="fa fa-envelope"></i> info@royaltech.co.ke</a>
-            <a class="location" href="https://g.page/royaltech-computers-ltd?share"><i class="fa fa-map-marker"></i> Biashara Street, Revlon Professional Plaza</a>
-            <a class="track" href="https://wa.me/254724404935?text=Please%20help%20me%20track%20my%20order"><i class="fa fa-truck"></i> Track Order</a>
-            <a href="{{ url('contact-us') }}"><i class="fa fa-question-circle"></i> Help &amp; Support</a>
-            <a href="{{ url(auth()->check() ? 'dashboard' : 'login') }}"><i class="fa fa-user"></i> {{ auth()->check() ? 'My Account' : 'Sign in' }}</a>
-        </div>
-    </div>
-    <div class="wrap mast">
-        <a href="{{ url('/') }}"><img class="logo" src="{{ asset('uploads/Royaltech-Original-1.png') }}" alt="RoyalTech Computers Limited"></a>
-        <form role="search" id="search">
-            <input type="search" aria-label="Search products" placeholder="Search for laptops, desktops, accessories…">
-            <button aria-label="Search"><i class="fa fa-search"></i></button>
-        </form>
-        <div class="tools">
-            <button id="wishlist" aria-pressed="false"><i class="fa fa-heart-o"></i>Wishlist</button>
-            <a class="cart" aria-label="View shopping cart" href="{{ route('cart.list') }}">
-                <i class="fa fa-shopping-cart"><b id="count">{{ Cart::getTotalQuantity() }}</b></i>
-                <span><strong>My Cart</strong><br><span id="total">KES {{ number_format(Cart::getTotal(),2) }}</span></span>
-            </a>
-        </div>
-    </div>
-    <nav class="navy" aria-label="Shop navigation">
-        <div class="wrap nav">
-            <details class="categories">
-                <summary><i class="fa fa-bars"></i> All Categories</summary>
-                <div class="panel">
-                    <button data-category="">All Products</button>
-                    @foreach($categories as $cat)
-                        <button data-category="{{ $cat->id }}">{{ $cat->title }}</button>
-                    @endforeach
-                </div>
-            </details>
-            <button id="toggle" aria-expanded="false" aria-controls="links"><i class="fa fa-bars"></i> Menu</button>
-            <div id="links">
-                <a href="{{ url('/') }}"><i class="fa fa-home"></i> Home</a>
-                <a href="{{ url('the-company') }}">The Company</a>
-                <details>
-                    <summary>Center of Excellence</summary>
-                    <div class="panel">
-                        @foreach($services as $service)
-                            <a href="{{ route('center-of-excellence', service_slug($service->slung)) }}">{{ $service->title }}</a>
-                        @endforeach
-                    </div>
-                </details>
-                <a aria-current="page" href="#catalog"><i class="fa fa-shopping-cart"></i> Shop Online</a>
-                <a href="{{ url('laptops-for-hire') }}"><i class="fa fa-laptop"></i> Hire a Laptop</a>
-                <a href="{{ url('contact-us') }}"><i class="fa fa-phone"></i> Contact Us</a>
-            </div>
-        </div>
-    </nav>
-</header>
+@include('shop.store-header')
 <main class="wrap">
     <section class="hero" aria-label="Shop highlights">
         <button class="prev" aria-label="Previous slide"><i class="fa fa-angle-left"></i></button>
