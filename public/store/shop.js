@@ -9,25 +9,6 @@
         JSON.parse(localStorage.getItem('royaltech.saved') || '[]').forEach(id => saved.add(id));
     } catch { /* Keep session-only selections when storage is unavailable. */ }
 
-    let timer;
-    function notify(message) {
-        clearTimeout(timer);
-        const notice = $('#notice');
-        notice.replaceChildren(message);
-        timer = setTimeout(() => notice.replaceChildren(), 3000);
-    }
-
-    function confirmAddition(card) {
-        const toast = $('#cart-confirmation').content.cloneNode(true);
-        toast.querySelector('img').src = card.querySelector('.picture img').src;
-        toast.querySelector('p').textContent = name(card);
-        toast.querySelector('button').onclick = () => {
-            clearTimeout(timer);
-            $('#notice').replaceChildren();
-        };
-        notify(toast);
-    }
-
     let category = '', wishlist = false, limit = 16;
     const search = $('#search input');
     function render(reset = true) {
@@ -104,31 +85,11 @@
             const id = card.dataset.id;
             if (!saved.delete(id)) saved.add(id);
             try { localStorage.setItem('royaltech.saved', JSON.stringify([...saved])); }
-            catch { notify('Wishlist available for this visit only.'); }
+            catch { window.storeNotice('Wishlist available for this visit only.'); }
             updateHeart(card);
             if (wishlist) render(false);
         };
-        const add = card.querySelector('[data-add]');
-        const idleLabel = add.innerHTML;
-        add.onclick = async () => {
-            if (add.disabled) return;
-            all('[data-add]').forEach(button => button.disabled = true);
-            add.setAttribute('aria-busy', 'true');
-            add.innerHTML = '<i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Adding…';
-            try {
-                const response = await fetch(add.dataset.add, {cache:'no-store', headers:{Accept:'application/json'}});
-                if (!response.ok) throw Error();
-                const data = await response.json();
-                $('#count').textContent = data.cartCount;
-                $('#total').textContent = 'KES ' + Number(data.cartTotal).toLocaleString('en-KE',{minimumFractionDigits:2});
-                confirmAddition(card);
-            } catch { notify('Unable to confirm. Check your cart before retrying.'); }
-            finally {
-                add.innerHTML = idleLabel;
-                add.removeAttribute('aria-busy');
-                all('[data-add]').forEach(button => button.disabled = false);
-            }
-        };
+
     }
 
     const params = new URLSearchParams(location.search);

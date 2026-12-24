@@ -11,7 +11,10 @@
     margin: 16px 0;
 }
 .purchase-qty,
+.purchase-save,
 .purchase-action {
+    min-width: 0;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -53,46 +56,50 @@
     color: white;
     border: 1px solid transparent;
 }
-#product .add-to-cart {
+#product [data-add],
+#product .purchase-save {
     background: white;
     color: #092957;
-    border-color: currentColor;
+    border: 1px solid currentColor;
 }
+#product .purchase-save:hover,
+#product .purchase-save[aria-pressed="true"],
+#product [aria-busy="true"],
 #product .purchase-action:hover,
 #product .purchase-action:focus-visible {
     background: #092957;
     color: white;
 }
-#product .purchase-row .list-inline {
-    margin: 0;
-}
-#product .purchase-row .wishlist {
-    padding: 0;
+#product .purchase-save {
+    width: 44px;
+    font-size: 17px;
 }
 @container (max-width: 460px) {
-    #product .purchase-row {
-        grid-template-columns: auto 1.15fr 1fr;
-        gap: 7px;
-    }
-    .purchase-row .add-to-links {
-        grid-column: 1 / -1;
-        justify-self: end;
+    #product .purchase-row { gap: 6px; }
+    .purchase-qty label { margin: 0 2px 0 6px; }
+    .purchase-qty .input-group-addon { width: 26px; }
+    #product .purchase-action { gap: 4px; font-size: 12px; }
+    #product .purchase-save { width: 38px; }
+}
+@container (max-width: 370px) {
+    .purchase-qty label {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
     }
 }
-@container (max-width: 365px) {
-    .purchase-qty label {
-        margin: 0 0 0 5px;
-        font-size: 11px;
-    }
-    #product .purchase-action i {
-        display: none;
-    }
-    #product .purchase-action {
-        font-size: 12px;
-    }
-    .purchase-qty .input-group-addon {
-        width: 26px;
-    }
+@container (max-width: 350px) {
+    #product .purchase-action i:not(.fa-spinner) { display: none; }
+    #product .purchase-row { gap: 4px; }
+    #product .purchase-action { font-size: 11px; }
+    #product .purchase-save { width: 34px; }
+}
+@container (max-width: 280px) {
+    #product .purchase-action { font-size: 10px; }
+    .purchase-qty .input-group-addon { width: 22px; }
+    .purchase-qty .form-control { width: 26px; }
 }
 
 /* Highlight the whole policy tile without moving adjacent tiles. */

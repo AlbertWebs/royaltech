@@ -74,7 +74,6 @@
       <!-- Theme files
          ============================================ -->
       <script type="text/javascript" src="{{asset('commerce/js/themejs/so_megamenu.js')}}"></script>
-      <script type="text/javascript" src="{{asset('commerce/js/themejs/addtocart.js')}}?v={{ filemtime(public_path('commerce/js/themejs/addtocart.js')) }}"></script>
       <script type="text/javascript" src="{{asset('commerce/js/themejs/application.js')}}"></script>
 
       {{--  --}}
@@ -90,6 +89,8 @@
     @vite('resources/css/typography.css')
     <link rel="stylesheet" href="{{ asset('store/header.css') }}?v={{ filemtime(public_path('store/header.css')) }}">
     <link rel="stylesheet" href="{{ asset('store/product.css') }}?v={{ filemtime(public_path('store/product.css')) }}">
+    <link rel="stylesheet" href="{{ asset('store/cart.css') }}?v={{ filemtime(public_path('store/cart.css')) }}">
+    <script defer src="{{ asset('store/cart.js') }}?v={{ filemtime(public_path('store/cart.js')) }}"></script>
     <script defer src="{{ asset('store/header.js') }}?v={{ filemtime(public_path('store/header.js')) }}"></script>
    </head>
    <body class="res layout-subpage">
@@ -108,5 +109,6 @@
       </div>
 
 
+      @include('shop.cart-feedback')
    </body>
 </html>

@@ -199,25 +199,26 @@ class ShopController extends Controller
 
 
 
-    public function add_to_cart($id)
+    public function add_to_cart(Request $request, $id)
     {
-        $Product = Product::find($id);
+        $request->validate(['quantity' => 'sometimes|integer|min:1|max:1000']);
+        $quantity = (int) $request->input('quantity', 1);
+        $Product = Product::findOrFail($id);
         \Cart::add([
             'id' => $Product->id,
             'name' => $Product->name,
             'price' => $Product->price,
-            'quantity' => 1,
+            'quantity' => $quantity,
             'attributes' => array(
             'image' => $Product->image_one,
             )
         ]);
-        $url = url('/');
         return response()->json([
             'id' => $Product->id,
             'name' => $Product->name,
             'slung' => $Product->slung,
             'price' => $Product->price,
-            'quantity' => 1,
+            'quantity' => $quantity,
             'cartCount' => \Cart::getTotalQuantity(),
             'cartTotal' => \Cart::getTotal(),
             'image' => $Product->image_one,

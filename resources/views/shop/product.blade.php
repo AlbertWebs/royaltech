@@ -130,7 +130,9 @@
                                         <button type="button" class="input-group-addon" aria-label="Increase quantity">+</button>
                                         <input type="hidden" name="product_id" value="{{ $Pro->id }}">
                                     </div>
-                                       <a href="{{url('/')}}/e-commerce/shopping-cart/add-to-cart/{{$Pro->id}}" data-url="{{url('/')}}/e-commerce/shopping-cart/add-to-cart/{{$Pro->id}}" class="addToCart add-to-cart purchase-action" data-toggle="tooltip" title="" onclick="cart.add('{{$Pro->id}}', '1');" data-original-title="Add to Cart"><i class="fa fa-shopping-cart"></i> <span>Add to Cart</span></a>
+                                    <button type="button" data-add="{{ route('add-to-cart', $Pro->id) }}" class="purchase-action">
+                                        <i class="fa fa-shopping-cart"></i> <span>Add to Cart</span>
+                                    </button>
                                        <a
                                             href="https://wa.me/254724404935?text=Hello%20I%20would%20like%20to%20buy%20this%20product:%20{{$Pro->name}}%20-%20{{url('/')}}/e-commerce/product/{{$Pro->slung}}"
                                             target="_blank"
@@ -141,15 +143,9 @@
                                             <i class="fa fa-whatsapp"></i>
                                             <span>Buy Now</span>
                                         </a>
-                                    <div class="add-to-links wish_comp">
-                                        <ul class="blank list-inline">
-                                            <li class="wishlist">
-                                                <a class="icon" data-toggle="tooltip" title="" onclick="wishlist.add('50');" data-original-title="Add to Wish List"><i class="fa fa-heart"></i>
-                                                </a>
-                                            </li>
-
-                                        </ul>
-                                    </div>
+                                    <button type="button" data-save="{{ $Pro->id }}" class="purchase-save" aria-label="Save to wishlist" aria-pressed="false">
+                                        <i class="fa fa-heart-o" aria-hidden="true"></i>
+                                    </button>
 
                                 </div>
 
@@ -307,11 +303,9 @@
                               </div>
                            </div>
                            <div class="button-group">
-                              <a href="{{url('/')}}/e-commerce/shopping-cart/add-to-cart/{{$item->id}}" data-url="{{url('/')}}/e-commerce/shopping-cart/add-to-cart/{{$item->id}}" class="addToCart add-to-cart" type="button" data-toggle="tooltip" title="Add to Cart" onclick="cart.add('{{$item->id}}', '1');"><i class="fa fa-shopping-cart"></i> <span class="hidden-xs">Add to Cart</span></a>
-                              
-
-                              {{-- <button data-product="{{url('/')}}/e-commerce/shopping-cart/add-to-wishlist/{{$item->id}}" class="wishlist add-to-wishlist" type="button" data-toggle="tooltip" title="Add to Wish List" onclick="wishlist.add('42');" style="min-height:38px !important; borders:3px solid #000;"><i class="fa fa-heart" ></i></button> --}}
-                              {{-- <button class="compare" type="button" data-toggle="tooltip" title="Compare this Product" onclick="compare.add('42');"><i class="fa fa-exchange"></i></button> --}}
+                              <button type="button" class="addToCart" data-add="{{ route('add-to-cart', $item->id) }}" aria-label="Add to Cart">
+                                  <i class="fa fa-shopping-cart"></i> <span class="hidden-xs">Add to Cart</span>
+                              </button>
                            </div>
                         </div>
                         <!-- right block -->

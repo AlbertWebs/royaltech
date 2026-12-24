@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="{{ asset('corporate/css/font-awesome.css') }}">
     <link rel="stylesheet" href="{{ asset('store/shop.css') }}?v={{ filemtime(public_path('store/shop.css')) }}">
     <link rel="stylesheet" href="{{ asset('store/header.css') }}?v={{ filemtime(public_path('store/header.css')) }}">
+    <link rel="stylesheet" href="{{ asset('store/cart.css') }}?v={{ filemtime(public_path('store/cart.css')) }}">
+    <script defer src="{{ asset('store/cart.js') }}?v={{ filemtime(public_path('store/cart.js')) }}"></script>
     <script defer src="{{ asset('store/header.js') }}?v={{ filemtime(public_path('store/header.js')) }}"></script>
     <script defer src="{{ asset('store/shop.js') }}?v={{ filemtime(public_path('store/shop.js')) }}"></script>
     <script>window.Tawk_API = {onLoad() { window.Tawk_API.hideWidget(); }};</script>
@@ -97,17 +99,6 @@
     <a href="{{ url('privacy-policy') }}">Privacy Policy</a>
 </div></footer>
 <a id="chat" href="https://wa.me/254724404935" target="_blank" rel="noopener"><i class="fa fa-comment"></i> Let's Chat</a>
-<template id="cart-confirmation">
-    <div class="cart-toast">
-        <img alt="">
-        <div>
-            <strong><i class="fa fa-check-circle" aria-hidden="true"></i> Added to your cart</strong>
-            <p></p>
-            <a href="{{ route('cart.list') }}">View Cart <span aria-hidden="true">→</span></a>
-        </div>
-        <button aria-label="Dismiss cart notification">×</button>
-    </div>
-</template>
-<div id="notice" role="status" aria-atomic="true"></div>
+@include('shop.cart-feedback')
 </body>
 </html>
