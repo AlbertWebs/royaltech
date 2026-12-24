@@ -43,7 +43,9 @@ class ShopController extends Controller
         JsonLd::addImage(''.$url.'/uploads/Royaltech-Original-1.png');
         $Products = DB::table('products')->orderBy('id','DESC')->get();
         $title = "All Products";
-        return view('shop.index', compact('Products','title'));
+        $categories = DB::table('categories')->get(['id', 'title']);
+        $services = DB::table('services')->get(['slung', 'title']);
+        return view('shop.storefront', compact('Products', 'title', 'categories', 'services'));
     }
 
     public function product($slung)
@@ -199,6 +201,8 @@ class ShopController extends Controller
             'slung' => $Product->slung,
             'price' => $Product->price,
             'quantity' => 1,
+            'cartCount' => \Cart::getTotalQuantity(),
+            'cartTotal' => \Cart::getTotal(),
             'image' => $Product->image_one,
         ]);
 
