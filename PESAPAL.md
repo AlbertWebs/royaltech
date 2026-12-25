@@ -12,6 +12,10 @@ The integration uses Laravel’s HTTP client. No Composer payment package or fac
 
 The production GET notification endpoint is `https://royaltech.co.ke/webhooks/paymentconfirmation`. The customer return endpoint is `https://royaltech.co.ke/webhooks/donepayment`. Both must be reachable without login. Both verify transactions with Pesapal before recording confirmation.
 
+## Checkout session locks
+
+On a single server, the default `SESSION_BLOCK_STORE=file` uses `storage/framework/cache/data`, which must be writable by PHP. This keeps duplicate checkout submissions serialized without requiring a MySQL `cache_locks` table. Leave `CACHE_STORE` and `SESSION_DRIVER` unchanged. For multiple application servers, configure a shared lock store such as `SESSION_BLOCK_STORE=redis` on every server. Rebuild configuration with `php artisan config:cache` after deploying.
+
 ## Existing data
 
 This repository expects the existing RoyalTech commerce tables. Check that `payments.transactionid` and `payments.trackingid` can store UUIDs and that status fields support pending, confirmed, failed and reversed states. The standard Laravel migrations alone do not create the commerce schema. Review pending orders created before the fix against merchant records before fulfilling or deleting any. The old handler created orders before attempting payment.

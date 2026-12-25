@@ -103,6 +103,10 @@ return [
 
     'store' => env('SESSION_STORE'),
 
+    // Keep checkout request locking independent of the database cache tables.
+    // Use a shared lock store such as Redis on multi-server deployments.
+    'block_store' => env('SESSION_BLOCK_STORE', 'file'),
+
     /*
     |--------------------------------------------------------------------------
     | Session Sweeping Lottery

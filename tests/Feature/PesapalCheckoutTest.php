@@ -66,6 +66,17 @@ class PesapalCheckoutTest extends TestCase
         return route($route, ['OrderTrackingId' => 'tracking', 'OrderMerchantReference' => $this->reference]);
     }
 
+    public function test_checkout_locks_without_a_database_cache_locks_table(): void
+    {
+        config(['cache.default' => 'database']);
+        $this->fakeGateway();
+        $this->withoutExceptionHandling();
+
+        $this->post(route('checkout-update'), self::DETAILS)->assertRedirect(route('payment'));
+        $this->assertDatabaseCount('payments', 1);
+        $this->assertSame(60, app('router')->getRoutes()->getByName('checkout-update')->locksFor());
+    }
+
     public function test_checkout_uses_full_total_and_reuses_the_same_payment(): void
     {
         $this->fakeGateway();
