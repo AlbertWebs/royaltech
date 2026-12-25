@@ -1,12 +1,13 @@
 <div class="flow-fields">
     @foreach ([
         ['name', 'Full name', 'text', 'name'],
-        ['mobile', 'Phone number', 'tel', 'tel'],
         ['email', 'Email address', 'email', 'email'],
+        ['mobile', 'Phone number', 'tel', 'tel'],
         ['company', 'Company', 'text', 'organization'],
         ['address', 'Delivery address', 'text', 'street-address'],
         ['country', 'Country', 'text', 'country-name'],
     ] as [$key, $label, $type, $autocomplete])
+        @continue(isset($fields) && !in_array($key, $fields, true))
         @php($optional = $key === 'company' && !$registering)
         <div>
             <label for="{{ $key }}">{{ $label }}{{ $optional ? ' (optional)' : '' }}</label>

@@ -38,7 +38,13 @@ class ShoppingCartTest extends TestCase
                 'subtotal' => 60900, 'shipping' => 2100, 'total' => 63000]);
         $this->get(route('cart.list'))->assertSee('3 items')->assertSee('KES 63,000.00');
         $this->actingAs(new User())->get(route('checkout'))->assertOk()
-            ->assertSee('KES 2,100.00')->assertSee('KES 63,000.00')->assertSessionHas('amount', 63000);
+            ->assertSeeInOrder(['Your personal details', 'Your address', 'Shopping cart', 'Unit price',
+                'HP EliteBook', 'KES 30,000.00', 'KES 60,000.00',
+                'KES 2,100.00', 'KES 63,000.00', 'Order comments', 'Continue to payment'])
+            ->assertSeeInOrder(['Mouse', 'KES 900.00', 'KES 900.00'])
+            ->assertSee('uploads/products/1040-G8.webp')
+            ->assertSee(route('cart.list').'#cart-item-1')
+            ->assertSessionHas('amount', 63000);
     }
 
     public function test_quantity_validation_and_last_item_removal(): void
