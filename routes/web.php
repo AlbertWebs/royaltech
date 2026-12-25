@@ -61,9 +61,8 @@ Route::group(['prefix'=>'e-commerce'], function(){
         Route::post('/update-quantity/{id}', [App\Http\Controllers\ShopController::class, 'updateCartQuantity'])->name('updateCartQuantity');
         Route::get('/add-to-cart/{slung}', [App\Http\Controllers\ShopController::class, 'add_to_cart'])->name('add-to-cart');
         Route::get('/add-to-wishlist/{slung}', [App\Http\Controllers\ShopController::class, 'add_to_wishlist'])->name('add-to-wishlist');
-        Route::post('/checkout/update-data', [App\Http\Controllers\ShopController::class, 'update'])->name('checkout-update'); //Updates Data
+        Route::post('/checkout/update-data', [App\Http\Controllers\ShopController::class, 'update'])->name('checkout-update')->block(60, 30); //Updates Data
         Route::get('/checkout/make-payment', [App\Http\Controllers\ShopController::class, 'make_payments'])->name('payment'); //Updates Data
-        Route::post('/checkout/make-payments', [App\Http\Controllers\ShopController::class, 'make_payment'])->name('checkouts');
 
 
     });
@@ -336,11 +335,10 @@ Route::post('admin/deleteProductAjax', [AdminsController::class, 'deleteProductA
 
 
 
-// Route::post('/make-payment','PaymentsController@payment');
 Route::group(['prefix' => '/webhooks'], function () {
     //PESAPAL
     Route::get('donepayment', [App\Http\Controllers\PaymentsController::class, 'paymentsuccess'])->name('paymentsuccess');
-    Route::get('paymentconfirmation', [App\Http\Controllers\PaymentsController::class, 'paymentconfirmation']);
+    Route::get('paymentconfirmation', [App\Http\Controllers\PaymentsController::class, 'paymentconfirmation'])->name('pesapal.ipn');
 });
 
 

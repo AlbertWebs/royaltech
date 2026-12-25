@@ -7,7 +7,8 @@ use DB;
 use App\Models\Product;
 // use Wishlistable;
 use App\Models\User;
-use Pesapal;
+use App\Services\Pesapal;
+use Illuminate\Support\Str;
 use App\Models\orders;
 use Auth;
 use App\Models\Payment;
@@ -259,65 +260,77 @@ class ShopController extends Controller
         return redirect()->route('cart.list')->with('success', 'Cart updated.');
     }
 
-    public function make_payments()
+    // A refresh only displays the existing payment. Creation belongs to the checkout POST.
+    public function make_payments(Request $request)
     {
+        if (!Auth::check()) {
+            return redirect()->route('login');
+        }
+        $attempt = $request->session()->get('pesapal_checkout');
+        if (!$attempt || $attempt['cart'] !== Payment::cartKey()) {
+            return redirect()->route('checkout');
+        }
 
-         // getOrderID
-        // PlaceOrder
-        orders::createOrder();
-        $latest = orders::orderBy('date','DESC')->first();
-        $OrderId = $latest->id;
-        // echo $OrderId;
+        $payment = isset($attempt['url'])
+            ? Payment::where('transactionid', $attempt['reference'])->where('user_id', Auth::id())->first()
+            : null;
 
-        $Count = \Cart::getContent()->count();
-        $Shipping = 700;
-        $Ship = ($Shipping)*$Count;
-        $Tot = \Cart::getTotal();
-        $All = $Ship+$Tot;
-
-
-        // $amount = $All;
-        $amount = "1000";
-        $description = Session::get('description');
-        $payments = new Payment;
-        $payments -> businessid = 1; //Business ID
-        $payments -> transactionid = Pesapal::random_reference();
-        $payments -> status = 'NEW'; //if user gets to iframe then exits, i prefer to have that as a new/lost transaction, not pending
-        $payments -> amount = (int)$amount;
-        $payments -> currency = "KES";
-        $payments -> user_id = Auth::User()->id;
-        $payments -> order_id = $OrderId;
-        $payments -> save();
-
-        // Email Order
-        ReplyMessage::mailclient(Auth::User()->email,Auth::User()->name,$OrderId,$Ship,$All);
-
-        ReplyMessage::mailmerchant(Auth::User()->email,Auth::User()->name,Auth::User()->mobile);
-
-
-        $details = array(
-            'amount' => $payments -> amount,
-            'description' => $description,
-            'type' => 'MERCHANT',
-            'first_name' => Auth::User()->name,
-            'last_name' => Auth::User()->id,
-            'email' => Auth::User()->email,
-            'phonenumber' => Auth::User()->mobile,
-            'reference' => $payments -> transactionid,
-            'height'=>'400px',
-            'currency' => 'KES'
-        );
-        // dd($details);
-        $iframe=Pesapal::makePayment($details);
-        $cartItems = \Cart::getContent();
-
-        // return view('payments.business.pesapal', compact('iframe'));
-        return view('shop.checkout-payment', compact('iframe','cartItems'));
+        return view('shop.checkout-payment', [
+            'payment' => $payment,
+            'url' => $payment?->status === 'PENDING' ? $attempt['url'] : null,
+        ]);
     }
 
+    private function startPayment(Request $request, Pesapal $gateway): void
+    {
+        $customer = $request->user();
+        $totals = cart_totals();
+        $cart = Payment::cartKey();
+        $attempt = $request->session()->get('pesapal_checkout');
+        if ($attempt && $attempt['cart'] === $cart && isset($attempt['url'])) {
+            $status = Payment::where('transactionid', $attempt['reference'])->value('status');
+            if (in_array($status, ['PENDING', 'Confirmed'], true)) {
+                return;
+            }
+            $attempt = null;
+        }
 
+        // Reuse the reference after an ambiguous timeout so Pesapal can deduplicate the retry.
+        if (!$attempt || $attempt['cart'] !== $cart) {
+            $attempt = ['cart' => $cart, 'reference' => (string) Str::uuid()];
+            $request->session()->put('pesapal_checkout', $attempt);
+        }
 
-    public function update(Request $request)
+        try {
+            $result = $gateway->submit($customer, $attempt['reference'], $totals['total']);
+            $order = DB::transaction(function () use ($customer, $attempt, $result, $totals) {
+                $order = orders::createOrder($totals['total']);
+                $payment = new Payment;
+                $payment->businessid = 1;
+                $payment->transactionid = $attempt['reference'];
+                $payment->trackingid = $result['tracking'];
+                $payment->status = 'PENDING';
+                $payment->amount = $totals['total'];
+                $payment->currency = 'KES';
+                $payment->user_id = $customer->id;
+                $payment->order_id = $order->id;
+                $payment->save();
+
+                return $order;
+            });
+        } catch (\Throwable $error) {
+            report($error);
+            return;
+        }
+        $request->session()->put('pesapal_checkout', $attempt + ['url' => $result['url']]);
+
+        // Mail delivery must not prevent a shopper from opening an existing payment.
+        rescue(fn () => ReplyMessage::mailclient($customer->email, $customer->name, $order->id,
+            $totals['shipping'], $totals['total']));
+        rescue(fn () => ReplyMessage::mailmerchant($customer->email, $customer->name, $customer->mobile));
+    }
+
+    public function update(Request $request, Pesapal $gateway)
     {
         if (!Auth::check()) {
             return redirect()->route('login');
@@ -338,6 +351,8 @@ class ShopController extends Controller
         ]);
         unset($details['terms']);
         DB::table('users')->where('id', Auth::id())->update($details);
+
+        $this->startPayment($request, $gateway);
 
         return redirect()->route('payment');
     }

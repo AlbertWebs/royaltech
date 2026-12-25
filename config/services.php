@@ -14,6 +14,13 @@ return [
     |
     */
 
+    'pesapal' => [
+        'environment' => env('PESAPAL_ENVIRONMENT'),
+        'key' => env('PESAPAL_CONSUMER_KEY'),
+        'secret' => env('PESAPAL_CONSUMER_SECRET'),
+        'ipn' => env('PESAPAL_IPN_ID'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

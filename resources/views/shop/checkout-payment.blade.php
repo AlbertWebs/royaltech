@@ -8,9 +8,24 @@
     <div class="basket-wrap">
         <div class="basket-heading"><h1>Payment</h1></div>
         <section class="flow-card flow-payment">
-            <h2>Pay with Pesapal</h2>
-            <p>Check the amount in the payment form before you pay. If it differs from your order total, please <a href="{{ route('contact-us') }}">contact us</a>.</p>
-            {!! html_entity_decode($iframe) !!}
+            @if ($url)
+                <h2>Pay KES {{ number_format($payment->amount, 2) }} with Pesapal</h2>
+                <p>Order #{{ $payment->order_id }} · <a href="{{ $url }}">Open Pesapal in this window</a></p>
+                <iframe title="Pesapal checkout" src="{{ $url }}"></iframe>
+            @elseif (!$payment)
+                <h2>Online payment is temporarily unavailable</h2>
+                <p>Your cart is saved. <a href="{{ route('checkout') }}">Return to checkout</a> or
+                    <a href="{{ route('contact-us') }}">contact RoyalTech</a> for help.</p>
+            @elseif ($payment->status === 'Confirmed')
+                <h2>Payment confirmed</h2>
+                <p>Thank you for your order. <a href="{{ url('e-commerce') }}">Continue shopping</a></p>
+            @elseif ($payment->status === 'PENDING')
+                <h2>Payment pending</h2>
+                <p>We’re waiting for confirmation. Refresh this page to check again before making another payment.</p>
+            @else
+                <h2>Payment {{ strtolower($payment->status) }}</h2>
+                <p><a href="{{ route('checkout') }}">Return to checkout</a> or <a href="{{ route('contact-us') }}">contact RoyalTech</a>.</p>
+            @endif
         </section>
     </div>
 </main>

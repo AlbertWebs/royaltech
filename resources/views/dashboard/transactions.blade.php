@@ -37,13 +37,9 @@
 								<td class="text-center">{{$item->currency}} {{$item->amount}}</td>
 								<td class="text-center">#{{$item->order_id}}</td>
 								<td class="text-center">{{$item->created_at}}</td>
-                                @if($item->status == "New")
-                                <td class="text-info text-center">New</td>
-                                @elseif($item->status == "PENDING")
-                                <td class="text-warning text-center">Pending</td>
-                                @else
-                                <td class="text-success text-center">Confirmed</td>
-                                @endif
+                                <td class="{{ $item->status === 'Confirmed' ? 'text-success' : 'text-muted' }} text-center">
+                                    {{ $item->status }}
+                                </td>
 
 								<td class="text-center">{{$item->trackingid}}</td>
 

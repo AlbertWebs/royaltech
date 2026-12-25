@@ -23,6 +23,7 @@ class CheckoutFlowTest extends TestCase
         $this->withoutVite();
         config([
             'app.key' => 'base64:'.base64_encode(random_bytes(32)),
+            'services.pesapal.ipn' => null,
             'database.default' => 'checkout_test',
             'database.connections.checkout_test' => ['driver' => 'sqlite', 'database' => ':memory:'],
         ]);

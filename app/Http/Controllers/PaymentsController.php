@@ -1,92 +1,77 @@
 <?php
 
 namespace App\Http\Controllers;
-use Pesapal;
-use Illuminate\Http\Request;
-use App\Http\Requests;
-use Illuminate\Support\Facades\Auth;
+
 use App\Models\Payment;
-use AmrShawky\LaravelCurrency\Facade\Currency;
+use App\Services\Pesapal;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PaymentsController extends Controller
 {
-    public function payment(Request $request){//initiates payment
-        if($request->currency == "KES"){
-            $amount = $request -> amount;
-        }elseif($request->currency == "USD"){
-            $amount = Currency::convert()->from('USD')->to('KES')->amount($request -> amount)->get();
-        }elseif($request->currency == "GBP"){
-            $amount = Currency::convert()->from('GBP')->to('KES')->amount($request -> amount)->get();
-        }elseif($request->currency == "EUR"){
-            $amount = Currency::convert()->from('EUR')->to('KES')->amount($request -> amount)->get();
+    public function paymentsuccess(Request $request, Pesapal $gateway)
+    {
+        $payment = $this->verify($request, $gateway);
+        $attempt = $request->session()->get('pesapal_checkout');
+        if ($payment->status === 'Confirmed' && $request->user()
+            && $payment->transactionid === ($attempt['reference'] ?? null)
+            && $attempt['cart'] === Payment::cartKey()) {
+            \Cart::clear();
+            $request->session()->forget('pesapal_checkout');
         }
 
-
-
-        $payments = new Payment;
-        $payments -> businessid = 1; //Business ID
-        $payments -> transactionid = Pesapal::random_reference();
-        $payments -> status = 'NEW'; //if user gets to iframe then exits, i prefer to have that as a new/lost transaction, not pending
-        $payments -> amount = (int)$amount;
-        $payments -> currency = $request->currency;
-        $payments -> save();
-
-        $details = array(
-            'amount' => $payments -> amount,
-            'description' => 'Royal-Tech-Computers'.$request->first_name,
-            'type' => 'MERCHANT',
-            'first_name' => $request->first_name,
-            'last_name' => $request->last_name,
-            'email' => $request->email,
-            'phonenumber' => $request->mobile,
-            'reference' => $payments -> transactionid,
-            'height'=>'800px',
-            'currency' => 'KES'
-        );
-        // dd($details);
-        $iframe=Pesapal::makePayment($details);
-
-        return view('payments.business.pesapal', compact('iframe'));
+        return view('shop.checkout-payment', ['payment' => $payment, 'url' => null]);
     }
-    public function paymentsuccess(Request $request)//just tells u payment has gone thru..but not confirmed
+
+    public function paymentconfirmation(Request $request, Pesapal $gateway)
     {
-        // Clear Cart
-        \Cart::clear();
-        $trackingid = $request->input('tracking_id');
-        $ref = $request->input('merchant_reference');
+        try {
+            $payment = $this->verify($request, $gateway);
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $error) {
+            if ($error->getStatusCode() !== 503) {
+                throw $error;
+            }
 
-        $payments = Payment::where('transactionid',$ref)->first();
-        $payments -> trackingid = $trackingid;
-        $payments -> status = 'Confirmed';
-        $payments -> save();
-        //go back home
-        $payments=Payment::all();
-        return view('payments.business.home', compact('payments'));
+            return response()->json([
+                'orderNotificationType' => 'IPNCHANGE',
+                'orderTrackingId' => $request->query('OrderTrackingId'),
+                'orderMerchantReference' => $request->query('OrderMerchantReference'),
+                'status' => 500,
+            ], 503);
+        }
+
+        return response()->json([
+            'orderNotificationType' => 'IPNCHANGE',
+            'orderTrackingId' => $payment->trackingid,
+            'orderMerchantReference' => $payment->transactionid,
+            'status' => 200,
+        ]);
     }
-    //This method just tells u that there is a change in pesapal for your transaction..
-    //u need to now query status..retrieve the change...CANCELLED? CONFIRMED?
-    public function paymentconfirmation(Request $request)
+
+    private function verify(Request $request, Pesapal $gateway): Payment
     {
-        $trackingid = $request->input('pesapal_transaction_tracking_id');
-        $merchant_reference = $request->input('pesapal_merchant_reference');
-        $pesapal_notification_type= $request->input('pesapal_notification_type');
+        $reference = $request->query('OrderMerchantReference');
+        $tracking = $request->query('OrderTrackingId');
+        abort_unless(is_string($reference) && $reference !== '' && is_string($tracking) && $tracking !== '', 400);
 
-        //use the above to retrieve payment status now..
-        $this->checkpaymentstatus($trackingid,$merchant_reference,$pesapal_notification_type);
-    }
-    //Confirm status of transaction and update the DB
-    public function checkpaymentstatus($trackingid,$merchant_reference,$pesapal_notification_type){
-        $status=Pesapal::getMerchantStatus($merchant_reference);
-        $payments = Payment::where('trackingid',$trackingid)->first();
-        $payments -> status = $status;
-        $payments -> payment_method = "PESAPAL";//use the actual method though...
-        $payments -> save();
-        return "success";
-    }
+        $payment = Payment::where('transactionid', $reference)->where('trackingid', $tracking)->firstOrFail();
+        try {
+            $status = $gateway->status($payment);
+        } catch (\Throwable $error) {
+            report($error);
+            abort(503, 'Unable to verify this payment. Please check its status before paying again.');
+        }
 
+        return DB::transaction(function () use ($payment, $status) {
+            $current = Payment::lockForUpdate()->findOrFail($payment->id);
+            if ($current->status === 'REVERSED'
+                || ($current->status === 'Confirmed' && $status !== 'REVERSED')) {
+                return $current;
+            }
+            $current->status = $status;
+            $current->save();
 
-    public function make_payment(){
-        $page_title = 'We will be Back Soon';
-        return view('payments.business.make-payment',compact('page_title'));
+            return $current;
+        });
     }
 }
