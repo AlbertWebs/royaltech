@@ -5,7 +5,8 @@
     @include('partials.fonts')
       <!-- Basic page needs -->
       <meta charset="utf-8">
-      {!! SEOMeta::generate() !!}
+      <title>@yield('page-title', 'Shopping Cart') | RoyalTech Computers Limited</title>
+      <meta name="robots" content="noindex, nofollow">
       {!! OpenGraph::generate() !!}
       <meta property="og:site_name" content="Royaltech Computers Limited">
       <meta property="og:locale" content="en_US">
@@ -47,27 +48,38 @@
       <link href="{{asset('corporate/css/responsive.css')}}" rel="stylesheet">
       <link href="{{asset('corporate/css/corporate-elegant.css')}}" rel="stylesheet">
     @vite('resources/css/typography.css')
+    <link rel="stylesheet" href="{{ asset('commerce/css/cart.css') }}?v={{ filemtime(public_path('commerce/css/cart.css')) }}">
     @stack('page-styles')
    </head>
    <body class="res layout-subpage">
       <div id="wrapper" class="wrapper-full">
-         <!-- Header Container -->
-         @hasSection('cart-header')
-             @yield('cart-header')
-         @else
-             @include('front.header-others')
-         @endif
-         <!-- //Header Container -->
-         
+         @php
+             $cartItems = $cartItems ?? \Cart::getContent();
+             $stage = trim($__env->yieldContent('stage', 'Checkout'));
+         @endphp
+         <header class="basket-header basket-wrap">
+             <a href="{{ url('/') }}"><img src="{{ asset('uploads/logo-theme.png') }}" alt="RoyalTech home" width="110" height="70"></a>
+             @if ($cartItems->isNotEmpty())
+                 <ol class="basket-steps" aria-label="Order progress">
+                     @foreach (['Cart', 'Checkout', 'Payment'] as $step)
+                         <li @if ($step === $stage) aria-current="step" @endif>{{ $step }}</li>
+                     @endforeach
+                 </ol>
+             @endif
+             <div class="basket-help">
+                 <a href="tel:+254724404935"><i class="fa fa-phone" aria-hidden="true"></i> 0724 404 935</a>
+                 <a href="https://wa.me/254724404935" aria-label="Ask RoyalTech for help on WhatsApp"><i class="fa fa-whatsapp" aria-hidden="true"></i></a>
+             </div>
+         </header>
          @yield('content')
-         
-         <!-- Footer Container -->
-         @hasSection('cart-footer')
-             @yield('cart-footer')
-         @else
-             @include('shop.footer')
-         @endif
-         <!-- //end Footer Container -->
+         <footer class="basket-footer basket-wrap">
+             <span>© {{ date('Y') }} RoyalTech Computers Limited</span>
+             <nav aria-label="Customer service">
+                 <a href="{{ route('contact-us') }}">Contact us</a>
+                 <a href="{{ route('privacy-policy') }}">Privacy policy</a>
+                 <a href="{{ route('terms-and-conditions') }}">Terms &amp; conditions</a>
+             </nav>
+         </footer>
       </div>
       
       <!-- Include Libs & Plugins -->

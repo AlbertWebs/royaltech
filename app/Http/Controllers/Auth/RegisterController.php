@@ -63,7 +63,9 @@ class RegisterController extends Controller
 
         auth()->login($user);
 
-        return redirect($this->redirectPath());
+        return \Cart::getContent()->isEmpty()
+            ? redirect($this->redirectPath())
+            : redirect()->route('checkout');
     }
 
     /**

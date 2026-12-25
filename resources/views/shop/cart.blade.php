@@ -1,15 +1,6 @@
 @extends('shop.master-cart')
 
-@push('page-styles')
-    <link rel="stylesheet" href="{{ asset('commerce/css/cart.css') }}?v={{ filemtime(public_path('commerce/css/cart.css')) }}">
-@endpush
-
-@section('cart-header')
-<header class="basket-header basket-wrap">
-    <a href="{{ url('/') }}"><img src="{{ asset('uploads/logo-theme.png') }}" alt="RoyalTech home" width="110" height="70"></a>
-    <a href="tel:+254724404935"><span>Need help?</span> <i class="fa fa-phone" aria-hidden="true"></i> 0724 404 935</a>
-</header>
-@endsection
+@section('stage', 'Cart')
 
 @section('content')
 <main class="basket">
@@ -19,23 +10,23 @@
                 <span data-count>{{ $totals['count'] }} {{ Str::plural('item', $totals['count']) }}</span>
             </h1>
             @if ($cartItems->isNotEmpty())
-                <ol aria-label="Order progress">
-                    <li aria-current="step">Cart</li>
-                    <li>Checkout</li>
-                    <li>Payment</li>
-                </ol>
+                <a class="basket-back" href="{{ url('e-commerce') }}#catalog"><i class="fa fa-arrow-left" aria-hidden="true"></i> Continue Shopping</a>
             @endif
         </div>
 
         <div class="basket-message" role="status">{{ session('success') ?? $errors->first() }}</div>
         <div class="sr-only" role="status" data-feedback></div>
         @if ($cartItems->isNotEmpty())
+            @include('shop.summary-link')
             <div class="basket-layout">
                 <section aria-label="Products in your cart">
                     @foreach ($cartItems as $item)
                         @php($slug = $slugs->get($item->id))
                         <article class="basket-item" id="cart-item-{{ $item->id }}">
                             <div class="basket-photo">
+                                @if ($slug)
+                                    <a href="{{ route('product', $slug) }}" aria-label="View {{ $item->name }}"></a>
+                                @endif
                                 @if ($item->attributes->image)
                                     <img src="{{ asset('uploads/products/'.$item->attributes->image) }}" alt="">
                                 @else
@@ -70,21 +61,7 @@
                     @endforeach
                 </section>
 
-                <aside class="basket-summary" aria-labelledby="summary-title">
-                    <h2 id="summary-title"><i class="fa fa-calculator" aria-hidden="true"></i> Order Summary</h2>
-                    <dl>
-                        <div><dt>Subtotal</dt><dd data-subtotal>KES {{ number_format($totals['subtotal'], 2) }}</dd></div>
-                        <div>
-                            <dt>Shipping <small>KES {{ number_format($totals['rate']) }} × <span data-count>{{ $totals['count'] }} {{ Str::plural('item', $totals['count']) }}</span></small></dt>
-                            <dd data-shipping>KES {{ number_format($totals['shipping'], 2) }}</dd>
-                        </div>
-                        <div><dt>Discount</dt><dd>KES 0.00</dd></div>
-                        <div><dt>VAT (0%)</dt><dd>KES 0.00</dd></div>
-                        <div class="basket-total"><dt>Total</dt><dd data-total>KES {{ number_format($totals['total'], 2) }}</dd></div>
-                    </dl>
-                    <a class="basket-primary" href="{{ route('checkout') }}">Proceed to Checkout <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
-                    <a class="basket-back" href="{{ url('e-commerce') }}#catalog"><i class="fa fa-arrow-left" aria-hidden="true"></i> Continue Shopping</a>
-                </aside>
+                @include('shop.order-summary', ['isCart' => true])
             </div>
             <dialog aria-labelledby="remove-title">
                 <h2 id="remove-title">Remove this item?</h2>
@@ -105,17 +82,6 @@
     </div>
 </main>
 @include('shop.bottom-nav')
-@endsection
-
-@section('cart-footer')
-<footer class="basket-footer basket-wrap">
-    <span>© {{ date('Y') }} RoyalTech Computers Limited</span>
-    <nav aria-label="Customer service">
-        <a href="{{ route('contact-us') }}">Contact us</a>
-        <a href="{{ route('privacy-policy') }}">Privacy policy</a>
-        <a href="{{ route('terms-and-conditions') }}">Terms &amp; conditions</a>
-    </nav>
-</footer>
 @endsection
 
 @section('scripts')

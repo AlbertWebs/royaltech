@@ -152,22 +152,12 @@ class ShopController extends Controller
         $Products = DB::table('products')->where('slung',$slung)->get();
         return view('shop.quick', compact('Products'));
     }
-    private function cartTotals(): array
-    {
-        $count = \Cart::getTotalQuantity();
-        $subtotal = \Cart::getTotal();
-        $rate = 700;
-        $shipping = $rate * $count;
-
-        return compact('count', 'subtotal', 'rate', 'shipping') + ['total' => $subtotal + $shipping];
-    }
 
     public function cart()
     {
-        SEOMeta::setTitle('Shopping Cart | RoyalTech Computers Limited');
         $cartItems = \Cart::getContent();
         $slugs = DB::table('products')->whereIn('id', $cartItems->keys())->pluck('slung', 'id');
-        $totals = $this->cartTotals();
+        $totals = cart_totals();
 
         return view('shop.cart', compact('cartItems', 'slugs', 'totals'));
     }
@@ -175,35 +165,19 @@ class ShopController extends Controller
     public function checkout()
     {
         $cartItems = \Cart::getContent();
-        $totals = $this->cartTotals();
-        foreach($cartItems as $ca){
-            $name = $ca->name;
-            $description = $name."";
-            // echo $description;
-            Session::put('description', $description);
+        if ($cartItems->isEmpty()) {
+            return redirect()->route('cart.list');
         }
-
-        Session::put('amount', $totals['total']);
-
-
-        if(Auth::User()){
-            if($cartItems->isEmpty()){
-                $Products = DB::table('products')->orderBy('id','DESC')->get();
-                $title = "All Products";
-                return view('shop.index', compact('Products','title'));
-            }else{
-                $title = "All Products";
-                return view('shop.checkout', compact('cartItems', 'totals'));
-            }
-        }else{
+        if (!Auth::check()) {
             return redirect()->route('login');
         }
+
+        $totals = cart_totals();
+        Session::put('description', $cartItems->last()->name);
+        Session::put('amount', $totals['total']);
+
+        return view('shop.checkout', compact('cartItems', 'totals'));
     }
-
-
-
-
-
 
     public function add_to_cart(Request $request, $id)
     {
@@ -276,7 +250,7 @@ class ShopController extends Controller
         \Cart::update($id, ['quantity' => ['relative' => false, 'value' => $quantity]]);
 
         if ($request->expectsJson()) {
-            return response()->json($this->cartTotals() + [
+            return response()->json(cart_totals() + [
                 'quantity' => $quantity,
                 'lineTotal' => \Cart::get($id)->price * $quantity,
             ]);
@@ -343,28 +317,29 @@ class ShopController extends Controller
 
 
 
-    public function update(Request $request){
-        $name = $request->name;
-        $notes = $request->notes;
-        $email = $request->email;
-        $mobile = $request->mobile;
-        $company = $request->company;
-        $address = $request->address;
-        $country = $request->country;
+    public function update(Request $request)
+    {
+        if (!Auth::check()) {
+            return redirect()->route('login');
+        }
+        if (\Cart::getContent()->isEmpty()) {
+            return redirect()->route('cart.list');
+        }
 
-        $updateDetails = array(
-            'name'=>$name,
-            'notes'=>$notes,
-            'email'=>$email,
-            'mobile'=>$mobile,
-            'company'=>$company,
-            'address'=>$address,
-            'country'=>$country,
-        );
+        $details = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => ['required', 'email', 'max:255', \Illuminate\Validation\Rule::unique('users')->ignore(Auth::id())],
+            'mobile' => 'required|string|max:255',
+            'company' => 'nullable|string|max:255',
+            'address' => 'required|string|max:255',
+            'country' => 'required|string|max:255',
+            'notes' => 'nullable|string|max:1000',
+            'terms' => 'accepted',
+        ]);
+        unset($details['terms']);
+        DB::table('users')->where('id', Auth::id())->update($details);
 
-        DB::table('users')->where('id', Auth::User()->id)->update($updateDetails);
         return redirect()->route('payment');
-
     }
 
     public function searchsite(Request $request)

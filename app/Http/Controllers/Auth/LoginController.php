@@ -71,25 +71,22 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-        $input = $request->all();
-
-        $this->validate($request, [
+        $credentials = $request->validate([
             'email' => 'required|email',
-            'password' => 'required',
+            'password' => 'required|string',
         ]);
 
-        if(auth()->attempt(array('email' => $input['email'], 'password' => $input['password'])))
-        {
-            if (auth()->user()->is_admin == 1) {
-                return redirect()->route('admin.home');
-            }else{
-                return redirect()->route('checkout');
-            }
-        }else{
-            Session::flash('error', "email-address or password are wrong.");
-            return redirect()->route('checkout');
+        if (!Auth::attempt($credentials, $request->boolean('remember'))) {
+            return redirect()->route('login')->withInput($request->only('email', 'remember'))
+                ->withErrors(['email' => 'The email or password was incorrect. Please try again.']);
         }
 
+        $request->session()->regenerate();
+        if (Auth::user()->is_admin == 1) {
+            return redirect()->route('admin.home');
+        }
+
+        return redirect()->route(\Cart::getContent()->isEmpty() ? 'dashboard' : 'checkout');
     }
 
     public function facebookRedirect(){

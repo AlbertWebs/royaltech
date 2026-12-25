@@ -67,7 +67,9 @@
                 });
                 document.querySelectorAll('.cart-badge').forEach(badge => badge.textContent = data.count);
                 for (const key of ['subtotal', 'shipping', 'total']) {
-                    cart.querySelector('[data-' + key + ']').textContent = money(data[key]);
+                    cart.querySelectorAll('[data-' + key + ']').forEach(element => {
+                        element.textContent = money(data[key]);
+                    });
                 }
                 cart.querySelector('[data-feedback]').textContent = 'Cart updated. Total ' + money(data.total);
                 if (nextPage) window.location.assign(nextPage);

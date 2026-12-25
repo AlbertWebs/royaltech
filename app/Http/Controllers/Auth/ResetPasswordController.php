@@ -3,28 +3,39 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Providers\RouteServiceProvider;
-use Illuminate\Foundation\Auth\ResetsPasswords;
+use App\Models\User;
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 
 class ResetPasswordController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Password Reset Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller is responsible for handling password reset requests
-    | and uses a simple trait to include this behavior. You're free to
-    | explore this trait and override any methods you wish to tweak.
-    |
-    */
+    public function showResetForm(Request $request, string $token)
+    {
+        return view('auth.passwords.reset', ['token' => $token, 'email' => $request->query('email')]);
+    }
 
-    use ResetsPasswords;
+    public function reset(Request $request)
+    {
+        $credentials = $request->validate([
+            'token' => 'required|string',
+            'email' => 'required|email',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
 
-    /**
-     * Where to redirect users after resetting their password.
-     *
-     * @var string
-     */
-    protected $redirectTo = RouteServiceProvider::HOME;
+        $status = Password::reset($credentials, function (User $user, string $password) {
+            $user->forceFill(['password' => Hash::make($password)]);
+            $user->setRememberToken(Str::random(60));
+            $user->save();
+            event(new PasswordReset($user));
+        });
+
+        if ($status !== Password::PASSWORD_RESET) {
+            return back()->withInput($request->only('email'))->withErrors(['email' => 'This link is invalid or expired. Request a new link.']);
+        }
+
+        return redirect()->route('login')->with('status', 'Password updated. Sign in with your new password.');
+    }
 }

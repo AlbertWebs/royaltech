@@ -1,40 +1,17 @@
-@extends('shop.master-checkout')
+@extends('shop.master-cart')
+
+@section('page-title', 'Payment')
+@section('stage', 'Payment')
 
 @section('content')
-<!-- Main Container  -->
-<div class="main-container container">
-    <ul class="breadcrumb">
-        <li><a href="#"><i class="fa fa-home"></i></a></li>
-        <li><a href="#">Make Payments</a></li>
-
-    </ul>
-
-    <div class="row">
-        <!--Middle Part Start-->
-        <div id="content" class="col-sm-12">
-
-          <div class="so-onepagecheckout ">
-
-            <div class="col-right col-sm-12">
-              <div class="row">
-                <div class="col-sm-12">
-                  <div class="panel panel-default">
-                    <div class="panel-heading">
-                      <h4 class="panel-title"><i class="fa fa-money"></i> Make Payment</h4>
-                    </div>
-                      <div class="panel-body">
-                        {!!html_entity_decode($iframe)!!}
-                      </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-        <!--Middle Part End -->
-
+<main class="basket">
+    <div class="basket-wrap">
+        <div class="basket-heading"><h1>Payment</h1></div>
+        <section class="flow-card flow-payment">
+            <h2>Pay with Pesapal</h2>
+            <p>Check the amount in the payment form before you pay. If it differs from your order total, please <a href="{{ route('contact-us') }}">contact us</a>.</p>
+            {!! html_entity_decode($iframe) !!}
+        </section>
     </div>
-</div>
-<!-- //Main Container -->
+</main>
 @endsection

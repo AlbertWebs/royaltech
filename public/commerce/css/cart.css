@@ -1,12 +1,28 @@
-.basket-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-block: 8px;
+/* Let the summary stick to the viewport instead of the theme's clipped wrapper. */
+#wrapper.wrapper-full { overflow: visible; padding-bottom: 0; }
+.basket-wrap {
+    box-sizing: border-box;
+    width: 100%;
+    padding-inline: clamp(14px, 2.5vw, 56px);
 }
-.basket-header a { color: #192f56; font: 600 15px Montserrat, sans-serif; }
-.basket-header span { color: #576984; margin-right: 12px; font-weight: 400; }
-.basket-header i { margin-right: 5px; }
+.basket-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-block: 10px;
+    background: white;
+    border-bottom: 1px solid #dce3ed;
+    font: 600 15px Montserrat, sans-serif;
+    color: #192f56;
+}
+.basket-header > a { justify-self: start; }
+.basket-help { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 18px; }
+.basket-help a { display: flex; align-items: center; gap: 8px; min-height: 44px; color: inherit; }
+.basket-help a:hover { color: #006e72; }
+.basket-help a:last-child { justify-content: center; width: 44px; border-radius: 50%; background: #e0f8f1; color: #00745a; font-size: 23px; }
+.basket-help a:last-child:hover { background: #c7f5e7; }
+.basket-steps { display: flex; align-items: center; padding: 0; margin: 0; }
+.basket-jump { display: none; }
 .basket-footer, .basket-footer nav {
     display: flex;
     align-items: center;
@@ -24,16 +40,16 @@
     --mint: #76f1df;
     background: #f7f9fc;
     color: var(--ink);
-    padding-block: clamp(30px, 4vw, 62px) 80px;
+    padding-block: clamp(24px, 2.5vw, 46px) 64px;
     font: 15px/1.5 Montserrat, sans-serif;
 }
-.basket-wrap { width: min(1140px, 91%); margin: auto; }
+
 .basket :is(h1,h2,p,dl,dt,dd,ol,form) { margin: 0; padding: 0; color: inherit; font: inherit; }
 .basket :is(h1,h2) { text-transform: none; letter-spacing: -.025em; line-height: 1.35; }
 .basket :is(a,button) { color: inherit; cursor: pointer; }
 .basket button { background: none; border: 0; padding: 0; }
 .basket :is(a,button,input):focus-visible { outline: 3px solid #138cbb; outline-offset: 3px; }
-.basket-heading, .basket h1, .basket-heading ol, .basket-heading li,
+.basket-heading, .basket h1, .basket-steps li,
 .basket-tools, .basket-quantity, .basket-remove button, .basket-summary h2,
 .basket-primary, .basket-back, .basket dialog form { display: flex; align-items: center; }
 .basket-heading {
@@ -45,9 +61,9 @@
 }
 .basket h1 { font-size: clamp(24px, 2.2vw, 32px); gap: 12px; }
 .basket h1 span { font-size: 14px; background: #e5ecf7; padding: 5px 11px; border-radius: 22px; letter-spacing: 0; white-space: nowrap; }
-.basket-heading ol { counter-reset: stage; gap: 12px; }
-.basket-heading li { gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); counter-increment: stage; }
-.basket-heading li::before {
+.basket-steps { counter-reset: stage; gap: 12px; }
+.basket-steps li { gap: 8px; font-size: 14px; font-weight: 600; color: #576984; counter-increment: stage; }
+.basket-steps li::before {
     content: counter(stage);
     display: grid;
     place-items: center;
@@ -56,10 +72,10 @@
     height: 26px;
     background: #e4ebf4;
 }
-.basket-heading li:first-child { color: var(--ink); }
-.basket-heading li:first-child::before { color: white; background: var(--ink); }
-.basket-heading li:not(:last-child)::after { content: ''; width: 34px; height: 1px; background: #c7d3e3; margin-left: 5px; }
-.basket-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(350px, 32.5%); gap: 28px; align-items: start; }
+.basket-steps li[aria-current="step"] { color: #192f56; }
+.basket-steps li[aria-current="step"]::before { color: white; background: #192f56; }
+.basket-steps li:not(:last-child)::after { content: ''; width: 34px; height: 1px; background: #c7d3e3; margin-left: 5px; }
+.basket-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(345px, 30vw, 510px); gap: clamp(22px, 2vw, 42px); align-items: start; }
 .basket-item, .basket-empty {
     background: white;
     border: 1px solid var(--line);
@@ -77,6 +93,7 @@
 .basket-item + .basket-item { margin-top: 18px; }
 .basket-photo {
     grid-area: photo;
+    position: relative;
     align-self: center;
     display: grid;
     place-items: center;
@@ -87,6 +104,8 @@
     color: var(--muted);
     font-size: 30px;
 }
+.basket-photo a { position: absolute; inset: 0; border-radius: inherit; }
+.basket-photo:has(a:hover) { border-color: #7d95b3; }
 .basket-photo img { width: 100%; height: 100%; object-fit: contain; }
 .basket-name { grid-area: name; }
 .basket-name h2 { font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
@@ -109,7 +128,8 @@
     top: 26px;
     background: linear-gradient(145deg,#192e55,#273e69);
     color: white;
-    padding: 30px 26px 16px;
+    padding: clamp(24px, 2.1vw, 38px);
+    scroll-margin-top: 18px;
     border-radius: 16px;
     box-shadow: 0 12px 26px #10264921;
     font-variant-numeric: tabular-nums;
@@ -126,7 +146,7 @@
 .basket .basket-primary, .basket .basket-back { justify-content: center; gap: 11px; min-height: 54px; font-weight: 700; text-align: center; }
 .basket .basket-primary { background: var(--mint); color: #10294d; border-radius: 9px; padding: 12px; font-size: 16px; }
 .basket .basket-primary:hover { background: #a8fff4; }
-.basket .basket-back { margin-top: 6px; color: white; font-size: 14px; }
+.basket .basket-back { min-height: 44px; color: var(--ink); font-size: 14px; }
 .basket[aria-busy=true] :is(.basket-summary,.basket-tools) { opacity: .72; cursor: progress; }
 .basket-message:not(:empty) { margin-bottom: 18px; font-size: 14px; color: #155d61; }
 .basket-empty { text-align: center; padding-block: 65px; }
@@ -141,23 +161,52 @@
 .basket dialog form { gap: 12px; justify-content: flex-end; }
 .basket dialog button { min-height: 44px; padding-inline: 18px; background: #edf2fa; border-radius: 8px; }
 .basket dialog button[value=remove] { background: #b0283b; color: white; }
+@media (min-width: 1280px) {
+    .basket-item {
+        grid-template-columns: clamp(128px, 10vw, 178px) minmax(0, 1fr) auto auto;
+        grid-template-areas: "photo name tools line";
+        align-items: center;
+        gap: clamp(20px, 2.1vw, 46px);
+        padding: clamp(22px, 1.8vw, 36px);
+    }
+    .basket-name h2 { max-width: 50ch; font-size: clamp(17px, 1.2vw, 21px); }
+    .basket-tools { flex-direction: column; gap: 4px; padding-top: 12px; }
+    .basket-line { font-size: clamp(18px, 1.3vw, 22px); min-width: 14ch; text-align: right; }
+    .basket-summary dl .basket-total { font-size: clamp(20px, 1.5vw, 25px); }
+}
 @media (max-width: 1120px) {
     .basket-item { grid-template-columns: 104px 1fr; grid-template-areas: "photo name" "photo line" "tools tools"; gap: 12px 18px; }
 }
 @media (max-width: 930px) {
     .basket-layout { grid-template-columns: 1fr; gap: 20px; }
     .basket-summary { position: static; }
+    .basket .basket-jump {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        background: #e2edf8;
+        border-radius: 10px;
+        font-size: 14px;
+        padding: 14px;
+        flex-wrap: wrap;
+    }
+    .basket-jump strong { margin-left: auto; }
+    .basket-jump i { font-size: 19px; }
     .basket-item { grid-template-areas: "photo name" "photo line" "photo tools"; }
-    .basket-heading ol { gap: 8px; }
-    .basket-heading li:not(:last-child)::after { width: 16px; }
+    .basket-steps { gap: 8px; }
+    .basket-steps li:not(:last-child)::after { width: 16px; }
 }
 @media (max-width: 740px) {
     .basket-footer, .basket-footer nav { justify-content: center; text-align: center; }
-    .basket-header span { display: none; }
+    .basket-header { grid-template-columns: 1fr auto; row-gap: 10px; }
+    .basket-help { grid-column: 2; grid-row: 1; gap: 10px; }
+    .basket-steps { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
     .basket-header img { width: 88px; height: auto; }
     .basket-header a { font-size: 14px; }
-    .basket-heading { flex-direction: column; align-items: start; padding-bottom: 18px; margin-bottom: 20px; }
-    .basket-heading li { font-size: 12px; gap: 5px; }
+    .basket-heading { margin-bottom: 15px; padding: 0; border: none; flex-wrap: wrap; gap: 4px; }
+    .basket .basket-back { font-size: 13px; gap: 7px; }
+    .basket-steps li { font-size: 12px; gap: 5px; }
     .basket h1 { font-size: clamp(20px, 6vw, 26px); gap: 8px; }
     .basket h1 span { font-size: 12px; }
     .basket-item { grid-template-columns: 86px 1fr; grid-template-areas: "photo name" "photo line" "tools tools"; padding: 16px; gap: 10px 14px; }
@@ -166,8 +215,67 @@
     .basket-name p { font-size: 13px; }
     .basket-line { font-size: 16px; white-space: normal; }
     .basket-tools { justify-content: space-between; gap: 6px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 6px; }
-    .basket-summary { padding: 24px 20px 12px; }
+    .basket-summary { padding: 24px 20px; }
     .basket-summary dl .basket-total { font-size: 18px; }
     .basket-summary h2 { font-size: 21px; }
     .basket .basket-primary { font-size: 15px; }
+}
+
+/* Shared account, delivery and payment screens */
+.basket .flow-card {
+    padding: clamp(22px, 3.2vw, 52px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 4px 12px #172f5407;
+    min-width: 0;
+}
+.flow-inner { max-width: 900px; margin-inline: auto; }
+.basket .flow-login, .basket .flow-status { max-width: 480px; margin-inline: auto; }
+.flow-card h2 { font-size: clamp(22px, 2vw, 30px); }
+.flow-card p { margin-top: 9px; color: var(--muted); line-height: 1.6; }
+.flow-card a { color: #00696c; font-weight: 600; }
+.flow-card a:hover { text-decoration: underline; }
+.flow-card label { display: block; margin: 22px 0 8px; font-size: 14px; font-weight: 600; }
+.flow-card input:not([type=checkbox]), .flow-card textarea {
+    display: block;
+    width: 100%;
+    border: 1px solid #bbc9d9;
+    background: #fff;
+    border-radius: 8px;
+    color: var(--ink);
+    padding: 12px 14px;
+    font: 16px/1.5 Montserrat, sans-serif;
+    min-height: 50px;
+    box-shadow: none;
+}
+.flow-card textarea { resize: vertical; }
+.flow-card :is(input,textarea):focus { outline: 3px solid #b9e7ea; outline-offset: 1px; }
+.flow-card input[aria-invalid=true] { border-color: #b0283b; }
+.flow-password { position: relative; }
+.flow-password input[type] { padding-right: 54px; }
+.flow-password button { position: absolute; right: 0; top: 0; width: 50px; height: 100%; font-size: 19px; }
+.flow-options, .flow-card .flow-agree { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.flow-options { justify-content: space-between; flex-wrap: wrap; margin-top: 20px; }
+.flow-options label { display: flex; align-items: center; margin: 0; gap: 9px; }
+.flow-card input[type=checkbox] { margin: 0; width: 18px; height: 18px; accent-color: var(--ink); flex: none; }
+.flow-card .basket-primary { width: 100%; background: var(--ink); color: white; margin-top: 26px; }
+.flow-card .basket-primary:hover { background: #00696c; }
+.flow-card .flow-switch { text-align: center; margin-top: 24px; font-size: 14px; }
+.flow-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 22px; }
+.flow-error { color: #a22237; display: block; margin-top: 7px; font-size: 14px; }
+.flow-card .flow-status { color: #005a50; background: #def9f2; padding: 14px; border-radius: 8px; margin-bottom: 22px; }
+.flow-aside > i { font-size: 32px; color: var(--mint); margin-bottom: 22px; }
+.flow-aside p { margin: 16px 0 26px; color: #e3ecff; line-height: 1.7; }
+.basket .order-lines { margin: 20px 0 0; padding: 0; max-height: 230px; overflow: auto; }
+.order-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 13px; line-height: 1.55; border-bottom: 1px solid #ffffff26; }
+.order-lines span { overflow-wrap: anywhere; }
+.order-lines strong { white-space: nowrap; }
+.basket-summary .order-lines + dl { margin-top: 0; }
+.basket .basket-summary .basket-back { color: white; border: 1px solid #ffffff65; border-radius: 8px; }
+.flow-payment iframe { width: 100%; min-height: 520px; margin-top: 24px; border: 0; }
+@media (max-width: 740px) {
+    .flow-fields { grid-template-columns: 1fr; }
+    .basket .flow-card { padding: 22px 16px; }
+    .flow-options { font-size: 13px; }
 }
