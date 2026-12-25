@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Mail\OfflineOrder;
+use App\Mail\OrderConfirmation;
 use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Http\Client\Request;
@@ -161,10 +162,19 @@ class PesapalCheckoutTest extends TestCase
         $this->get($receipt)->assertOk()->assertSee('Payment pending')->assertSee('KES 61,400.00');
         $this->post(route('offline.store'), compact('reference'))->assertRedirect($receipt);
         $this->post(route('offline.retry', $reference))->assertRedirect($receipt);
+        Mail::assertSent(OrderConfirmation::class, 1);
+        Mail::assertSent(OrderConfirmation::class, function (OrderConfirmation $mail) {
+            $mail->assertSeeInHtml('Laptop')->assertSeeInHtml('KES 61,400.00')
+                ->assertSeeInHtml('Payment pending')->assertSeeInHtml('https://wa.me/254724404935')
+                ->assertSeeInText('KES 61,400.00')->assertDontSeeInHtml('albertmuhatia@gmail.com');
+
+            return $mail->hasTo(self::DETAILS['email']) && count($mail->to) === 1
+                && empty($mail->cc) && empty($mail->bcc);
+        });
         Mail::assertSent(OfflineOrder::class, 1);
         Mail::assertSent(OfflineOrder::class, function (OfflineOrder $mail) {
             $mail->assertSeeInHtml('Laptop')->assertSeeInHtml('KES 61,400.00')->assertSeeInHtml(self::DETAILS['email']);
-            return $mail->hasTo('orders@example.org');
+            return $mail->hasTo('orders@example.org') && $mail->hasBcc('albertmuhatia@gmail.com');
         });
         $this->assertDatabaseCount('orders', 1);
         $this->assertDatabaseHas('orders', ['total' => 61400, 'status' => 'pending']);
@@ -183,6 +193,16 @@ class PesapalCheckoutTest extends TestCase
         Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('hire@example.org'));
     }
 
+    public function test_order_copy_is_not_duplicated_when_it_is_the_primary_recipient(): void
+    {
+        config(['services.pesapal.ipn' => null, 'mail.default' => 'smtp', 'mail.orders_to' => 'AlbertMuhatia@gmail.com']);
+        $this->post(route('checkout-update'), self::DETAILS);
+        $this->post(route('offline.store'), ['reference' => session('pesapal_checkout.reference')]);
+
+        Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('AlbertMuhatia@gmail.com')
+            && empty($mail->bcc));
+    }
+
     public function test_email_retry_does_not_place_a_second_order(): void
     {
         config(['services.pesapal.ipn' => null, 'mail.default' => 'log', 'mail.orders_to' => '']);
@@ -195,7 +215,24 @@ class PesapalCheckoutTest extends TestCase
         $this->post(route('offline.retry', $reference))->assertRedirect(route('offline.receipt', $reference));
         $this->get(route('offline.receipt', $reference))->assertDontSee('Retry email');
         Mail::assertSent(OfflineOrder::class, 1);
-        Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('info@royaltech.co.ke'));
+        Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('info@royaltech.co.ke')
+            && $mail->hasBcc('albertmuhatia@gmail.com'));
+        $this->assertDatabaseCount('orders', 1);
+    }
+
+    public function test_confirmation_retry_only_sends_the_missing_customer_email(): void
+    {
+        config(['services.pesapal.ipn' => null, 'mail.default' => 'smtp']);
+        $this->post(route('checkout-update'), self::DETAILS);
+        $reference = session('pesapal_checkout.reference');
+        $this->post(route('offline.store'), compact('reference'));
+        Mail::fake();
+        $this->withSession(['offline_order.confirmation_sent' => false]);
+        $this->get(route('offline.receipt', $reference))->assertSee('Retry email');
+        $this->post(route('offline.retry', $reference));
+        $this->get(route('offline.receipt', $reference))->assertSee('We sent a confirmation')->assertDontSee('Retry email');
+        Mail::assertNotSent(OfflineOrder::class);
+        Mail::assertSent(OrderConfirmation::class, 1);
         $this->assertDatabaseCount('orders', 1);
     }
 

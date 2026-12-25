@@ -9,10 +9,14 @@
         <section class="flow-card offline-options">
             <h1>Order #{{ $receipt['id'] }} received</h1>
             <p>Payment pending · <strong>KES {{ number_format($receipt['totals']['total'], 2) }}</strong> including shipping</p>
-            @if ($receipt['sent'])
-                <p>We’ve emailed your order to RoyalTech. Our team will contact you to arrange payment and delivery.</p>
+            @if ($receipt['confirmation_sent'] ?? false)
+                <p>We sent a confirmation to {{ $receipt['customer']['email'] }}. Our team will contact you to arrange payment and delivery.</p>
             @else
-                <p role="alert">Your order is saved, but the email couldn’t be sent. Retry below or share your order number on WhatsApp. You don’t need to place another order.</p>
+                @if ($receipt['sent'])
+                    <p role="alert">RoyalTech received your order, but we couldn’t send your confirmation. You can retry without placing another order.</p>
+                @else
+                    <p role="alert">Your order is saved, but the email couldn’t be sent. Retry below or share your order number on WhatsApp. You don’t need to place another order.</p>
+                @endif
                 <form method="post" action="{{ route('offline.retry', $receipt['reference']) }}">
                     @csrf
                     <button class="basket-primary" type="submit">Retry email</button>
