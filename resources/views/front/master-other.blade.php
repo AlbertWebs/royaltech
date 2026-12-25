@@ -10,7 +10,7 @@
 {!! JsonLd::generate() !!}
 <!-- Responsive -->
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Stylesheets -->
 <link href="{{asset('corporate/css/bootstrap.css')}}" rel="stylesheet">
 <link href="{{asset('corporate/css/style.css')}}" rel="stylesheet">
@@ -30,6 +30,7 @@
 <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
 <!--[if lt IE 9]><script src="{{asset('corporate/js/respond.js')}}"></script><![endif]-->
     @vite('resources/css/typography.css')
+    @stack('page-styles')
 </head>
 
 <body class="hidden-bar-wrapper">
@@ -60,15 +61,15 @@
                     <div class="top-right pull-right clearfix">
 						<!-- Info List -->
 						<ul class="info-list">
-							<li><a href="mailto:info@webmail.com"><span class="icon flaticon-email"></span> info@royaltech.co.ke</a></li>
-							<li><a href="tel:786-875-864-75"><span class="icon flaticon-telephone"></span> 0724 404935</a></li>
+							<li><a href="mailto:info@royaltech.co.ke"><span class="icon flaticon-email"></span> info@royaltech.co.ke</a></li>
+							<li><a href="tel:+254724404935"><span class="icon flaticon-telephone"></span> 0724 404935</a></li>
 						</ul>
 						<!-- Social Box -->
 						<ul class="social-box">
 							<li><a href="https://www.facebook.com/royaltechcomps" class="fa fa-facebook-f"></a></li>
 							<li><a href="https://twitter.com/RoyaltechC" class="fa fa-twitter"></a></li>
 							<li><a href="https://www.instagram.com/royaltechcomps/" class="fa fa-instagram"></a></li>
-							<li><a href="https://api.whatsapp.com/send?phone=254724404935&text=Hello there, i am texing from Royal Tech Website" class="fa fa-whatsapp"></a></li>
+							<li><a href="{{ $whatsapp ?? 'https://wa.me/254724404935' }}" class="fa fa-whatsapp"></a></li>
 						</ul>
                     </div>
 
@@ -159,7 +160,7 @@
                                     </a>
                                 </li>
 								<li class="instagram"><a href="#" class="fa fa-instagram"></a></li>
-                                <li class="whatsapp"><a href="https://api.whatsapp.com/send?phone=254724404935&text=Hello there, i am texing from Royal Tech Website" class="fa fa-whatsapp"></a></li>
+                                <li class="whatsapp"><a href="{{ $whatsapp ?? 'https://wa.me/254724404935' }}" class="fa fa-whatsapp"></a></li>
 							</ul>
 						</div>
 					</div>
@@ -227,7 +228,7 @@
         <span class="nav-icon fa fa-shopping-cart"></span>
         <span class="nav-label">Shop</span>
     </a>
-    <a href="https://api.whatsapp.com/send?phone=254724404935&text=Hello there, i am texing from Royal Tech Website" class="nav-item" data-page="contact" target="_blank">
+    <a href="{{ $whatsapp ?? 'https://wa.me/254724404935' }}" class="nav-item" data-page="contact" target="_blank">
         <span class="nav-icon fa fa-whatsapp"></span>
         <span class="nav-label">Contact</span>
     </a>

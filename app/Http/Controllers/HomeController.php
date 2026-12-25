@@ -46,25 +46,34 @@ class HomeController extends Controller
             return redirect()->route('center-of-excellence', $canonical, 301);
         }
 
-        foreach ($Service as $key => $value) {
-            # code...
-            SEOMeta::setTitle(''.$value->title.' In Kenya | RoyalTech Computers Limited | Laptops For Hire');
-            SEOMeta::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-            SEOMeta::setCanonical(''.url('/').'/center-of-excellence/'.$slung.'');
+        $service = $Service->first();
+        $pages = require resource_path('data/excellence.php');
+        [$heading, $description, $highlights] = $pages[$canonical] ?? [
+            $service->title,
+            \Illuminate\Support\Str::limit(strip_tags(html_entity_decode($service->content ?? '')), 155),
+            [],
+        ];
+        $title = $heading.' in Kenya | RoyalTech';
+        $url = route('center-of-excellence', $canonical);
 
-            OpenGraph::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-            OpenGraph::setTitle(''.$value->title.' In Kenya | RoyalTech Computers Limited | Laptops For Hire');
-            OpenGraph::setUrl(''.url('/').'/center-of-excellence/'.$slung.'');
-            OpenGraph::addProperty('type', 'website');
+        SEOMeta::setTitle($title);
+        SEOMeta::setDescription($description);
+        SEOMeta::setCanonical($url);
+        OpenGraph::setDescription($description);
+        OpenGraph::setTitle($title);
+        OpenGraph::setUrl($url);
+        OpenGraph::addProperty('type', 'website');
+        TwitterCard::setTitle($title);
+        TwitterCard::setSite('@RoyaltechC');
+        JsonLd::setTitle($title);
+        JsonLd::setDescription($description);
+        JsonLd::addImage(asset('uploads/'.($service->image ? 'services/'.$service->image : 'Royaltech-Original-1.png')));
 
-            TwitterCard::setTitle(''.$value->title.' In Kenya | RoyalTech Computers Limited | Laptops For Hire');
-            TwitterCard::setSite('@RoyaltechC');
+        $otherServices = DB::table('services')->where('id', '!=', $service->id)->get(['title', 'slung']);
 
-            JsonLd::setTitle(''.$value->title.' In Kenya | RoyalTech Computers Limited | Laptops For Hire');
-            JsonLd::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-            JsonLd::addImage(''.url('/').'/uploads/Royaltech-Original-1.png');
-            return view('front.center_of_excellence' ,compact('Service'));
-        }
+        return view('front.center_of_excellence', compact(
+            'service', 'canonical', 'heading', 'description', 'highlights', 'otherServices', 'pages'
+        ));
     }
 
     public function contact_us(){
