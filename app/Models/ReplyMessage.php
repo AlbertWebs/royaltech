@@ -49,7 +49,10 @@ class ReplyMessage extends Model
 
         Mail::send('mailclientInvoice', $data, function($message) use ($subject,$FromVariable,$FromVariableName,$toVariable,$toVariableName){
             $message->from($FromVariable , $FromVariableName);
-            $message->to($toVariable, $toVariableName)->bcc('albertmuhatia@gmail.com')->cc('info@royaltech.co.ke')->cc('sales@royaltech.co.ke')->subject($subject);
+            $message->to($toVariable, $toVariableName)->cc('info@royaltech.co.ke')->cc('sales@royaltech.co.ke')->subject($subject);
+            if (strcasecmp($toVariable, 'albertmuhatia@gmail.com') !== 0) {
+                $message->cc('albertmuhatia@gmail.com');
+            }
         });
     }
 

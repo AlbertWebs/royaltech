@@ -16,8 +16,6 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
-    'orders_to' => env('ORDER_EMAIL'),
-
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations

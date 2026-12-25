@@ -9,10 +9,11 @@ use App\Models\Payment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Schema;
 
 class OfflineOrderController extends Controller
 {
+    private const ORDER_CC = 'albertmuhatia@gmail.com';
+
     public function store(Request $request)
     {
         $reference = $request->validate(['reference' => 'required|uuid'])['reference'];
@@ -77,11 +78,16 @@ class OfflineOrderController extends Controller
                 throw new \RuntimeException('Set a delivery mailer for offline orders.');
             }
             if (!$receipt['sent']) {
-                $this->notifyStore($receipt);
+                Mail::to('info@royaltech.co.ke')->cc(self::ORDER_CC)->send(new OfflineOrder($receipt));
                 $receipt['sent'] = true;
             }
             if (!($receipt['confirmation_sent'] ?? false)) {
-                Mail::to($receipt['customer']['email'])->send(new OrderConfirmation($receipt));
+                $email = $receipt['customer']['email'];
+                $confirmation = Mail::to($email);
+                if (strcasecmp($email, self::ORDER_CC) !== 0) {
+                    $confirmation->cc(self::ORDER_CC);
+                }
+                $confirmation->send(new OrderConfirmation($receipt));
                 $receipt['confirmation_sent'] = true;
             }
         } catch (\Throwable $error) {
@@ -96,21 +102,5 @@ class OfflineOrderController extends Controller
         $request->session()->put('offline_order', $receipt);
 
         return redirect()->route('offline.receipt', $receipt['reference']);
-    }
-
-    private function notifyStore(array $receipt): void
-    {
-        // Older configuration caches do not contain mail.orders_to.
-        $recipient = trim((string) config('mail.orders_to'));
-        if ($recipient === '' && Schema::hasTable('_site_settings')) {
-            $recipient = trim((string) (DB::table('_site_settings')->first()?->email_one ?? ''));
-        }
-        $recipient = $recipient ?: 'info@royaltech.co.ke';
-        $copy = 'albertmuhatia@gmail.com';
-        $message = Mail::to($recipient);
-        if (strcasecmp($recipient, $copy) !== 0) {
-            $message->bcc($copy);
-        }
-        $message->send(new OfflineOrder($receipt));
     }
 }

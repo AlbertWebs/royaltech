@@ -169,12 +169,13 @@ class PesapalCheckoutTest extends TestCase
                 ->assertSeeInText('KES 61,400.00')->assertDontSeeInHtml('albertmuhatia@gmail.com');
 
             return $mail->hasTo(self::DETAILS['email']) && count($mail->to) === 1
-                && empty($mail->cc) && empty($mail->bcc);
+                && $mail->hasCc('albertmuhatia@gmail.com') && empty($mail->bcc);
         });
         Mail::assertSent(OfflineOrder::class, 1);
         Mail::assertSent(OfflineOrder::class, function (OfflineOrder $mail) {
             $mail->assertSeeInHtml('Laptop')->assertSeeInHtml('KES 61,400.00')->assertSeeInHtml(self::DETAILS['email']);
-            return $mail->hasTo('orders@example.org') && $mail->hasBcc('albertmuhatia@gmail.com');
+            return $mail->hasTo('info@royaltech.co.ke') && count($mail->to) === 1
+                && $mail->hasCc('albertmuhatia@gmail.com') && empty($mail->bcc);
         });
         $this->assertDatabaseCount('orders', 1);
         $this->assertDatabaseHas('orders', ['total' => 61400, 'status' => 'pending']);
@@ -182,7 +183,7 @@ class PesapalCheckoutTest extends TestCase
         $this->assertSame(0, \Cart::getTotalQuantity());
     }
 
-    public function test_orders_use_the_hire_inbox_when_cached_config_has_no_order_recipient(): void
+    public function test_hire_inbox_cannot_redirect_admin_orders(): void
     {
         config(['services.pesapal.ipn' => null, 'mail.default' => 'smtp', 'mail.orders_to' => null]);
         DB::statement('create table _site_settings (email_one text)');
@@ -190,17 +191,17 @@ class PesapalCheckoutTest extends TestCase
         $this->post(route('checkout-update'), self::DETAILS);
         $this->post(route('offline.store'), ['reference' => session('pesapal_checkout.reference')]);
 
-        Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('hire@example.org'));
+        Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('info@royaltech.co.ke') && count($mail->to) === 1);
     }
 
-    public function test_order_copy_is_not_duplicated_when_it_is_the_primary_recipient(): void
+    public function test_cached_settings_cannot_make_the_copy_recipient_the_admin(): void
     {
         config(['services.pesapal.ipn' => null, 'mail.default' => 'smtp', 'mail.orders_to' => 'AlbertMuhatia@gmail.com']);
         $this->post(route('checkout-update'), self::DETAILS);
         $this->post(route('offline.store'), ['reference' => session('pesapal_checkout.reference')]);
 
-        Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('AlbertMuhatia@gmail.com')
-            && empty($mail->bcc));
+        Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('info@royaltech.co.ke')
+            && count($mail->to) === 1 && $mail->hasCc('albertmuhatia@gmail.com') && empty($mail->bcc));
     }
 
     public function test_email_retry_does_not_place_a_second_order(): void
@@ -216,7 +217,7 @@ class PesapalCheckoutTest extends TestCase
         $this->get(route('offline.receipt', $reference))->assertDontSee('Retry email');
         Mail::assertSent(OfflineOrder::class, 1);
         Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('info@royaltech.co.ke')
-            && $mail->hasBcc('albertmuhatia@gmail.com'));
+            && $mail->hasCc('albertmuhatia@gmail.com') && empty($mail->bcc));
         $this->assertDatabaseCount('orders', 1);
     }
 
