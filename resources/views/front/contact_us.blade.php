@@ -1,191 +1,71 @@
-@extends('front.master-other')
+@extends('front.information')
 
-@section('content')
-    <section class="page-title">
-        <div class="pattern-layer-one" style="background-image: url('{{asset('corporate/images/background/pattern-16.png')}}')"></div>
-        <div class="auto-container">
-            <h2>Contact Us</h2>
-            <ul class="page-breadcrumb">
-                <li><a href="{{url('/')}}">home</a></li>
-                <li>Contact Us</li>
-            </ul>
+@section('label', 'Contact us')
+@section('heading')Talk to <span>RoyalTech</span>@endsection
+@section('intro', 'Looking for a laptop, planning an event or following up on an order? Our Nairobi team can help.')
+
+@section('shortcut')
+    <a class="rt-shortcut" href="#enquiry">Send a message <i class="fa fa-arrow-down" aria-hidden="true"></i></a>
+@endsection
+
+@section('body-content')
+<div class="rt-width rt-contact">
+    <section aria-labelledby="direct">
+        <h2 id="direct">Get in touch</h2>
+        <a class="rt-channel" href="tel:+254724404935">
+            <i class="fa fa-phone" aria-hidden="true"></i>
+            <span><strong>Call us</strong>0724 404 935</span>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
+        </a>
+        <a class="rt-channel" href="https://wa.me/254724404935">
+            <i class="fa fa-whatsapp" aria-hidden="true"></i>
+            <span><strong>WhatsApp</strong>Chat with our team</span>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
+        </a>
+        <div class="rt-channel">
+            <i class="fa fa-envelope-o" aria-hidden="true"></i>
+            <div><strong>Email us</strong><a href="mailto:info@royaltech.co.ke">info@royaltech.co.ke</a><br><a href="mailto:sales@royaltech.co.ke">sales@royaltech.co.ke</a></div>
         </div>
+        <a class="rt-channel" href="#location">
+            <i class="fa fa-map-marker" aria-hidden="true"></i>
+            <span><strong>Visit our office</strong>Revlon Professional Plaza, 2nd floor, Suite&nbsp;1<br>Biashara Street, Nairobi</span>
+            <i class="fa fa-angle-down" aria-hidden="true"></i>
+        </a>
+        <a class="rt-hire" href="{{ route('laptops-for-hire') }}">Request a laptop hire quote <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
     </section>
-	<!-- Contact Info Section -->
-	<section class="contact-info-section">
-		<div class="auto-container">
-			<!-- Sec Title -->
-			<div class="title-box">
-				<div class="title">GET IN TOUCH</div>
-
-				<div class="text">For genereal enquires you can touch with our front desk supporting team <br> at <a href="mailto:info@royaltech.co.ke">info@royaltech.co.ke</a> or call on <a href="tel:+254724404935"> (+254) 0724 404935</a></div>
-			</div>
-
-			<div class="row clearfix">
-
-				<!-- Info Column -->
-				<div class="info-column col-lg-4 col-md-6 col-sm-12" >
-					<div class="inner-column" style="border:6px solid #1c2c52; border-radius:10px;">
-						<div class="content">
-							<div class="icon-box"><span class="flaticon-pin"></span></div>
-							<ul>
-								<li><strong>Address</strong></li>
-								<li>Biashara Street, Revlon Profesional Plaza, 2nd Floor, Suite 1</li>
-							</ul>
-						</div>
-					</div>
-				</div>
-
-				<!-- Info Column -->
-				<div class="info-column col-lg-4 col-md-6 col-sm-12" >
-					<div class="inner-column" style="border:6px solid #1c2c52; border-radius:10px;">
-						<div class="content">
-							<div class="icon-box"><span class="flaticon-phone-call"></span></div>
-							<ul>
-								<li><strong>Phone</strong></li>
-								<li>(+254) 0724404935<br>(+254) 0724404935</li>
-
-							</ul>
-						</div>
-					</div>
-				</div>
-
-				<!-- Info Column -->
-				<div class="info-column col-lg-4 col-md-6 col-sm-12" >
-					<div class="inner-column" style="border:6px solid #1c2c52; border-radius:10px;">
-						<div class="content">
-							<div class="icon-box"><span class="flaticon-email-1"></span></div>
-							<ul>
-								<li><strong>E-Mail</strong></li>
-								<li>info@royaltech.co.ke<br>sales@royaltech.co.ke</li>
-							</ul>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="lower-text">We deliver our Product and Services Countrywide <a href="https://g.page/royaltech-computers-ltd?share">see our location</a></div>
-		</div>
-	</section>
-	<!-- End Contact Info Section -->
-
-	<!-- Map Section -->
-	<section class="contact-map-section">
-		<div class="auto-container">
-			<!-- Map Boxed -->
-			<div class="map-boxed">
-				<!--Map Outer-->
-				<div class="map-outer" style="border:6px solid #1c2c52; border-radius:10px;">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15955.278993654827!2d36.8226812!3d-1.2819167!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x142d695dd96dcf02!2sRoyaltech%20Computers%20Limited!5e0!3m2!1sen!2ske!4v1658128762744!5m2!1sen!2ske" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- End Map Section -->
-
-	<!-- Contact Map Section -->
-	{{-- <section class="contact-map-section">
-		<div class="auto-container" style="border:6px solid #1c2c52; border-radius:10px;">
-			<!-- Sec Title -->
-			<div class="sec-title">
-				<div class="clearfix">
-					<div class="pull-left">
-						<div class="title">SEND YOUR MESSAGE</div>
-						<h2>Send Your Message</h2>
-					</div>
-					<div class="pull-right">
-						<div class="text">Our goal is to help our companies maintain or achieve best- in-class <br> positions in their respective industries and our team works.</div>
-					</div>
-				</div>
-			</div>
-
-			<!-- Contact Form -->
-			<div class="contact-form">
-
-				<!-- Contact Form -->
-				<form method="post" action="{{url('/')}}/send-message" id="contact-form">
-                    @csrf
-					<div class="row clearfix">
-
-						<div class="form-group col-lg-6 col-md-6 col-sm-12">
-							<label>Your name *</label>
-							<input type="text" name="name" placeholder=""  required="required">
-						</div>
-
-						<div class="form-group col-lg-6 col-md-6 col-sm-12">
-							<label>Email address *</label>
-							<input type="email" name="email" placeholder="" required>
-						</div>
-
-						<div class="form-group col-lg-12 col-md-6 col-sm-12">
-							<label>Phone number *</label>
-							<input type="text" name="phone" placeholder="" required>
-						</div>
-
-						<div class="form-group col-lg-12 col-md-12 col-sm-12">
-							<label>Your Message *</label>
-							<textarea name="message" required></textarea>
-						</div>
-
-                        <?php
-						$ops = array('-', '+');
-						$answer = -1;
-
-						$num1 = rand(0, 99);
-						$num2 = rand(0, 99);
-
-						$answer = $num1 + $num2;
-
-						?>
-                        <div class="form-group col-lg-12 col-md-12 col-sm-12">
-                            <input type="hidden" name="correct_answer" id="correct_answer" value="{{$answer}}">
-                            <input required class="form-control" value="{{$answer}}" type="hidden" id="verify_contact" name="verify_contact">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Are you human? {{$num1}} + {{$num2}} =</label>
-                                        <input required class="form-control" value="0" type="text" id="verify_contact" name="verify_contact_input">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="clearfix"></div>
-                        <br>
-
-						<div class="form-group text-center col-lg-12 col-md-12 col-sm-12">
-							<button class="theme-btn btn-style-three" type="submit" name="submit-form"><span class="txt">Send Now <img class="loading" width="30" src="{{url('/')}}/uploads/icon/loading.gif" alt="royaltech loading"/></span></button>
-						</div>
-
-					</div>
-				</form>
-			</div>
-			<!-- End Contact Form -->
-
-		</div>
-	</section> --}}
-	<!-- End Contact Map Section -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script>
-        $(document).ready(function(){
-            $(".loading", this).css("visibility","hidden");
-        });
-
-        $('#contact-form').submit(function(e){
-            $(".loading", this).css("visibility","visible");
-
-            // Stop the form submitting
-            e.preventDefault();
-            $.ajax({
-                url: "{{url('send-message')}}",
-                type: "POST",
-                data: $('#contact-form').serialize(),
-                success: function( response ) {
-                    $('#submit').html('Submit');
-                    $("#submit"). attr("disabled", false);
-                    alert('Your Request has been submitted successfully');
-                    document.getElementById("contact-form").reset();
-                }
-            });
-        });
-    </script>
-
+    <section class="rt-paper" id="enquiry" aria-labelledby="form-title">
+        <h2 id="form-title">Send us a message</h2>
+        @if (session('enquiry_sent'))
+            <p class="rt-note" role="status">Thanks for getting in touch. Your message was sent to our team.</p>
+        @elseif ($errors->any())
+            <div class="rt-note rt-error" role="alert">
+                @foreach ($errors->all() as $error)<div>{{ $error }}</div>@endforeach
+            </div>
+        @endif
+        <form method="post" action="{{ route('message') }}">
+            @csrf
+            <input type="text" hidden name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label>Full name<input name="name" value="{{ old('name') }}" autocomplete="name" maxlength="100" required></label>
+            <label>Email address<input type="email" name="email" value="{{ old('email') }}" autocomplete="email" maxlength="254" required></label>
+            <label>Phone <span>(optional)</span><input type="tel" name="phone" value="{{ old('phone') }}" autocomplete="tel" maxlength="30"></label>
+            <label>How can we help?
+                <select name="subject" required>
+                    <option value="">Select a topic</option>
+                    @foreach (['Equipment hire', 'Buy a computer', 'Order enquiry', 'Technical support', 'IT consulting', 'Other'] as $topic)
+                        <option @selected(old('subject') === $topic)>{{ $topic }}</option>
+                    @endforeach
+                </select>
+            </label>
+            <label class="rt-wide">Message<textarea name="message" rows="4" maxlength="3000" required placeholder="Tell us what you need…">{{ old('message') }}</textarea></label>
+            <div class="rt-submit rt-wide">
+                <a href="{{ route('privacy-policy') }}">Privacy policy</a>
+                <button type="submit">Send message <i class="fa fa-paper-plane-o" aria-hidden="true"></i></button>
+            </div>
+        </form>
+    </section>
+</div>
+<section class="rt-width rt-map" id="location" aria-labelledby="visit">
+    <div><h2 id="visit">Find us in Nairobi</h2><a href="https://g.page/royaltech-computers-ltd?share">Get directions <i class="fa fa-location-arrow" aria-hidden="true"></i></a></div>
+    <iframe title="RoyalTech Computers on Biashara Street, Nairobi" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15955.278993654827!2d36.8226812!3d-1.2819167!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x142d695dd96dcf02!2sRoyaltech%20Computers%20Limited!5e0!3m2!1sen!2ske!4v1658128762744!5m2!1sen!2ske" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
 @endsection

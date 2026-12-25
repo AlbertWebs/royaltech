@@ -106,7 +106,7 @@ text-align:center;
                     <tr>
                       <td style="font-family: 'Montserrat', sans-serif; font-size: 14px; vertical-align: top;">
 
-                        <p style="font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: normal; margin: 0; Margin-bottom: 15px;"> {!!html_entity_decode($content)!!} </p>
+                        <p style="font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: normal; margin: 0; Margin-bottom: 15px;"> {!! ($plainEnquiry ?? false) ? nl2br(e($content)) : html_entity_decode($content) !!} </p>
                         <center>
 
 

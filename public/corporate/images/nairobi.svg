@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" fill="none">
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#87f3d9"/><stop offset="1" stop-color="#26a6aa"/></linearGradient>
+    <pattern id="glass" width="10" height="9" patternUnits="userSpaceOnUse"><path stroke="#85eee0" stroke-opacity=".6" stroke-width="3" d="M2 5h5"/></pattern>
+    <pattern id="lines" width="12" height="7" patternUnits="userSpaceOnUse"><path stroke="#4aa6af" stroke-width="2" d="M0 3h12"/></pattern>
+  </defs>
+  <g stroke="#72e6e0" opacity=".22">
+    <circle cx="366" cy="206" r="194"/><circle cx="366" cy="206" r="165" stroke-dasharray="3 8"/>
+    <path d="M72 204h160M498 144h130M108 168h46M425 82h102"/>
+  </g>
+  <circle cx="366" cy="206" r="141" fill="url(#sun)"/>
+  <path fill="#328a9c" d="M40 300v-52h23v-12h45v-30h32v22h30v-45h40v27h24v-43h40v47h31v-28h50v-40h34v70h20v-35h80v25h22v-49h24v52h56v34h49v57Z"/>
+  <path fill="#155572" d="M0 300v-20h57v-16h35v-37h30v23h55v-55h45v40h50v-57h46v20h39v-34h48v24h65v-41h25v53h24v-29h36v49h45v28h40v52Z"/>
+  <path fill="#113451" d="M129 300V158l36-31v173M165 127l16 33v140h-16M224 300V152l29 9v139M280 300V147h34v153M412 300V105l15-33h32l15 33v195M478 300V190h35v110M545 300v-98h30v98"/>
+  <path fill="url(#glass)" d="M135 300V161l25-23v162M229 300V161l20 6v133M420 300V105h42v195M483 300V195h26v105M550 300v-92h20v92"/>
+  <path stroke="#0d2846" stroke-width="5" d="M296 72v57m-5-20h11M440 46v28"/>
+  <path fill="#102b49" d="M263 123q34-8 68 0l-6 13-13 10h-31l-12-10Z"/>
+  <path stroke="#88e4cf" stroke-width="3" d="M266 128h62m-58 7h53"/>
+  <path fill="url(#lines)" d="M280 149h34v140h-34z"/>
+  <path fill="#0b2341" d="M0 300v-8h72v-13h41v-16h49v-22h44v31h35v-16h15l19-36 17 36h21l34-36 34 36h19v-21h55v38h32v-22h49v17h61v-30h43v62Z"/>
+  <path fill="url(#glass)" d="M168 248h33v52h-33zM405 241h45v59h-45zM493 257h37v43h-37z"/>
+  <g stroke="#a8f3e0" stroke-width="2" stroke-linecap="round"><path d="M183 80q9-2 14 5 2-9 12-10m-64 27q8-1 11 5 2-7 10-9m338-48q10 0 14 6 4-8 13-10"/></g>
+</svg>

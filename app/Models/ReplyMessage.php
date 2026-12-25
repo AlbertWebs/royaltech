@@ -346,7 +346,8 @@ class ReplyMessage extends Model
 
     public static function sendMessage($name,$email,$Joiner){
         $data = array(
-            'content'=>$Joiner
+            'content'=>$Joiner,
+            'plainEnquiry' => true
         );
         $subject = "New Message";
         $FromVariable = "royaltech2022@gmail.com";
@@ -394,19 +395,6 @@ class ReplyMessage extends Model
                 'to' => $toVariable,
                 'error' => $e->getMessage()
             ]);
-            
-            // Try sending to fallback email
-            try {
-                $fallbackEmail = 'albertmuhatia@gmail.com';
-                Mail::send('mailContact', $data, function($message) use ($subject,$FromVariable,$FromVariableName,$fallbackEmail,$email){
-            $message->from($FromVariable , $FromVariableName);
-                    $message->to($fallbackEmail, 'Royaltech Computers Limited');
-                    $message->replyTo($email);
-                    $message->subject($subject . ' [FALLBACK]');
-                });
-            } catch (\Exception $fallbackException) {
-                \Log::error('Contact Message Fallback Email Also Failed: ' . $fallbackException->getMessage());
-            }
             
             return false;
         }

@@ -1,0 +1,118 @@
+.info-page .main-header.header-style-two { position: relative; border: 0; }
+.info-page .header-top-two, .info-page .preloader, .rt-mobile, .rt-shortcut,
+body:has(.info-page) #ht-ctc-chat { display: none; }
+.info-page.page-wrapper { overflow: clip; }
+.rt-info {
+    --ink: #102b50;
+    --teal: #006e72;
+    --line: #d7e3ec;
+    font: 16px/1.65 Montserrat, Arial, sans-serif;
+    color: var(--ink);
+    background: #f4f8fb;
+    padding-bottom: clamp(44px,6vw,86px);
+}
+.rt-width { width: min(1180px,90%); margin-inline: auto; }
+.rt-info :is(h1,h2,h3) { margin: 0; font-family: inherit; color: inherit; letter-spacing: -.04em; line-height: 1.18; text-transform: none; }
+.rt-info h2 { font-size: clamp(24px,2.2vw,32px); }
+.rt-info p { margin: 0; font: inherit; color: inherit; }
+.rt-info a, .rt-info button { color: var(--teal); font-weight: 600; }
+.rt-info a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rt-info :focus-visible { outline: 3px solid #1784c5; outline-offset: 4px; }
+.rt-info :is(section,main), #info-top { scroll-margin-top: 105px; }
+.rt-banner { background: linear-gradient(112deg,#0b2341 25%,#113957 65%,#115866); color: white; }
+.rt-banner .rt-width {
+    background: url('../images/nairobi.svg') no-repeat right bottom / min(44%, 540px) auto;
+    padding-block: clamp(46px,4vw,70px);
+}
+.rt-kicker { display: flex; align-items: center; gap: 12px; color: #7ef1de; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; }
+.rt-kicker::before { content: ''; width: 32px; height: 2px; background: currentColor; }
+.rt-info h1 { font-size: clamp(42px,4.6vw,68px); margin: 12px 0 14px; line-height: 1.06; max-width: 56%; text-wrap: balance; }
+.rt-info h1 span { color: #82f2de; }
+.rt-banner p { color: #e2eff8; font-size: clamp(16px,1.3vw,19px); max-width: min(54%,55ch); text-wrap: pretty; }
+.rt-contact,.rt-legal { display: grid; grid-template-columns: 35% minmax(0,1fr); gap: 7%; margin-top: clamp(34px,4vw,60px); }
+.rt-contact > section:first-child { padding-top: 12px; }
+.rt-contact > section:first-child h2 { margin-bottom: 10px; }
+.rt-info .rt-channel { display: flex; gap: 18px; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); color: #38516b; font-size: 15px; font-weight: 500; }
+.rt-channel strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 2px; }
+.rt-channel i:first-child { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: var(--teal); background: #d9f3ef; font-size: 23px; }
+.rt-channel i:last-child { color: var(--teal); font-size: 21px; margin-left: auto; }
+.rt-info a.rt-channel:hover { text-decoration: none; color: var(--teal); }
+.rt-channel:hover i:first-child { background: var(--teal); color: white; }
+.rt-hire,.rt-top { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; font-size: 15px; }
+.rt-paper { padding: clamp(26px,3vw,44px); border: 1px solid var(--line); background: white; border-radius: 20px; box-shadow: 0 12px 36px #142d5109; min-width: 0; }
+.rt-info form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 19px 20px; margin-top: 26px; }
+.rt-info label { margin: 0; font-size: 14px; color: var(--ink); }
+.rt-info label span { color: #536680; }
+.rt-info form :is(input:not([hidden]),select,textarea) { width: 100%; display: block; margin-top: 7px; font-size: 16px; line-height: 1.5; color: var(--ink); background: #fafcfe; border: 1px solid #bccddd; border-radius: 8px; padding: 11px 12px; min-height: 49px; }
+.rt-info form textarea { resize: vertical; min-height: 120px; }
+.rt-info form :is(input,select,textarea):focus { background: white; border-color: var(--teal); outline: 3px solid #c7efe9; outline-offset: 0; }
+.rt-wide { grid-column: 1/-1; }
+.rt-submit,.rt-map > div { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between; }
+.rt-submit a { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.rt-submit button { background: var(--teal); color: white; padding: 14px 24px; border-radius: 9px; cursor: pointer; }
+.rt-submit button:hover { background: var(--ink); }
+.rt-submit i,.rt-map i { margin-left: 8px; }
+.rt-info .rt-note { margin-top: 18px; padding: 14px; border-radius: 8px; background: #dcf9ee; color: #115b42; font-size: 15px; }
+.rt-info .rt-error { color: #8f262b; background: #fff0f1; }
+.rt-map { margin-top: 52px; }
+.rt-map iframe { display: block; width: 100%; height: clamp(280px,27vw,400px); margin-top: 22px; border: none; border-radius: 18px; background: #e5eef4; }
+.rt-tabs { background: white; border-bottom: 1px solid var(--line); }
+.rt-tabs > div { display: flex; gap: clamp(18px,4vw,56px); }
+.rt-tabs a { color: #42566e; padding-block: 20px 16px; border-bottom: 4px solid transparent; display: flex; align-items: center; line-height: 1.3; }
+.rt-tabs a[aria-current] { color: var(--teal); border-color: currentColor; }
+.rt-legal { grid-template-columns: 24% minmax(0,1fr); gap: 5%; align-items: start; }
+.rt-legal aside { position: sticky; top: 106px; max-height: calc(100vh - 125px); overflow: auto; padding: 6px; }
+.rt-legal aside h2 { margin-bottom: 12px; font-size: 21px; }
+.rt-legal aside :is(a,button) { display: flex; align-items: center; gap: 10px; padding-block: 9px; font-size: 15px; line-height: 1.5; background: transparent; cursor: pointer; text-align: left; }
+.rt-legal aside button:hover { text-decoration: underline; }
+.rt-legal aside nav { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 14px; }
+.rt-legal aside nav a { color: #38516b; }
+.rt-legal article { font-size: 17px; line-height: 1.85; color: #324962; overflow-wrap: anywhere; }
+.rt-legal article h2 { font-size: clamp(23px,2vw,29px); color: var(--ink); margin-bottom: 18px; }
+.rt-legal article section + section { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
+.rt-legal article :is(p,ul,ol) { margin-bottom: 1em; }
+.rt-legal article :is(ul,ol) { padding-left: 1.4em; }
+.rt-legal article li { list-style: disc; margin-bottom: .65em; }
+.rt-legal article ol > li { list-style: decimal; }
+.rt-legal article li::marker { color: var(--teal); }
+.rt-copy { overflow-x: auto; }
+.rt-copy img { max-width: 100%; height: auto; }
+.rt-copy a { text-decoration: underline; }
+@media (max-width: 1200px) {
+    .rt-contact { gap: 4%; grid-template-columns: 36% minmax(0,1fr); }
+}
+@media (max-width: 991px) {
+    .rt-info .rt-shortcut { display: inline-flex; gap: 10px; align-items: center; margin-top: 14px; color: #82f2de; font-size: 15px; }
+    .rt-mobile { display: flex; justify-content: space-between; align-items: center; padding-block: 6px; font-size: 14px; }
+    .rt-contact,.rt-legal { grid-template-columns: minmax(0,1fr); gap: 32px; }
+    .rt-contact > section:first-child { padding-top: 0; }
+    .rt-legal aside { position: static; max-height: none; padding: 0; display: flex; gap: 8px 24px; flex-wrap: wrap; }
+    .rt-legal aside nav { width: 100%; margin: 0; padding-bottom: 10px; }
+    .rt-legal aside nav a { padding-block: 6px; }
+    .rt-info :is(section,main), #info-top { scroll-margin-top: 18px; }
+}
+@media (max-width: 650px) {
+    .rt-banner .rt-width { padding-block: 32px 120px; background-size: 258px auto; }
+    .rt-info h1,.rt-banner p { max-width: none; }
+    .rt-info h1 { font-size: clamp(31px,8.4vw,42px); }
+    .rt-info form { grid-template-columns: minmax(0,1fr); gap: 16px; }
+    .rt-submit button { width: 100%; }
+    .rt-paper { padding: 24px 18px; border-radius: 14px; }
+    .rt-info .rt-channel { gap: 12px; font-size: 14px; padding-block: 16px; }
+    .rt-channel i:first-child { width: 40px; height: 40px; font-size: 20px; }
+    .rt-tabs > div { justify-content: space-between; gap: 8px; }
+    .rt-tabs a { font-size: 13px; padding-block: 15px 12px; text-align: center; justify-content: center; }
+    .rt-legal { gap: 18px; margin-top: 22px; }
+    .rt-legal article { font-size: 16px; line-height: 1.75; }
+}
+@media print {
+    body:has(.info-page) > :not(.info-page), .info-page > :not(main), .rt-mobile,.rt-tabs,.rt-legal aside,.rt-top,.rt-info .rt-shortcut { display: none !important; }
+    .rt-info,.rt-banner,.rt-banner .rt-width,.rt-paper { color: black; background: white; padding: 0; border: none; box-shadow: none; }
+    .rt-info h1 { max-width: none; font-size: 24pt; }
+    .rt-kicker,.rt-banner p { color: black; }
+    .rt-width { width: 100%; }
+    .rt-legal { display: block; margin-top: 24px; }
+    .rt-legal article { font-size: 11pt; color: black; }
+    .rt-legal h2 { break-after: avoid; }
+    .rt-copy,.info-page.page-wrapper { overflow: visible; }
+}

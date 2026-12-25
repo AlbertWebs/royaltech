@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use DB;
 use Artesaos\SEOTools\Facades\SEOMeta;
 use Artesaos\SEOTools\Facades\OpenGraph;
@@ -76,25 +77,31 @@ class HomeController extends Controller
         ));
     }
 
-    public function contact_us(){
+    public function contact_us()
+    {
+        $this->pageMetadata('Contact us', 'Contact RoyalTech in Nairobi for equipment hire, computer sales, order enquiries and IT support across Kenya.');
 
-        SEOMeta::setTitle('Contact Us | RoyalTech Computers Limited | Laptops For Hire');
-        SEOMeta::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        SEOMeta::setCanonical(''.url('/').'/contact-us');
-
-        OpenGraph::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        OpenGraph::setTitle('Contact Us | RoyalTech Computers Limited | Laptops For Hire');
-        OpenGraph::setUrl(''.url('/').'/contact-us');
-        OpenGraph::addProperty('type', 'website');
-
-        TwitterCard::setTitle('Contact Us | RoyalTech Computers Limited | Laptops For Hire');
-        TwitterCard::setSite('@RoyaltechC');
-
-        JsonLd::setTitle('Contact Us | RoyalTech Computers Limited | Laptops For Hire');
-        JsonLd::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        JsonLd::addImage(''.url('/').'/uploads/Royaltech-Original-1.png');
         return view('front.contact_us');
     }
+
+    private function pageMetadata(string $heading, string $description): void
+    {
+        $title = $heading.' | RoyalTech Computers Limited';
+        $url = url()->current();
+        SEOMeta::setTitle($title);
+        SEOMeta::setDescription($description);
+        SEOMeta::setCanonical($url);
+        OpenGraph::setTitle($title);
+        OpenGraph::setDescription($description);
+        OpenGraph::setUrl($url);
+        OpenGraph::addProperty('type', 'website');
+        TwitterCard::setTitle($title);
+        TwitterCard::setSite('@RoyaltechC');
+        JsonLd::setTitle($title);
+        JsonLd::setDescription($description);
+        JsonLd::addImage(asset('uploads/Royaltech-Original-1.png'));
+    }
+
     public function company()
     {
         $title = 'About RoyalTech Computers Limited | Nairobi, Kenya';
@@ -136,63 +143,27 @@ class HomeController extends Controller
         ]);
     }
 
-    public function terms_and_conditions(){
-        SEOMeta::setTitle('Terms and Conditions | RoyalTech Computers Limited');
-        SEOMeta::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        SEOMeta::setCanonical(''.url('/').'/terms-and-conditions');
-
-        OpenGraph::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        OpenGraph::setTitle('Terms and Conditions | RoyalTech Computers Limited');
-        OpenGraph::setUrl(''.url('/').'/terms-and-conditions');
-        OpenGraph::addProperty('type', 'website');
-
-        TwitterCard::setTitle('Terms and Conditions | RoyalTech Computers Limited');
-        TwitterCard::setSite('@RoyaltechC');
-
-        JsonLd::setTitle('Terms and Conditions | RoyalTech Computers Limited');
-        JsonLd::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        JsonLd::addImage(''.url('/').'/uploads/Royaltech-Original-1.png');
-        $Terms = DB::table('terms')->get();
-        return view('front.terms-and-conditions', compact('Terms'));
+    public function terms_and_conditions()
+    {
+        return $this->legalPage('Terms and Conditions', 'Read the terms and conditions for using RoyalTech’s products and services.', 'terms');
     }
 
-    public function copyright(){
-        SEOMeta::setTitle('Copyright | RoyalTech Computers Limited');
-        SEOMeta::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        SEOMeta::setCanonical(''.url('/').'/copyright');
-
-        OpenGraph::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        OpenGraph::setTitle('Copyright | RoyalTech Computers Limited');
-        OpenGraph::setUrl(''.url('/').'/copyright');
-        OpenGraph::addProperty('type', 'website');
-
-        TwitterCard::setTitle('Copyright | RoyalTech Computers Limited');
-        TwitterCard::setSite('@RoyaltechC');
-
-        JsonLd::setTitle('Copyright | RoyalTech Computers Limited');
-        JsonLd::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        JsonLd::addImage(''.url('/').'/uploads/Royaltech-Original-1.png');
-        return view('front.copyright');
+    public function copyright()
+    {
+        return $this->legalPage('Copyright Statement', 'Find out how you can use, share and reproduce content from this website.');
     }
 
-    public function privacy_policy(){
-        SEOMeta::setTitle('Privacy Policy | RoyalTech Computers Limited');
-        SEOMeta::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        SEOMeta::setCanonical(''.url('/').'/privacy-policy');
+    public function privacy_policy()
+    {
+        return $this->legalPage('Privacy Policy', 'Learn how RoyalTech handles your personal information.', 'privacy');
+    }
 
-        OpenGraph::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        OpenGraph::setTitle('Privacy Policy | RoyalTech Computers Limited');
-        OpenGraph::setUrl(''.url('/').'/privacy-policy');
-        OpenGraph::addProperty('type', 'website');
+    private function legalPage(string $heading, string $description, ?string $table = null)
+    {
+        $this->pageMetadata($heading, $description);
+        $sections = $table ? DB::table($table)->get(['title', 'content']) : collect();
 
-        TwitterCard::setTitle('Terms and Conditions | RoyalTech Computers Limited');
-        TwitterCard::setSite('@RoyaltechC');
-
-        JsonLd::setTitle('Privacy Policy | RoyalTech Computers Limited');
-        JsonLd::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        JsonLd::addImage(''.url('/').'/uploads/Royaltech-Original-1.png');
-        $Terms = DB::table('privacy')->get();
-        return view('front.privacy-policy', compact('Terms'));
+        return view('front.legal', compact('heading', 'description', 'sections'));
     }
 
     public function blogs($slung){
@@ -407,26 +378,36 @@ class HomeController extends Controller
         }
     }
 
-    public function message(Request $request){
-        $check = $this->has_url($request->message);
-        if($check == 1){
-            // Check if message has links
-            if($request->verify_contact == $request->verify_contact_input){
-                $name = $request->name;
-                $email = $request->email;
-                $subject = $request->subject;
-                $phone = $request->phone;
-                $message = $request->message;
-                $Joiner = "Hello Admin, User with name $name, and email $email, Phone Number $phone and Website $subject : Has Sent an Enquiry as -> $message";
-                ReplyMessage::sendMessage($name,$email,$Joiner);
-                return response()->json(['success' => true]);
-            }else{
-                return response()->json(['success' => true]);
-            }
-        }else{
-            return response()->json(['success' => true]);
+    public function message(Request $request)
+    {
+        $target = route('contact-us').'#enquiry';
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|max:254',
+            'phone' => ['nullable', 'string', 'max:30', 'regex:/^[+()0-9 .-]{7,30}$/'],
+            'subject' => 'required|string|max:80',
+            'message' => ['required', 'string', 'max:3000', 'not_regex:~https?://|www\.|\S+@\S+~i'],
+            'website' => 'prohibited',
+        ], [
+            'message.not_regex' => 'Please remove links and email addresses from your message.',
+            'phone.regex' => 'Enter a phone number with its area or country code.',
+        ]);
+        if ($validator->fails()) {
+            return redirect($target)->withErrors($validator)->withInput();
         }
 
+        $data = $validator->validated();
+        $phone = $data['phone'] ?? 'Not provided';
+        $body = "Enquiry: {$data['subject']}\nName: {$data['name']}\nEmail: {$data['email']}\nPhone: $phone\n\n{$data['message']}";
+        $transport = config('mail.mailers.'.config('mail.default').'.transport');
+        if (in_array($transport, ['log', 'array'], true)
+            || !ReplyMessage::sendMessage($data['name'], $data['email'], $body)) {
+            return redirect($target)->withInput()->withErrors([
+                'delivery' => 'We couldn’t send your message. Please try again or email info@royaltech.co.ke directly.',
+            ]);
+        }
+
+        return redirect($target)->with('enquiry_sent', true);
     }
 
     public function has_url($string){
