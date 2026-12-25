@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Mail\OfflineOrder;
 use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Http\Client\Request;
@@ -142,5 +143,63 @@ class PesapalCheckoutTest extends TestCase
         $this->assertDatabaseCount('orders', 0);
         $this->assertDatabaseCount('payments', 0);
         $this->assertSame(2, \Cart::getTotalQuantity());
+    }
+
+    public function test_offline_order_sends_the_verified_cart_once_and_offers_a_private_whatsapp_draft(): void
+    {
+        config(['services.pesapal.ipn' => null, 'mail.default' => 'smtp', 'mail.orders_to' => 'orders@example.org']);
+        $this->post(route('checkout-update'), self::DETAILS);
+        $reference = session('pesapal_checkout.reference');
+        $this->get(route('payment'))->assertOk()->assertSee('Place order')
+            ->assertSee('https://wa.me/254724404935?text=')
+            ->assertSee(rawurlencode('2 × Laptop'))->assertSee(rawurlencode('KES 61,400.00'))
+            ->assertDontSee(rawurlencode(self::DETAILS['email']))->assertDontSee(self::DETAILS['address']);
+        Mail::assertNothingSent();
+
+        $receipt = route('offline.receipt', $reference);
+        $this->post(route('offline.store'), ['reference' => $reference, 'total' => 1])->assertRedirect($receipt);
+        $this->get($receipt)->assertOk()->assertSee('Payment pending')->assertSee('KES 61,400.00');
+        $this->post(route('offline.store'), compact('reference'))->assertRedirect($receipt);
+        $this->post(route('offline.retry', $reference))->assertRedirect($receipt);
+        Mail::assertSent(OfflineOrder::class, 1);
+        Mail::assertSent(OfflineOrder::class, function (OfflineOrder $mail) {
+            $mail->assertSeeInHtml('Laptop')->assertSeeInHtml('KES 61,400.00')->assertSeeInHtml(self::DETAILS['email']);
+            return $mail->hasTo('orders@example.org');
+        });
+        $this->assertDatabaseCount('orders', 1);
+        $this->assertDatabaseHas('orders', ['total' => 61400, 'status' => 'pending']);
+        $this->assertDatabaseCount('payments', 0);
+        $this->assertSame(0, \Cart::getTotalQuantity());
+    }
+
+    public function test_email_retry_does_not_place_a_second_order(): void
+    {
+        config(['services.pesapal.ipn' => null, 'mail.default' => 'log']);
+        $this->post(route('checkout-update'), self::DETAILS);
+        $reference = session('pesapal_checkout.reference');
+        $this->post(route('offline.store'), compact('reference'));
+        $this->get(route('offline.receipt', $reference))->assertSee('Retry email');
+        Mail::assertNothingSent();
+        config(['mail.default' => 'smtp']);
+        $this->post(route('offline.retry', $reference))->assertRedirect(route('offline.receipt', $reference));
+        $this->get(route('offline.receipt', $reference))->assertDontSee('Retry email');
+        Mail::assertSent(OfflineOrder::class, 1);
+        $this->assertDatabaseCount('orders', 1);
+    }
+
+    public function test_changed_carts_and_active_payments_cannot_be_placed_offline(): void
+    {
+        config(['services.pesapal.ipn' => null]);
+        $this->post(route('checkout-update'), self::DETAILS);
+        $reference = session('pesapal_checkout.reference');
+        \Cart::update(11, ['quantity' => 1]);
+        $this->post(route('offline.store'), compact('reference'))->assertRedirect(route('checkout'));
+        $this->assertDatabaseCount('orders', 0);
+        $this->fakeGateway();
+        config(['services.pesapal.ipn' => 'fixture']);
+        $this->post(route('checkout-update'), self::DETAILS);
+        $this->post(route('offline.store'), ['reference' => session('pesapal_checkout.reference')])->assertRedirect(route('checkout'));
+        $this->assertDatabaseCount('orders', 1);
+        Mail::assertNotSent(OfflineOrder::class);
     }
 }

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminsController;
 use App\Http\Controllers\PaymentsController;
+use App\Http\Controllers\OfflineOrderController;
 use App\Http\Controllers\DemoController;
 
 /*
@@ -63,6 +64,11 @@ Route::group(['prefix'=>'e-commerce'], function(){
         Route::get('/add-to-wishlist/{slung}', [App\Http\Controllers\ShopController::class, 'add_to_wishlist'])->name('add-to-wishlist');
         Route::post('/checkout/update-data', [App\Http\Controllers\ShopController::class, 'update'])->name('checkout-update')->block(60, 30); //Updates Data
         Route::get('/checkout/make-payment', [App\Http\Controllers\ShopController::class, 'make_payments'])->name('payment'); //Updates Data
+        Route::middleware('auth')->prefix('checkout/offline')->group(function () {
+            Route::post('/', [OfflineOrderController::class, 'store'])->name('offline.store')->block(60, 30);
+            Route::get('/{reference}', [OfflineOrderController::class, 'show'])->name('offline.receipt');
+            Route::post('/{reference}/retry', [OfflineOrderController::class, 'retry'])->name('offline.retry')->block(60, 30);
+        });
 
 
     });

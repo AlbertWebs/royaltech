@@ -279,3 +279,17 @@
     .basket .flow-card { padding: 22px 16px; }
     .flow-options { font-size: 13px; }
 }
+
+/* Payment alternatives */
+.offline-options :is(form, .offline-chat) {
+    margin-top: 26px;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+}
+.offline-options h3 { margin: 0; color: var(--ink); font: 700 19px/1.4 Montserrat, sans-serif; text-transform: none; }
+.offline-options p { max-width: 68ch; }
+.offline-options .basket-primary { margin-top: 16px; max-width: 360px; }
+.offline-options .basket-primary .fa { font-size: 20px; }
+.offline-options .offline-chat .basket-primary { background: #e2f8ef; border: 1px solid #58ac8c; color: #07583f; }
+.offline-options .offline-chat .basket-primary:hover { background: #c9f2df; }
+.offline-options .basket-back { max-width: 360px; }

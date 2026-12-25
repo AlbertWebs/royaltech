@@ -275,6 +275,14 @@ class ShopController extends Controller
             ? Payment::where('transactionid', $attempt['reference'])->where('user_id', Auth::id())->first()
             : null;
 
+        if (!isset($attempt['url']) && !$payment) {
+            return view('shop.offline-order', [
+                'reference' => $attempt['reference'],
+                'cartItems' => \Cart::getContent(),
+                'totals' => cart_totals(),
+            ]);
+        }
+
         return view('shop.checkout-payment', [
             'payment' => $payment,
             'url' => $payment?->status === 'PENDING' ? $attempt['url'] : null,
