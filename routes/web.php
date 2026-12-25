@@ -39,7 +39,6 @@ Route::post('/laptops-for-hire', [App\Http\Controllers\HomeController::class, 'h
 Route::get('/macbook-for-hire', [App\Http\Controllers\HomeController::class, 'equipmentHire'])->name('macbook');
 Route::get('/tablets-for-hire', [App\Http\Controllers\HomeController::class, 'equipmentHire'])->name('tablets');
 Route::get('/projectors-for-hire', [App\Http\Controllers\HomeController::class, 'equipmentHire'])->name('projectors-for-hire');
-Route::post('/send-message', [App\Http\Controllers\HomeController::class, 'message'])->middleware('throttle:5,1')->name('message');
 Route::get('/url', [App\Http\Controllers\HomeController::class, 'has_url'])->name('has_url');
 Route::get('/recommended', [App\Http\Controllers\HomeController::class, 'hire'])->name('hire-secondary');
 

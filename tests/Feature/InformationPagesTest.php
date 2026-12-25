@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class InformationPagesTest extends TestCase
@@ -25,8 +24,9 @@ class InformationPagesTest extends TestCase
 
     public function test_contact_options_and_legal_navigation(): void
     {
-        $this->get('/contact-us')->assertOk()->assertSee('Send us a message')
-            ->assertSee('https://wa.me/254724404935')->assertSee(route('message'))->assertSee('Get directions');
+        $this->get('/contact-us')->assertOk()->assertSee('rt-contact-page')
+            ->assertDontSee('Send us a message')->assertDontSee('#enquiry')->assertDontSee('/send-message')
+            ->assertSee('https://wa.me/254724404935')->assertSee('mailto:sales@royaltech.co.ke')->assertSee('Get directions');
         $this->get('/copyright')->assertOk()->assertSee('footer back-links')->assertSee('Written permission');
         foreach (['privacy' => 'privacy-policy', 'terms' => 'terms-and-conditions'] as $table => $path) {
             $this->get('/'.$path)->assertOk()->assertSee('currently unavailable');
@@ -38,19 +38,5 @@ class InformationPagesTest extends TestCase
                 ->assertSee('<p>First paragraph</p>', false)->assertSee('Second paragraph')
                 ->assertSee(route('copyright'))->assertSee('Print or save PDF');
         }
-    }
-
-    public function test_enquiry_validation_and_mail_status(): void
-    {
-        Mail::fake();
-        $target = route('contact-us').'#enquiry';
-        $data = ['name' => 'Shopper', 'email' => 'shopper@example.org', 'subject' => 'Equipment hire', 'message' => 'I need five laptops.'];
-        $this->post('/send-message', ['message' => 'https://example.org'])->assertRedirect($target)
-            ->assertSessionHasErrors(['name', 'email', 'subject', 'message']);
-        config(['mail.default' => 'log']);
-        $this->post('/send-message', $data)->assertSessionHasErrors('delivery')->assertSessionHasInput('message', $data['message']);
-        config(['mail.default' => 'smtp']);
-        $this->post('/send-message', $data)->assertRedirect($target)->assertSessionHas('enquiry_sent');
-        $this->get('/contact-us')->assertSee('Your message was sent');
     }
 }

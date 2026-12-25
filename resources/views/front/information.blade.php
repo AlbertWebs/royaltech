@@ -1,6 +1,6 @@
 @extends('front.master-other')
 
-@section('page-class', 'info-page')
+@section('page-class', request()->routeIs('contact-us') ? 'info-page rt-contact-page' : 'info-page')
 
 @push('page-styles')
     <link rel="stylesheet" href="{{ asset('corporate/css/information.css') }}?v={{ filemtime(public_path('corporate/css/information.css')) }}">
@@ -17,7 +17,6 @@
             <div class="rt-kicker">@yield('label')</div>
             <h1>@yield('heading')</h1>
             <p>@yield('intro')</p>
-            @yield('shortcut')
         </div>
     </div>
     @yield('body-content')

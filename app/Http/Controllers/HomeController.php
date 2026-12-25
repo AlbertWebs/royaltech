@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use DB;
 use Artesaos\SEOTools\Facades\SEOMeta;
 use Artesaos\SEOTools\Facades\OpenGraph;
@@ -376,38 +375,6 @@ class HomeController extends Controller
                 'message' => 'An error occurred. Please try again later or contact us directly.'
             ], 500);
         }
-    }
-
-    public function message(Request $request)
-    {
-        $target = route('contact-us').'#enquiry';
-        $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:100',
-            'email' => 'required|email|max:254',
-            'phone' => ['nullable', 'string', 'max:30', 'regex:/^[+()0-9 .-]{7,30}$/'],
-            'subject' => 'required|string|max:80',
-            'message' => ['required', 'string', 'max:3000', 'not_regex:~https?://|www\.|\S+@\S+~i'],
-            'website' => 'prohibited',
-        ], [
-            'message.not_regex' => 'Please remove links and email addresses from your message.',
-            'phone.regex' => 'Enter a phone number with its area or country code.',
-        ]);
-        if ($validator->fails()) {
-            return redirect($target)->withErrors($validator)->withInput();
-        }
-
-        $data = $validator->validated();
-        $phone = $data['phone'] ?? 'Not provided';
-        $body = "Enquiry: {$data['subject']}\nName: {$data['name']}\nEmail: {$data['email']}\nPhone: $phone\n\n{$data['message']}";
-        $transport = config('mail.mailers.'.config('mail.default').'.transport');
-        if (in_array($transport, ['log', 'array'], true)
-            || !ReplyMessage::sendMessage($data['name'], $data['email'], $body)) {
-            return redirect($target)->withInput()->withErrors([
-                'delivery' => 'We couldn’t send your message. Please try again or email info@royaltech.co.ke directly.',
-            ]);
-        }
-
-        return redirect($target)->with('enquiry_sent', true);
     }
 
     public function has_url($string){
