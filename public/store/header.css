@@ -11,7 +11,7 @@
     padding-top: clamp(16px, 2vw, 24px);
 }
 .store-header .wrap {
-    width: min(1460px,94%);
+    width: var(--storefront-width, min(1460px,94%));
     margin: auto;
 }
 .store-header .navy {

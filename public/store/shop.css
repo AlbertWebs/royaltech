@@ -1,4 +1,6 @@
 :root {
+    /* Match the cart’s .basket-wrap side padding. */
+    --storefront-width: calc(100% - 2 * clamp(14px, 2.5vw, 56px));
     --navy: #092957;
     --blue: #0962ce;
     --line: #d9e1ed;
@@ -43,7 +45,7 @@ button,a {
     display: none!important;
 }
 .wrap {
-    width: min(1460px,94%);
+    width: var(--storefront-width);
     margin: auto;
 }
 .navy {
@@ -384,7 +386,7 @@ article .actions a {
     overflow-wrap: anywhere;
 }
 .main-footer .content {
-    width: min(1170px, 92%);
+    width: var(--storefront-width);
     margin: auto;
     padding-top: 30px;
     display: flow-root;
