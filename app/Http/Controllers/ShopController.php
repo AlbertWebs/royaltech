@@ -152,24 +152,30 @@ class ShopController extends Controller
         $Products = DB::table('products')->where('slung',$slung)->get();
         return view('shop.quick', compact('Products'));
     }
+    private function cartTotals(): array
+    {
+        $count = \Cart::getTotalQuantity();
+        $subtotal = \Cart::getTotal();
+        $rate = 700;
+        $shipping = $rate * $count;
+
+        return compact('count', 'subtotal', 'rate', 'shipping') + ['total' => $subtotal + $shipping];
+    }
+
     public function cart()
     {
+        SEOMeta::setTitle('Shopping Cart | RoyalTech Computers Limited');
         $cartItems = \Cart::getContent();
-        if($cartItems->isEmpty()){
-            $Products = Product::all();
-            $title = "All Products";
-            return view('shop.index', compact('Products','title'));
-        }else{
-            return view('shop.cart', compact('cartItems'));
-        }
+        $slugs = DB::table('products')->whereIn('id', $cartItems->keys())->pluck('slung', 'id');
+        $totals = $this->cartTotals();
+
+        return view('shop.cart', compact('cartItems', 'slugs', 'totals'));
     }
 
     public function checkout()
     {
         $cartItems = \Cart::getContent();
-        $Shipping = 400;
-        $Total = \Cart::getTotal();
-        $Sum = $Shipping+$Total;
+        $totals = $this->cartTotals();
         foreach($cartItems as $ca){
             $name = $ca->name;
             $description = $name."";
@@ -177,7 +183,7 @@ class ShopController extends Controller
             Session::put('description', $description);
         }
 
-        Session::put('amount', $Sum);
+        Session::put('amount', $totals['total']);
 
 
         if(Auth::User()){
@@ -187,7 +193,7 @@ class ShopController extends Controller
                 return view('shop.index', compact('Products','title'));
             }else{
                 $title = "All Products";
-                return view('shop.checkout', compact('cartItems'));
+                return view('shop.checkout', compact('cartItems', 'totals'));
             }
         }else{
             return redirect()->route('login');
@@ -255,29 +261,28 @@ class ShopController extends Controller
     public function removeCart($id)
     {
         \Cart::remove($id);
-        session()->flash('success', 'Item Cart Remove Successfully !');
 
-        return redirect()->route('cart.list');
+        return redirect()->route('cart.list')->with('success', 'Item removed from your cart.');
     }
 
-    public function updateCartQuantity($id)
+    public function updateCartQuantity(Request $request, $id)
     {
-        $quantity = request()->get('quantity', 1);
-        
-        if ($quantity < 1) {
-            $quantity = 1;
-        }
-        
-        \Cart::update($id, [
-            'quantity' => [
-                'relative' => false,
-                'value' => $quantity
-            ]
+        $request->validate([
+            'quantity' => 'required|integer|min:1|max:1000',
+            'step' => 'sometimes|in:-1,1',
         ]);
-        
-        session()->flash('success', 'Cart updated successfully!');
-        
-        return redirect()->route('cart.list');
+        abort_unless(\Cart::get($id), 404);
+        $quantity = max(1, min(1000, $request->integer('quantity') + $request->integer('step')));
+        \Cart::update($id, ['quantity' => ['relative' => false, 'value' => $quantity]]);
+
+        if ($request->expectsJson()) {
+            return response()->json($this->cartTotals() + [
+                'quantity' => $quantity,
+                'lineTotal' => \Cart::get($id)->price * $quantity,
+            ]);
+        }
+
+        return redirect()->route('cart.list')->with('success', 'Cart updated.');
     }
 
     public function make_payments()

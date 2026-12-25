@@ -21,7 +21,7 @@
         </ul> --}}
     </li>
    
-    <li><a href="{{url('/')}}/the-company"><span class="fa fa-info"></span> The Company</a>
+    <li @class(['current' => request()->routeIs('company')])><a href="{{ route('company') }}" @if(request()->routeIs('company')) aria-current="page" @endif><span class="fa fa-info"></span> The Company</a>
 
     </li>
 

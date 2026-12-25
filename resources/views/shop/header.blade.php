@@ -123,7 +123,10 @@
                                                 <a href="{{url('/')}}/e-commerce/product/{{$products->slung}}" class="fa fa-edit"></a>
                                             </td>
                                             <td class="text-right">
-                                                <a href="{{ url('e-commerce/shopping-cart') }}/remove/{{$cartitems->id}}" onclick="cart.remove('2');" class="fa fa-times fa-delete"></a>
+                                                <form method="post" action="{{ route('removeCart', $cartitems->id) }}">
+                                                    @csrf
+                                                    <button type="submit" aria-label="Remove {{ $cartitems->name }}" class="fa fa-times"></button>
+                                                </form>
                                             </td>
                                         </tr>
                                     @endforeach

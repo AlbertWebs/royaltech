@@ -118,12 +118,7 @@
                                     <td class="text-left"><a target="new" href="{{url('/')}}/e-commerce/product/{{$item->slung}}">{{$cartitems->name}}</a><br />
                                     </td>
                                     {{-- <td class="text-left">Pt 001</td> --}}
-                                    <td class="text-left" width="200px"><div class="input-group btn-block quantity">
-                                        <input type="text" name="quantity" value="{{$cartitems->quantity}}" size="1" class="form-control" />
-                                        <span class="input-group-btn">
-                                        <button type="submit" data-toggle="tooltip" title="Update" class="btn btn-primary"><i class="fa fa-clone"></i></button>
-                                        <a onclick="return confirm('Delete {{$item->name}} From Cart?')" href="{{ url('e-commerce/shopping-cart') }}/remove/{{$cartitems->id}}" data-toggle="tooltip" title="Remove" class="btn btn-danger" onClick=""><i class="fa fa-times-circle"></i></a>
-                                        </span></div></td>
+                                    <td>{{ $cartitems->quantity }} <a href="{{ route('cart.list') }}#cart-item-{{ $cartitems->id }}">Edit cart</a></td>
                                     <td class="text-right">KES {{$cartitems->price}}</td>
                                     <td class="text-right">KES <?php $prices = $cartitems->price; $qty = $cartitems->quantity; echo $total = $qty*$prices ?></td>
                                     </tr>
@@ -133,18 +128,17 @@
                             <tfoot>
                               <tr>
                                 <td class="text-right" colspan="3"><strong>Sub-Total:</strong></td>
-                                <?php $Shipping = 700; $totalShipping = $Shipping*$cartitems->quantity; $Total = \Cart::getTotal(); ?>
-                                <td class="text-right" colspan="2">KES {{$Total}}</td>
+                                <td class="text-right" colspan="2">KES {{ number_format($totals['subtotal'], 2) }}</td>
                               </tr>
                               <tr>
-                                <td class="text-right" colspan="3"><strong>Flat Shipping Rate:</strong></td>
-                                <td class="text-right" colspan="2">KES {{$Shipping}}</td>
+                                <td class="text-right" colspan="3"><strong>Shipping per item:</strong></td>
+                                <td class="text-right" colspan="2">KES {{ number_format($totals['rate'], 2) }}</td>
                               </tr>
                               <tr>
                                 <td class="text-right" colspan="3">
                                     <strong>Total Shipping:</strong>
                                 </td>
-                                <td class="text-right" colspan="2">KES {{$totalShipping}}</td>
+                                <td class="text-right" colspan="2">KES {{ number_format($totals['shipping'], 2) }}</td>
                               </tr>
                               <tr>
                                 <td class="text-right" colspan="3">
@@ -162,7 +156,7 @@
                                 <td class="text-right" colspan="3">
                                     <strong>Total:</strong>
                                 </td>
-                                <td class="text-right" colspan="2">KES {{$totalShipping+$Total}}</td>
+                                <td class="text-right" colspan="2">KES {{ number_format($totals['total'], 2) }}</td>
                             </tr>
                             </tfoot>
                           </table>

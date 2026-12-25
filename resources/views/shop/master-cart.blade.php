@@ -14,7 +14,7 @@
       <meta property="og:image" content="{{url('/')}}/uploads/products/1_062eeb89-ffbf-474a-8443-1285ea8a9b41.jpg" />
 
       <!-- Mobile specific metas -->
-      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
       
       <!-- Favicon -->
       @include('favicon')
@@ -47,17 +47,26 @@
       <link href="{{asset('corporate/css/responsive.css')}}" rel="stylesheet">
       <link href="{{asset('corporate/css/corporate-elegant.css')}}" rel="stylesheet">
     @vite('resources/css/typography.css')
+    @stack('page-styles')
    </head>
    <body class="res layout-subpage">
       <div id="wrapper" class="wrapper-full">
          <!-- Header Container -->
-         @include('front.header-others')
+         @hasSection('cart-header')
+             @yield('cart-header')
+         @else
+             @include('front.header-others')
+         @endif
          <!-- //Header Container -->
          
          @yield('content')
          
          <!-- Footer Container -->
-         @include('shop.footer')
+         @hasSection('cart-footer')
+             @yield('cart-footer')
+         @else
+             @include('shop.footer')
+         @endif
          <!-- //end Footer Container -->
       </div>
       

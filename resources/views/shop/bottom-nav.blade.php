@@ -1,6 +1,6 @@
 @php
     $cartItems = \Cart::getContent();
-    $cartCount = $cartItems->count();
+    $cartCount = \Cart::getTotalQuantity();
     $cartTotal = \Cart::getTotal();
 @endphp
 

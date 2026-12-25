@@ -95,23 +95,29 @@ class HomeController extends Controller
         JsonLd::addImage(''.url('/').'/uploads/Royaltech-Original-1.png');
         return view('front.contact_us');
     }
-    public function company(){
-        SEOMeta::setTitle('The Company | RoyalTech Computers Limited | Laptops For Hire');
-        SEOMeta::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        SEOMeta::setCanonical(''.url('/').'/the-company');
+    public function company()
+    {
+        $title = 'About RoyalTech Computers Limited | Nairobi, Kenya';
+        $description = 'Meet the Nairobi team behind RoyalTech. Explore our story, laptop hire projects, computer sales and IT consulting services in Kenya.';
+        $image = asset('uploads/portfolio/GT-2.jpeg');
 
-        OpenGraph::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        OpenGraph::setTitle('The Company | RoyalTech Computers Limited | Laptops For Hire');
-        OpenGraph::setUrl(''.url('/').'/the-company');
+        SEOMeta::setTitle($title);
+        SEOMeta::setDescription($description);
+        SEOMeta::setCanonical(route('company'));
+        OpenGraph::setDescription($description);
+        OpenGraph::setTitle($title);
+        OpenGraph::setUrl(route('company'));
         OpenGraph::addProperty('type', 'website');
-
-        TwitterCard::setTitle('The Company | RoyalTech Computers Limited | Laptops For Hire');
+        OpenGraph::addImage($image);
+        TwitterCard::setTitle($title);
         TwitterCard::setSite('@RoyaltechC');
+        JsonLd::setTitle($title);
+        JsonLd::setDescription($description);
+        JsonLd::addImage($image);
 
-        JsonLd::setTitle('The Company | RoyalTech Computers Limited | Laptops For Hire');
-        JsonLd::setDescription('Desktop Computers in Nairobi,Laptops,Audio and Video,Accessories,Bag Collection,Cameras and Accessories affordable computer accessories');
-        JsonLd::addImage(''.url('/').'/uploads/Royaltech-Original-1.png');
-        return view('front.company');
+        $articles = DB::table('blogs')->latest()->limit(3)->get(['slung', 'title', 'created_at']);
+
+        return view('front.company', compact('articles'));
     }
 
     public function equipmentHire(Request $request)
