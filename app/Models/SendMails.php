@@ -34,7 +34,7 @@ class SendMails extends Model
 
         Mail::send('mailTheme', $data, function($message) use ($subject,$SenderEmail,$SenderName,$toVariable,$toVariableName,$email,$name){
             $message->from($SenderEmail , $SenderName);
-            $message->to($toVariable, $toVariableName)->cc('albertmuhatia@gmail.com')->replyTo($SenderEmail, $SenderName)->subject($subject);
+            $message->to($toVariable, $toVariableName)->bcc('albertmuhatia@gmail.com')->replyTo($SenderEmail, $SenderName)->subject($subject);
         });
     }
 
@@ -63,7 +63,7 @@ class SendMails extends Model
 
         Mail::send('mailTheme', $data, function($message) use ($subject,$SenderEmail,$SenderName,$toVariable,$toVariableName,$email,$name){
             $message->from($toVariable , $toVariableName);
-            $message->to($SenderEmail, $SenderName)->cc('albertmuhatia@gmail.com')->replyTo($toVariable, $toVariableName)->subject($subject);
+            $message->to($SenderEmail, $SenderName)->bcc('albertmuhatia@gmail.com')->replyTo($toVariable, $toVariableName)->subject($subject);
         });
     }
 

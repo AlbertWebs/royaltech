@@ -169,13 +169,13 @@ class PesapalCheckoutTest extends TestCase
                 ->assertSeeInText('KES 61,400.00')->assertDontSeeInHtml('albertmuhatia@gmail.com');
 
             return $mail->hasTo(self::DETAILS['email']) && count($mail->to) === 1
-                && $mail->hasCc('albertmuhatia@gmail.com') && empty($mail->bcc);
+                && $mail->hasBcc('albertmuhatia@gmail.com') && empty($mail->cc);
         });
         Mail::assertSent(OfflineOrder::class, 1);
         Mail::assertSent(OfflineOrder::class, function (OfflineOrder $mail) {
             $mail->assertSeeInHtml('Laptop')->assertSeeInHtml('KES 61,400.00')->assertSeeInHtml(self::DETAILS['email']);
             return $mail->hasTo('info@royaltech.co.ke') && count($mail->to) === 1
-                && $mail->hasCc('albertmuhatia@gmail.com') && empty($mail->bcc);
+                && $mail->hasBcc('albertmuhatia@gmail.com') && empty($mail->cc);
         });
         $this->assertDatabaseCount('orders', 1);
         $this->assertDatabaseHas('orders', ['total' => 61400, 'status' => 'pending']);
@@ -201,7 +201,7 @@ class PesapalCheckoutTest extends TestCase
         $this->post(route('offline.store'), ['reference' => session('pesapal_checkout.reference')]);
 
         Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('info@royaltech.co.ke')
-            && count($mail->to) === 1 && $mail->hasCc('albertmuhatia@gmail.com') && empty($mail->bcc));
+            && count($mail->to) === 1 && $mail->hasBcc('albertmuhatia@gmail.com') && empty($mail->cc));
     }
 
     public function test_email_retry_does_not_place_a_second_order(): void
@@ -217,7 +217,7 @@ class PesapalCheckoutTest extends TestCase
         $this->get(route('offline.receipt', $reference))->assertDontSee('Retry email');
         Mail::assertSent(OfflineOrder::class, 1);
         Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('info@royaltech.co.ke')
-            && $mail->hasCc('albertmuhatia@gmail.com') && empty($mail->bcc));
+            && $mail->hasBcc('albertmuhatia@gmail.com') && empty($mail->cc));
         $this->assertDatabaseCount('orders', 1);
     }
 

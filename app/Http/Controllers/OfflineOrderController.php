@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Mail;
 
 class OfflineOrderController extends Controller
 {
-    private const ORDER_CC = 'albertmuhatia@gmail.com';
+    private const ORDER_BCC = 'albertmuhatia@gmail.com';
 
     public function store(Request $request)
     {
@@ -78,14 +78,14 @@ class OfflineOrderController extends Controller
                 throw new \RuntimeException('Set a delivery mailer for offline orders.');
             }
             if (!$receipt['sent']) {
-                Mail::to('info@royaltech.co.ke')->cc(self::ORDER_CC)->send(new OfflineOrder($receipt));
+                Mail::to('info@royaltech.co.ke')->bcc(self::ORDER_BCC)->send(new OfflineOrder($receipt));
                 $receipt['sent'] = true;
             }
             if (!($receipt['confirmation_sent'] ?? false)) {
                 $email = $receipt['customer']['email'];
                 $confirmation = Mail::to($email);
-                if (strcasecmp($email, self::ORDER_CC) !== 0) {
-                    $confirmation->cc(self::ORDER_CC);
+                if (strcasecmp($email, self::ORDER_BCC) !== 0) {
+                    $confirmation->bcc(self::ORDER_BCC);
                 }
                 $confirmation->send(new OrderConfirmation($receipt));
                 $receipt['confirmation_sent'] = true;
