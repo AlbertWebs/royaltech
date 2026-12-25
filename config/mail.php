@@ -16,7 +16,7 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
-    'orders_to' => env('ORDER_EMAIL', 'info@royaltech.co.ke'),
+    'orders_to' => env('ORDER_EMAIL'),
 
     /*
     |--------------------------------------------------------------------------

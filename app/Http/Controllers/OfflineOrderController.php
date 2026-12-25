@@ -8,6 +8,7 @@ use App\Models\Payment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Schema;
 
 class OfflineOrderController extends Controller
 {
@@ -74,10 +75,19 @@ class OfflineOrderController extends Controller
             if (in_array(config('mail.mailers.'.config('mail.default').'.transport'), ['array', 'log'], true)) {
                 throw new \RuntimeException('Set a delivery mailer for offline orders.');
             }
-            Mail::to(config('mail.orders_to'))->send(new OfflineOrder($receipt));
+            // Older configuration caches do not contain mail.orders_to.
+            $recipient = trim((string) config('mail.orders_to'));
+            if ($recipient === '' && Schema::hasTable('_site_settings')) {
+                $recipient = trim((string) (DB::table('_site_settings')->first()?->email_one ?? ''));
+            }
+            Mail::to($recipient ?: 'info@royaltech.co.ke')->send(new OfflineOrder($receipt));
             $receipt['sent'] = true;
         } catch (\Throwable $error) {
-            report($error);
+            logger()->error('Offline order email failed', [
+                'order_id' => $receipt['id'],
+                'mailer' => config('mail.default'),
+                'exception' => $error,
+            ]);
         }
 
         $request->session()->put('offline_order', $receipt);

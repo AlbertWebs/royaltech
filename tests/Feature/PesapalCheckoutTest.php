@@ -172,9 +172,20 @@ class PesapalCheckoutTest extends TestCase
         $this->assertSame(0, \Cart::getTotalQuantity());
     }
 
+    public function test_orders_use_the_hire_inbox_when_cached_config_has_no_order_recipient(): void
+    {
+        config(['services.pesapal.ipn' => null, 'mail.default' => 'smtp', 'mail.orders_to' => null]);
+        DB::statement('create table _site_settings (email_one text)');
+        DB::table('_site_settings')->insert(['email_one' => 'hire@example.org']);
+        $this->post(route('checkout-update'), self::DETAILS);
+        $this->post(route('offline.store'), ['reference' => session('pesapal_checkout.reference')]);
+
+        Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('hire@example.org'));
+    }
+
     public function test_email_retry_does_not_place_a_second_order(): void
     {
-        config(['services.pesapal.ipn' => null, 'mail.default' => 'log']);
+        config(['services.pesapal.ipn' => null, 'mail.default' => 'log', 'mail.orders_to' => '']);
         $this->post(route('checkout-update'), self::DETAILS);
         $reference = session('pesapal_checkout.reference');
         $this->post(route('offline.store'), compact('reference'));
@@ -184,6 +195,7 @@ class PesapalCheckoutTest extends TestCase
         $this->post(route('offline.retry', $reference))->assertRedirect(route('offline.receipt', $reference));
         $this->get(route('offline.receipt', $reference))->assertDontSee('Retry email');
         Mail::assertSent(OfflineOrder::class, 1);
+        Mail::assertSent(OfflineOrder::class, fn (OfflineOrder $mail) => $mail->hasTo('info@royaltech.co.ke'));
         $this->assertDatabaseCount('orders', 1);
     }
 
