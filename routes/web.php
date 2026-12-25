@@ -78,8 +78,9 @@ Route::get('/home', [App\Http\Controllers\ShopController::class, 'checkout'])->n
 Route::group(['prefix'=>'dashboard'], function(){
     Route::get('/', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::get('/order-history', [App\Http\Controllers\DashboardController::class, 'history'])->name('history');
-    Route::get('/order-history/{order}', [App\Http\Controllers\DashboardController::class, 'history_expand'])->name('history-with-order-number');
+    Route::get('/order-history/{order}', [App\Http\Controllers\DashboardController::class, 'history_expand'])->whereNumber('order')->name('history-with-order-number');
     Route::get('/transaction-history', [App\Http\Controllers\DashboardController::class, 'transaction'])->name('transaction');
+    Route::get('/profile', [App\Http\Controllers\DashboardController::class, 'profile'])->name('dashboard.profile');
     Route::post('/update-info', [App\Http\Controllers\DashboardController::class, 'update'])->name('update');
 });
 

@@ -49,7 +49,8 @@
             if (!response.ok) throw Error();
             const data = await response.json();
             $('#count').textContent = data.cartCount;
-            $('#total').textContent = 'KES ' + Number(data.cartTotal).toLocaleString('en-KE', {minimumFractionDigits: 2});
+            const total = $('#total');
+            if (total) total.textContent = 'KES ' + Number(data.cartTotal).toLocaleString('en-KE', {minimumFractionDigits: 2});
             confirmAddition(data);
         } catch {
             notify('Unable to confirm. Check your cart before retrying.');

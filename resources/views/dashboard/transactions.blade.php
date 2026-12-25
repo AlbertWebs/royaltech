@@ -1,64 +1,23 @@
-@extends('shop.master')
-
+@extends('dashboard.layout')
+@section('title', 'Transactions')
 @section('content')
-	<!-- Main Container  -->
-	<div class="main-container container">
-		<ul class="breadcrumb">
-			<li><a href="{{url('/')}}/"><i class="fa fa-home"></i></a></li>
-
-			<li><a href="{{url('/')}}/dashboard">My Account</a></li>
-            <li><a href="#">{{Auth::User()->name}}</a></li>
-            <li><a href="#">Transactions</a></li>
-		</ul>
-
-		<div class="row">
-			<!--Middle Part Start-->
-			<div class="col-sm-9" id="content">
-                <h2 class="title">Transactions</h2>
-				<div class="table-responsive">
-					<table class="table table-bordered table-hover">
-						<thead>
-							<tr>
-								<td class="text-center">Tranaction ID</td>
-                                <td class="text-center">Amount</td>
-								<td class="text-left">Order Number</td>
-								<td class="text-center">Transaction Date</td>
-								<td class="text-center">Status</td>
-								<td class="text-center">Tracking ID</td>
-								<td class="text-right">View Order</td>
-
-							</tr>
-						</thead>
-
-						<tbody>
-                            @foreach ($Transactions as $item)
-                            <tr>
-                                <td class="text-center">{{$item->transactionid}}</td>
-								<td class="text-center">{{$item->currency}} {{$item->amount}}</td>
-								<td class="text-center">#{{$item->order_id}}</td>
-								<td class="text-center">{{$item->created_at}}</td>
-                                <td class="{{ $item->status === 'Confirmed' ? 'text-success' : 'text-muted' }} text-center">
-                                    {{ $item->status }}
-                                </td>
-
-								<td class="text-center">{{$item->trackingid}}</td>
-
-								<td class="text-center"><a class="btn btn-info" title="" data-toggle="tooltip" href="{{url('/')}}/dashboard/order-history/{{$item->order_id}}" data-original-title="View"><i class="fa fa-eye"></i></a>
-								</td>
-							</tr>
-                            @endforeach
-
-						</tbody>
-					</table>
-				</div>
-			</div>
-			<!--Middle Part End-->
-			<!--Right Part Start -->
-			<aside class="col-sm-3 hidden-xs" id="column-right">
-				@include('dashboard.aside')
-			</aside>
-			<!--Right Part End -->
-		</div>
-	</div>
-	<!-- //Main Container -->
+<h1>Transactions</h1>
+<section class="panel">
+    @forelse ($payments as $payment)
+        <details>
+            <summary>
+                <strong>{{ $payment->currency }} {{ number_format($payment->amount, 2) }}</strong>
+                <span>{{ $payment->created_at ? \Illuminate\Support\Carbon::parse($payment->created_at)->format('d M Y') : '' }}</span>
+                @include('dashboard.status', ['status' => $payment->status])
+                <i class="fa fa-angle-down" aria-hidden="true"></i>
+            </summary>
+            <p>Transaction reference · {{ $payment->transactionid }}</p>
+            @if($payment->trackingid)<p>Tracking ID · {{ $payment->trackingid }}</p>@endif
+            @if($payment->order_id)<a href="{{ route('history-with-order-number', $payment->order_id) }}">View order #{{ $payment->order_id }}</a>@endif
+        </details>
+    @empty
+        <div class="empty"><i class="fa fa-credit-card" aria-hidden="true"></i><h3>No transactions yet</h3><p>Online payment activity will appear here.</p><a href="{{ route('history') }}">View orders</a></div>
+    @endforelse
+    @include('dashboard.pages', ['records' => $payments])
+</section>
 @endsection

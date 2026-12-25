@@ -1,79 +1,40 @@
-@extends('shop.master')
-
+@extends('dashboard.layout')
+@section('title', 'My account')
 @section('content')
-	<!-- Main Container  -->
-	<div class="main-container container">
-		<ul class="breadcrumb">
-			<li><a href="{{url('/')}}/"><i class="fa fa-home"></i></a></li>
-			<li><a href="#">Account</a></li>
-			<li><a href="{{url('/')}}/dashboard">My Account</a></li>
-            <li><a href="#">{{Auth::User()->name}}</a></li>
-		</ul>
-
-		<div class="row">
-			<!--Middle Part Start-->
-			<div class="col-sm-9" id="content">
-				<h2 class="title">My Account</h2>
-				<p class="lead">Hello, <strong>{{Auth::User()->name}}</strong> - To update your account information.</p>
-				<form>
-					<div class="row">
-						<div class="col-sm-6">
-							<fieldset id="personal-details">
-								<legend>Personal Details</legend>
-								<div class="form-group required">
-									<label for="input-firstname" class="control-label">Full Name</label>
-									<input type="text" class="form-control" id="input-firstname" placeholder="Full Name" value="{{Auth::User()->name}}" name="firstname">
-								</div>
-
-								<div class="form-group required">
-									<label for="input-email" class="control-label">E-Mail</label>
-									<input type="email" class="form-control" id="input-email" placeholder="E-Mail" value="{{Auth::User()->email}}" name="email">
-								</div>
-								<div class="form-group required">
-									<label for="input-telephone" class="control-label">Mobile</label>
-									<input type="tel" class="form-control" id="input-telephone" placeholder="Telephone" value="{{Auth::User()->mobile}}" name="telephone">
-								</div>
-
-							</fieldset>
-							<br>
-						</div>
-						<div class="col-sm-6">
-							<div class="col-sm-12">
-                                <fieldset id="address">
-                                    <legend>Payment Address</legend>
-                                    <div class="form-group">
-                                        <label for="input-company" class="control-label">Country</label>
-
-                                        <input type="text" class="form-control" id="input-company" placeholder="Company" value="{{Auth::User()->country}}" name="company">
-
-                                    </div>
-                                    <div class="form-group required">
-                                        <label for="input-address-1" class="control-label">Address </label>
-                                        <input type="text" class="form-control" id="input-address-1" placeholder="Address 1" value="{{Auth::User()->address}}" name="address">
-                                    </div>
-
-                                </fieldset>
-                            </div>
-						</div>
-					</div>
-
-
-
-
-					<div class="buttons clearfix">
-						<div class="pull-right">
-							<input type="submit" class="btn btn-md btn-primary" value="Save Changes">
-						</div>
-					</div>
-				</form>
-			</div>
-			<!--Middle Part End-->
-			<!--Right Part Start -->
-			<aside class="col-sm-3 hidden-xs" id="column-right">
-               @include('dashboard.aside')
-			</aside>
-			<!--Right Part End -->
-		</div>
-	</div>
-	<!-- //Main Container -->
+@php
+    $customer = auth()->user();
+    $names = collect(preg_split('/\s+/', trim($customer->name)))->filter();
+    $firstName = $names->first() ?: 'there';
+    $avatar = $names->take(2)->map(fn ($name) => mb_strtoupper(mb_substr($name, 0, 1)))->implode('');
+@endphp
+<section class="welcome">
+    <div class="eyebrow">My account</div>
+    <h1>Welcome back, <span>{{ $firstName }}!</span></h1>
+    <p>Track your orders, review payments and manage your details.</p>
+    <div class="actions">
+        <a class="button" href="{{ url('e-commerce') }}#catalog">Shop computers <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="{{ route('laptops-for-hire') }}"><i class="fa fa-laptop" aria-hidden="true"></i> Hire a laptop</a>
+    </div>
+</section>
+<div class="columns">
+    <section class="panel">
+        <div class="heading">
+            <h2>Recent orders <small>{{ $orderCount }}</small></h2>
+            @if($orderCount)<a href="{{ route('history') }}">View all <i class="fa fa-angle-right" aria-hidden="true"></i></a>@endif
+        </div>
+        @include('dashboard.orders')
+    </section>
+    <aside>
+        <section class="panel profile">
+            <div class="heading"><h2>My profile</h2><a href="{{ route('dashboard.profile') }}"><i class="fa fa-pencil" aria-hidden="true"></i> Edit</a></div>
+            <div class="identity">
+                <b class="avatar">{{ $avatar }}</b>
+                <div><strong>{{ $customer->name }}</strong><p>{{ $customer->email }}</p></div>
+            </div>
+            <p><i class="fa fa-phone" aria-hidden="true"></i>{{ $customer->mobile ?: 'No phone number saved' }}</p>
+            <p><i class="fa fa-map-marker" aria-hidden="true"></i>{{ collect([$customer->address, $customer->country])->filter()->implode(', ') ?: 'No address saved' }}</p>
+        </section>
+        <a class="support" href="{{ route('contact-us') }}"><i class="fa fa-comments-o" aria-hidden="true"></i><span><strong>Need help?</strong>Contact our team</span><i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+    </aside>
+</div>
 @endsection
