@@ -22,6 +22,7 @@ class CompanyPageTest extends TestCase
         $this->get('/our-projects')->assertOk()
             ->assertSeeInOrder(['Our Services', 'Our Projects', 'Guaranty Trust Bank', 'Muthaiga Golf Club', 'IEBC'])
             ->assertSee('data-fancybox="project-0"', false)
+            ->assertSee('Mwalimu Sacco')->assertSee('Conference laptop hire')->assertSee('Office workstations')
             ->assertSee(route('laptops-for-hire'));
 
         $this->get('/the-company')->assertOk()

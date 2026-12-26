@@ -78,9 +78,9 @@
         <span class="rent-tag">Center of Excellence</span>
         <h2>Laptop setups for our clients</h2>
         <div>
-            @foreach($projects as $client => $photos)
+            @foreach($projects as $client => $project)
                 @php
-                    $available = array_values(array_filter($photos, fn($file) => is_file(public_path('uploads/portfolio/'.$file))));
+                    $available = array_values(array_filter($project['photos'], fn($file) => is_file(public_path('uploads/portfolio/'.$file))));
                     $group = 'setup-'.$loop->index;
                 @endphp
                 @continue(!$available)
