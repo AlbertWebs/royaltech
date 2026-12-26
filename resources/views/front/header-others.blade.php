@@ -5,23 +5,30 @@
     background: #ffffff !important;
 }
 
-.header-others-white-bg .main-menu .navigation > li > a {
-    color: #222222 !important;
-    border: 1px solid rgba(29, 51, 92, 0.1) !important;
-    border-radius: 6px !important;
-    box-sizing: border-box !important;
-    transition: all 0.3s ease !important;
-    background: rgba(255, 255, 255, 0) !important;
-    padding: 33px 12px !important;
+.header-others-white-bg .main-menu .navigation > li > a,
+.main-header .sticky-header .main-menu .navigation > li > a {
+    color: #222 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
     font-weight: 600 !important;
 }
-
-.header-others-white-bg .main-menu .navigation > li:hover > a,
-.header-others-white-bg .main-menu .navigation > li.current > a {
+.header-others-white-bg .main-menu .navigation > li > a {
+    padding: 33px 12px !important;
+}
+.header-others-white-bg .main-menu .navigation > li:is(:hover, .current) > a,
+.main-header .sticky-header .main-menu .navigation > li:is(:hover, .current) > a {
     color: #1d335c !important;
-    border-color: rgba(29, 51, 92, 0.25) !important;
-    background: rgba(29, 51, 92, 0.05) !important;
-    box-shadow: 0 2px 8px rgba(29, 51, 92, 0.1) !important;
+    box-shadow: inset 0 -3px #1d335c !important;
+}
+.main-header .sticky-header .main-menu .navigation > li > a::before {
+    display: none !important;
+}
+.header-others-white-bg .main-menu .navigation > li > a:focus-visible,
+.main-header .sticky-header .main-menu .navigation > li > a:focus-visible {
+    outline: 2px solid #1d335c;
+    outline-offset: -4px;
 }
 
 .header-others-white-bg .outer-box .nav-btn {
