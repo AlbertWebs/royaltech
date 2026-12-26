@@ -142,7 +142,7 @@
         </div>
         {{-- <div class="sec-title centered">
             <div class="title">LATEST CASE STUDIES</div>
-            <h2>Reads Now Our Recent <br> Projects Studies</h2>
+            <h2>Our Projects</h2>
         </div> --}}
         <!--MixitUp Galery-->
         <div class="mixitup-gallery">
@@ -159,7 +159,7 @@
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/GT-1.jpeg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">Guaranty Trust Bank</a></h4>
+                                    <h4><a href="{{ route('projects') }}">Guaranty Trust Bank</a></h4>
                                     <div class="category">RoyalTech Computers LTD</div>
                                     <div class="category">Custom High Performance Laptops</div>
                                 </div>
@@ -178,7 +178,7 @@
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/g3.jpg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">Muthaiga Golf Club</a></h4>
+                                    <h4><a href="{{ route('projects') }}">Muthaiga Golf Club</a></h4>
                                     <div class="category">RoyalTech Computers LTD</div>
                                     <div class="category">Custom High Performance Laptops</div>
                                 </div>
@@ -198,7 +198,7 @@
                             <div class="overlay-box">
                                 <a href="{{url('/')}}/uploads/portfolio/index1.jpeg" data-fancybox="gallery" data-caption="" class="search-icon"><span class="icon flaticon-search"></span></a>
                                 <div class="content">
-                                    <h4><a href="#">IEBC Tallying Center 2022 General Elections</a></h4>
+                                    <h4><a href="{{ route('projects') }}">IEBC Tallying Center 2022 General Elections</a></h4>
                                     <div class="category">RoyalTech Computers LTD</div>
                                     <div class="category">Custom High Performance Laptops</div>
                                 </div>
@@ -212,7 +212,7 @@
 
             <center>
                 <div class="btn-box ">
-                    <a href="{{url('/')}}/laptops-for-hire#portfolio" class="theme-btn btn-style-three"><span class="txt"><span class="fa fa-laptop"></span> Learn More </span></a>
+                    <a href="{{ route('projects') }}" class="theme-btn btn-style-three"><span class="txt"><span class="fa fa-laptop"></span> Learn More </span></a>
                     {{-- <a href="{{url('/')}}/the-company" class="theme-btn btn-style-three"><span class="txt"><span class="fa fa-lightbulb-o"></span> Learn More</span></a>
                     <a href="{{url('/')}}/e-commerce" class="theme-btn btn-style-three"><span class="txt"><span class="fa fa-shopping-cart"></span> Shop Online</span></a> --}}
                 </div>

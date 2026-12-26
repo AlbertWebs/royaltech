@@ -33,6 +33,7 @@
             @endforeach
         </ul>
     </li>
-
-   
+    <li @class(['current' => request()->routeIs('projects')])>
+        <a href="{{ route('projects') }}" @if(request()->routeIs('projects')) aria-current="page" @endif>Our Projects</a>
+    </li>
 </ul>

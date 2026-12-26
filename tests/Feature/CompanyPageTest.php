@@ -19,6 +19,11 @@ class CompanyPageTest extends TestCase
         DB::statement('create table blogs (slung text, title text, created_at text)');
         DB::statement('create table _site_settings (id integer primary key)');
 
+        $this->get('/our-projects')->assertOk()
+            ->assertSeeInOrder(['Our Services', 'Our Projects', 'Guaranty Trust Bank', 'Muthaiga Golf Club', 'IEBC'])
+            ->assertSee('data-fancybox="project-0"', false)
+            ->assertSee(route('laptops-for-hire'));
+
         $this->get('/the-company')->assertOk()
             ->assertSee('Kennedy Kigen')
             ->assertSee('id="story"', false)

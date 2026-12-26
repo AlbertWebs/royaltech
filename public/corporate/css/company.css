@@ -168,3 +168,10 @@ body:has(.company-page) #ht-ctc-chat, .company-mobile { display: none; }
     .company-section-title { top: 12px; }
     .company-split > div:has(> .company-section-title) { display: contents; }
 }
+
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 32px; }
+.project-grid a[hidden] { display: none; }
+.company .project-grid a:not([hidden]) { position: relative; display: block; border-radius: 16px; overflow: hidden; }
+.project-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.project-grid span { position: absolute; bottom: 16px; left: 16px; background: #0d2546ed; color: white; padding: 6px 14px; border-radius: 20px; font-size: 13px; }
+.company .project-grid h2 { margin-top: 18px; font-size: 24px; letter-spacing: -.025em; }

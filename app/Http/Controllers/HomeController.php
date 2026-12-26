@@ -101,6 +101,14 @@ class HomeController extends Controller
         JsonLd::addImage(asset('uploads/Royaltech-Original-1.png'));
     }
 
+    public function projects()
+    {
+        $this->pageMetadata('Our Projects', 'See RoyalTech laptop hire setups for training, meetings and election tallying in Kenya.');
+        $projects = require resource_path('data/projects.php');
+
+        return view('front.projects', compact('projects'));
+    }
+
     public function company()
     {
         $title = 'About RoyalTech Computers Limited | Nairobi, Kenya';
