@@ -351,3 +351,8 @@ Route::group(['prefix' => '/webhooks'], function () {
 Route::get('export', [DemoController::class, 'export'])->name('exporting');
 Route::get('importExportView', [DemoController::class, 'importExportView']);
 Route::get('import', [DemoController::class, 'import']);
+
+Route::middleware('is_admin')->group(function () {
+    Route::get('admin/change-password', [\App\Http\Controllers\AdminPasswordController::class, 'edit'])->name('admin.password.edit');
+    Route::post('admin/change-password', [\App\Http\Controllers\AdminPasswordController::class, 'update'])->middleware('throttle:6,1')->name('admin.password.update');
+});

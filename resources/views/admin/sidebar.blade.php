@@ -305,6 +305,10 @@
                        class="block px-4 py-2.5 text-sm rounded-lg text-gray-400 hover:bg-indigo-600/10 hover:text-indigo-300 border border-transparent hover:border-indigo-500/20 transition-all duration-200 {{ request()->is('admin/SiteSettings') ? 'bg-indigo-600/10 text-indigo-300 border-indigo-500/30' : 'border-gray-700/10' }}">
                         <i class="fa fa-sliders mr-2"></i> System Settings
                     </a>
+                    <a href="{{ route('admin.password.edit') }}"
+                       class="block px-4 py-2.5 text-sm rounded-lg text-gray-400 hover:bg-indigo-600/10 hover:text-indigo-300 {{ request()->routeIs('admin.password.*') ? 'bg-indigo-600/10 text-indigo-300' : '' }}">
+                        <i class="fa fa-lock mr-2"></i> Change Password
+                    </a>
                     <a href="{{url('/')}}/admin/mailerSettings" 
                        class="block px-4 py-2.5 text-sm rounded-lg text-gray-400 hover:bg-indigo-600/10 hover:text-indigo-300 border border-transparent hover:border-indigo-500/20 transition-all duration-200 {{ request()->is('admin/mailerSettings') ? 'bg-indigo-600/10 text-indigo-300 border-indigo-500/30' : 'border-gray-700/10' }}">
                         <i class="fa fa-envelope mr-2"></i> Mailer Settings
@@ -369,7 +373,7 @@ function sidebarMenu() {
             @if(request()->is('admin/blog*') || request()->is('admin/addBlog*') || request()->is('admin/editBlog*'))
             blog: true,
             @endif
-            @if(request()->is('admin/SiteSettings*') || request()->is('admin/mailerSettings*') || request()->is('admin/credentials*') || request()->is('admin/logo-and-favicon*'))
+            @if(request()->routeIs('admin.password.*') || request()->is('admin/SiteSettings*') || request()->is('admin/mailerSettings*') || request()->is('admin/credentials*') || request()->is('admin/logo-and-favicon*'))
             settings: true,
             @endif
         },

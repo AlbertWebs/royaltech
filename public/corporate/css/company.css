@@ -144,3 +144,8 @@ body:has(.company-page) #ht-ctc-chat, .company-mobile { display: none; }
     .company-timeline li { grid-template-columns: 68px 1fr; }
     .company-section { padding-block: 46px; }
 }
+
+/* Keep company section headings in the document flow while scrolling. */
+.company-page .company :is(h1, h2, h3) {
+    position: static;
+}
