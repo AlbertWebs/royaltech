@@ -20,6 +20,7 @@
                     <div class="modcontent">
                         <ul class="menu">
                             <li><a href="{{url('/')}}/">Home</a></li>
+                            <li><a href="{{ route('laptops-for-hire') }}">Laptops for hire</a></li>
                             <li><a href="{{url('/')}}/contact-us">Contact Us</a></li>
                             <li><a href="{{url('/')}}/the-company">About Us</a></li>
                             <li><a href="{{ url('e-commerce') }}">Shop Online</a></li>
@@ -172,6 +173,7 @@
                 <li><a href="{{url('/')}}/privacy-policy">Privacy Policy</a></li>
                                     <li><a href="{{url('/')}}/terms-and-conditions">Terms and Conditions</a></li>
                                     <li><a href="{{url('/')}}/copyright">Copyright Statement</a></li>
+                                    <li><a href="{{ route('sitemap') }}">Sitemap</a></li>
                                 </ul>
                             </div>
                         </div>

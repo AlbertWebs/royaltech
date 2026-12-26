@@ -50,6 +50,10 @@
                             <div class="footer-widget links-widget">
                                 <h5>Quick Links</h5>
                                 <ul class="list-link two-columns">
+                                    <li><a href="{{ url('/') }}">Home</a></li>
+                                    @foreach (require resource_path('data/hire.php') as $hirePath => $equipmentLink)
+                                        <li><a href="{{ url($hirePath) }}">{{ ucfirst($equipmentLink['name']) }}s for hire</a></li>
+                                    @endforeach
                                     <?php $Ser = DB::table('services')->get(); ?>
                                     @foreach ($Ser as $ser)
                                     <li>
@@ -105,6 +109,7 @@
                 <li><a href="{{url('/')}}/privacy-policy">Privacy Policy</a></li>
                 <li><a href="{{url('/')}}/terms-and-conditions">Terms and Conditions</a></li>
                 <li><a href="{{url('/')}}/copyright">Copyright Statement</a></li>
+                <li><a href="{{ route('sitemap') }}">Sitemap</a></li>
             </ul>
         </div>
     </div>

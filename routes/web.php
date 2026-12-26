@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminsController;
 use App\Http\Controllers\PaymentsController;
 use App\Http\Controllers\OfflineOrderController;
 use App\Http\Controllers\DemoController;
+use App\Http\Controllers\SitemapController;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,6 +17,12 @@ use App\Http\Controllers\DemoController;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::permanentRedirect('/sitemap,.xml', '/sitemap.xml');
+Route::get('/sitemap-hire.xml', [SitemapController::class, 'hire']);
+Route::get('/sitemap-products.xml', [SitemapController::class, 'products']);
+Route::get('/sitemap-pages.xml', [SitemapController::class, 'pages']);
 
 Route::get('/home', function () {
     return view('welcome');
