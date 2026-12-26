@@ -165,6 +165,10 @@
                        class="block px-4 py-2.5 text-sm rounded-lg text-gray-400 hover:bg-indigo-600/10 hover:text-indigo-300 border border-transparent hover:border-indigo-500/20 transition-all duration-200 {{ request()->is('admin/products') && !request()->is('admin/addProduct') && !request()->is('admin/editProducts*') ? 'bg-indigo-600/10 text-indigo-300 border-indigo-500/30' : 'border-gray-700/10' }}">
                         <i class="fa fa-list mr-2"></i> All Products
                     </a>
+                    <a href="{{ route('admin.merchant.index') }}"
+                       class="block px-4 py-2.5 text-sm rounded-lg text-gray-400 hover:text-indigo-300 {{ request()->routeIs('admin.merchant.*') ? 'bg-indigo-600/10 text-indigo-300' : '' }}">
+                        <i class="fa fa-check-circle mr-2"></i> Google Merchant
+                    </a>
                     <a href="{{url('/')}}/admin/addProduct" 
                        class="block px-4 py-2.5 text-sm rounded-lg text-gray-400 hover:bg-indigo-600/10 hover:text-indigo-300 border border-transparent hover:border-indigo-500/20 transition-all duration-200 {{ request()->is('admin/addProduct') ? 'bg-indigo-600/10 text-indigo-300 border-indigo-500/30' : 'border-gray-700/10' }}">
                         <i class="fa fa-plus mr-2"></i> Add Product
@@ -361,7 +365,7 @@ function sidebarMenu() {
             @if(request()->is('admin/brands*') || request()->is('admin/addBrand*') || request()->is('admin/editBrands*'))
             brands: true,
             @endif
-            @if(request()->is('admin/products*') || request()->is('admin/addProduct*') || request()->is('admin/editProducts*'))
+            @if(request()->routeIs('admin.merchant.*') || request()->is('admin/products*') || request()->is('admin/addProduct*') || request()->is('admin/editProducts*'))
             products: true,
             @endif
             @if(request()->is('admin/services*') || request()->is('admin/addservice*') || request()->is('admin/editService*'))

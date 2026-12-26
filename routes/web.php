@@ -356,3 +356,9 @@ Route::middleware('is_admin')->group(function () {
     Route::get('admin/change-password', [\App\Http\Controllers\AdminPasswordController::class, 'edit'])->name('admin.password.edit');
     Route::post('admin/change-password', [\App\Http\Controllers\AdminPasswordController::class, 'update'])->middleware('throttle:6,1')->name('admin.password.update');
 });
+
+Route::middleware('is_admin')->prefix('admin/merchant')->name('admin.merchant.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\MerchantController::class, 'index'])->name('index');
+    Route::get('/export', [\App\Http\Controllers\MerchantController::class, 'export'])->name('export');
+    Route::patch('/{product}/identifiers', [\App\Http\Controllers\MerchantController::class, 'identifiers'])->name('identifiers');
+});

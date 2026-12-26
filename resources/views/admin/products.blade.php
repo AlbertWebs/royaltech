@@ -20,6 +20,7 @@
     </nav>
 </div>
 
+<div class="mb-4"><a class="text-indigo-600" href="{{ route('admin.merchant.index') }}">Google Merchant readiness →</a></div>
 <!-- Page Header -->
 <div class="mb-6 flex items-center justify-between">
     <div>
