@@ -286,7 +286,6 @@
 	</section>
 	<!-- End Technology Section -->
 
-    @include('front.news')
 
     @include('front.clients')
 
