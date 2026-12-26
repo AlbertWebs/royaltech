@@ -27,6 +27,7 @@ Route::get('/the-company', [App\Http\Controllers\HomeController::class, 'company
 Route::get('/contact-us', [App\Http\Controllers\HomeController::class, 'contact_us'])->name('contact-us');
 Route::get('/center-of-excellence/{slung}', [App\Http\Controllers\HomeController::class, 'center_of_excellence'])->name('center-of-excellence');
 Route::get('/laptops-for-hire', [App\Http\Controllers\HomeController::class, 'equipmentHire'])->name('laptops-for-hire');
+Route::get('/return-policy', [App\Http\Controllers\HomeController::class, 'return_policy'])->name('return-policy');
 Route::get('/copyright', [App\Http\Controllers\HomeController::class, 'copyright'])->name('copyright');
 Route::get('/terms-and-conditions', [App\Http\Controllers\HomeController::class, 'terms_and_conditions'])->name('terms-and-conditions');
 Route::get('/privacy-policy', [App\Http\Controllers\HomeController::class, 'privacy_policy'])->name('privacy-policy');

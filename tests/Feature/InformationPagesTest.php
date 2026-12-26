@@ -39,4 +39,12 @@ class InformationPagesTest extends TestCase
                 ->assertSee(route('copyright'))->assertSee('Print or save PDF');
         }
     }
+    public function test_return_policy_explains_faulty_returns_and_warranties(): void
+    {
+        $this->get('/return-policy')->assertOk()
+            ->assertSee('within 24 hours')
+            ->assertSee('warranty period specified')
+            ->assertSee('mailto:info@royaltech.co.ke')
+            ->assertSee('href="#request"', false);
+    }
 }

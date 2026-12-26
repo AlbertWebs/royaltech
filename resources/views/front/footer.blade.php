@@ -101,6 +101,7 @@
         <div class="footer-bottom-content">
             <div class="copyright">Copyright &copy; {{date('Y')}} by RoyalTech Computers Limited | All Rights Reserved.</div>
             <ul class="footer-nav">
+                <li><a href="{{ route('return-policy') }}">Return Policy</a></li>
                 <li><a href="{{url('/')}}/privacy-policy">Privacy Policy</a></li>
                 <li><a href="{{url('/')}}/terms-and-conditions">Terms and Conditions</a></li>
                 <li><a href="{{url('/')}}/copyright">Copyright Statement</a></li>

@@ -147,6 +147,15 @@ class HomeController extends Controller
         return $this->legalPage('Terms and Conditions', 'Read the terms and conditions for using RoyalTech’s products and services.', 'terms');
     }
 
+    public function return_policy()
+    {
+        $heading = 'Return Policy';
+        $description = 'How to request a return for faulty goods and make a warranty claim.';
+        $this->pageMetadata($heading, $description);
+
+        return view('front.return-policy', compact('heading', 'description'));
+    }
+
     public function copyright()
     {
         return $this->legalPage('Copyright Statement', 'Find out how you can use, share and reproduce content from this website.');

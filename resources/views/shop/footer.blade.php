@@ -168,7 +168,8 @@
                             <div class="column col-lg-6 col-md-12 col-sm-12 col-xs-12">
                                 <ul class="footer-nav">
 
-                                    <li><a href="{{url('/')}}/privacy-policy">Privacy Policy</a></li>
+                                    <li><a href="{{ route('return-policy') }}">Return Policy</a></li>
+                <li><a href="{{url('/')}}/privacy-policy">Privacy Policy</a></li>
                                     <li><a href="{{url('/')}}/terms-and-conditions">Terms and Conditions</a></li>
                                     <li><a href="{{url('/')}}/copyright">Copyright Statement</a></li>
                                 </ul>

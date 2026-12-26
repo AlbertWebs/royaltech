@@ -13,7 +13,7 @@ class MerchantController extends Controller
     {
         $products = Product::orderByDesc('id')->get()->map(fn ($product) => [
             'product' => $product,
-            'audit' => $feed->inspect($product, config('app.url')),
+            'audit' => $feed->inspect($product, config('merchant.storefront_url')),
         ]);
         $filter = $request->query('status', 'all');
         $counts = [
@@ -56,8 +56,8 @@ class MerchantController extends Controller
 
     public function export(MerchantFeed $feed)
     {
-        $base = config('app.url');
-        abort_unless(parse_url($base, PHP_URL_SCHEME) === 'https' && parse_url($base, PHP_URL_HOST), 422, 'Set APP_URL to the public HTTPS storefront URL before exporting.');
+        $base = config('merchant.storefront_url');
+        abort_unless(parse_url($base, PHP_URL_SCHEME) === 'https' && parse_url($base, PHP_URL_HOST), 422, 'Set MERCHANT_STOREFRONT_URL to the public HTTPS storefront URL before exporting.');
         $rows = Product::orderBy('id')->get()->map(fn ($p) => $feed->inspect($p, $base))
             ->filter(fn ($audit) => !$audit['issues'] && !$audit['warnings'])->pluck('row')->values();
 

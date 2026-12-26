@@ -18,6 +18,23 @@ class MerchantFeedTest extends TestCase
         $this->assertFalse($feed->validGtin('4006381333932'));
     }
 
+    public function test_export_uses_storefront_url_when_app_url_is_http(): void
+    {
+        config([
+            'app.url' => 'http://localhost',
+            'database.default' => 'merchant_test',
+            'database.connections.merchant_test' => ['driver' => 'sqlite', 'database' => ':memory:'],
+        ]);
+        \Illuminate\Support\Facades\DB::statement('create table products (id integer primary key)');
+        $response = (new \App\Http\Controllers\MerchantController)->export(new MerchantFeed);
+        $this->assertSame(200, $response->getStatusCode());
+        ob_start();
+        $response->sendContent();
+        $content = ob_get_clean();
+        $this->assertStringContainsString('image_link', $content);
+        $this->assertSame('https://royaltech.co.ke', config('merchant.storefront_url'));
+    }
+
     public function test_complete_product_maps_to_merchant_attributes(): void
     {
         $file = collect(glob(public_path('uploads/products/*')))->first(fn ($path) => is_file($path) && @getimagesize($path) && min(getimagesize($path)[0], getimagesize($path)[1]) >= 500);

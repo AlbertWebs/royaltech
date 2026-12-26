@@ -33,7 +33,8 @@
 <footer class="wrap">
     <span>© {{ date('Y') }} RoyalTech Computers Limited</span>
     <a href="{{ route('contact-us') }}">Contact us</a>
-    <a href="{{ route('privacy-policy') }}">Privacy policy</a>
+    <a href="{{ route('return-policy') }}">Return policy</a>
+                 <a href="{{ route('privacy-policy') }}">Privacy policy</a>
     <a href="{{ route('terms-and-conditions') }}">Terms and conditions</a>
 </footer>
 </body>

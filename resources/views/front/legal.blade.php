@@ -7,7 +7,7 @@
 @section('body-content')
 <nav aria-label="Legal documents" class="rt-tabs">
     <div class="rt-width">
-        @foreach (['privacy-policy' => 'Privacy Policy', 'terms-and-conditions' => 'Terms and Conditions', 'copyright' => 'Copyright'] as $route => $label)
+        @foreach (['return-policy' => 'Return Policy', 'privacy-policy' => 'Privacy Policy', 'terms-and-conditions' => 'Terms and Conditions', 'copyright' => 'Copyright'] as $route => $label)
             <a href="{{ route($route) }}" @if(request()->routeIs($route)) aria-current="page" @endif>{{ $label }}</a>
         @endforeach
     </div>
