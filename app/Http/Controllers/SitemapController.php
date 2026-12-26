@@ -76,7 +76,11 @@ class SitemapController extends Controller
     {
         $origin = self::ORIGIN;
 
-        return response()->view('sitemap', compact('entries', 'index', 'origin'), 200, [
+        // Keep the XML declaration out of Blade when PHP short tags are enabled.
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n"
+            .view('sitemap', compact('entries', 'index', 'origin'))->render();
+
+        return response($xml, 200, [
             'Content-Type' => 'application/xml; charset=UTF-8',
         ]);
     }

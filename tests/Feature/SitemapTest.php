@@ -23,6 +23,7 @@ class SitemapTest extends TestCase
     private function locations(string $path): array
     {
         $response = $this->get($path)->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+        $this->assertStringStartsWith('<?xml version="1.0" encoding="UTF-8"?>', $response->getContent());
         $xml = simplexml_load_string($response->getContent());
         $xml->registerXPathNamespace('s', 'http://www.sitemaps.org/schemas/sitemap/0.9');
 
