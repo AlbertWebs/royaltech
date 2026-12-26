@@ -152,7 +152,19 @@ body:has(.company-page) #ht-ctc-chat, .company-mobile { display: none; }
     .company-section { padding-block: 46px; }
 }
 
-/* Keep company section headings in the document flow while scrolling. */
-.company-page .company :is(h1, h2, h3) {
-    position: static;
+
+/* Titles remain visible until their containing section ends. */
+.company-section-title {
+    position: sticky;
+    top: 88px;
+    z-index: 2;
+    padding-block: 12px;
+    background: #f1f6fb;
+}
+.company-split > div:has(> .company-section-title) { align-self: stretch; }
+.company-offer .company-section-title { background: #0d2546; }
+.company-visit .company-section-title { background: #edf8f7; }
+@media (max-width: 991px) {
+    .company-section-title { top: 12px; }
+    .company-split > div:has(> .company-section-title) { display: contents; }
 }

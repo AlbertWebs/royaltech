@@ -62,8 +62,10 @@
             <figcaption><strong>Kennedy Kigen</strong>Founder &amp; Chief Consultant</figcaption>
         </figure>
         <div>
-            <div class="company-label">Our story</div>
+            <div class="company-section-title">
+                <div class="company-label">Our story</div>
             <h2 id="story-title">It started in Nairobi’s CBD</h2>
+            </div>
             <p>Kennedy Kigen founded RoyalTech to bring computers closer to the people who need them. He still leads the team that sources equipment, checks each order and coordinates delivery.</p>
             <ol class="company-timeline">
                 <li><time datetime="2019-08-06">2019</time><p>RoyalTech registered as a business on 6 August and opened its doors at Tembo House in Nairobi.</p></li>
@@ -75,8 +77,10 @@
 
     <section class="company-offer" aria-labelledby="company-services">
         <div class="company-wrap company-section">
-            <div class="company-label">What we do</div>
+            <div class="company-section-title">
+                <div class="company-label">What we do</div>
             <h2 id="company-services">How can we help?</h2>
+            </div>
             <div class="company-services">
                 <article>
                     <i class="fa fa-laptop" aria-hidden="true"></i>
@@ -102,8 +106,10 @@
 
     <section class="company-wrap company-section company-split company-values" aria-labelledby="values-title">
         <div>
-            <div class="company-label">Our principles</div>
+            <div class="company-section-title">
+                <div class="company-label">Our principles</div>
             <h2 id="values-title">What guides our work</h2>
+            </div>
         </div>
         <div>
             <details open>
@@ -124,8 +130,10 @@
     @if ($articles->isNotEmpty())
         <section class="company-wrap company-section company-split company-articles" aria-labelledby="articles-title">
             <div>
+                <div class="company-section-title">
                 <div class="company-label">From our blog</div>
                 <h2 id="articles-title">Latest articles</h2>
+            </div>
             </div>
             <div>
                 @foreach ($articles as $article)
@@ -146,8 +154,10 @@
     <section class="company-visit" aria-labelledby="visit-title">
         <div class="company-wrap company-section company-split">
             <div>
+                <div class="company-section-title">
                 <div class="company-label">Get in touch</div>
                 <h2 id="visit-title">Visit us in Nairobi</h2>
+            </div>
                 <p>Revlon Professional Plaza, 2nd Floor, Suite 1<br>Biashara Street, Nairobi CBD</p>
                 <a href="https://g.page/royaltech-computers-ltd?share">Get directions <i class="fa fa-location-arrow" aria-hidden="true"></i></a>
             </div>
