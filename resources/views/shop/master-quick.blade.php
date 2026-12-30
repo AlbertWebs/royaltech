@@ -3,6 +3,7 @@
 
 <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
 <head>
+    @include('partials.google-tag-manager')
     @include('partials.fonts')
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 

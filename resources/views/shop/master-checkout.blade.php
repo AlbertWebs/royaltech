@@ -2,6 +2,7 @@
 <html lang="en">
    <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
    <head>
+    @include('partials.google-tag-manager')
     @include('partials.fonts')
       <!-- Basic page needs
          ============================================ -->

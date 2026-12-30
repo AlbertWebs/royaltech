@@ -2,6 +2,7 @@
 <html lang="en">
    <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
    <head>
+    @include('partials.google-tag-manager')
     @include('partials.fonts')
       <!-- Basic page needs
          ============================================ -->
@@ -80,10 +81,6 @@
       <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10800260283"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
   gtag('config', 'AW-10800260283');
 </script>
     @vite('resources/css/typography.css')

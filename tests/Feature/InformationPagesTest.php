@@ -24,7 +24,7 @@ class InformationPagesTest extends TestCase
 
     public function test_contact_options_and_legal_navigation(): void
     {
-        $this->get('/contact-us')->assertOk()->assertSee('rt-contact-page')
+        $this->get('/contact-us')->assertOk()->assertSee('gtm.js?id=GTM-KD8ZMH8G')->assertSee('rt-contact-page')
             ->assertDontSee('Send us a message')->assertDontSee('#enquiry')->assertDontSee('/send-message')
             ->assertSee('https://wa.me/254724404935')->assertSee('mailto:sales@royaltech.co.ke')->assertSee('Get directions');
         $this->get('/copyright')->assertOk()->assertSee('footer back-links')->assertSee('Written permission');

@@ -30,7 +30,7 @@ class ShoppingCartTest extends TestCase
     public function test_cart_updates_and_checkout_use_all_units_for_shipping(): void
     {
         $this->getJson(route('add-to-cart', 1))->assertOk();
-        $this->get(route('cart.list'))->assertOk()->assertSee('1 item')->assertSee('KES 30,700.00');
+        $this->get(route('cart.list'))->assertOk()->assertSee('gtm.js?id=GTM-KD8ZMH8G')->assertSee('1 item')->assertSee('KES 30,700.00');
         $this->getJson(route('add-to-cart', 2))->assertOk();
 
         $this->postJson(route('updateCartQuantity', 1), ['quantity' => 1, 'step' => 1])

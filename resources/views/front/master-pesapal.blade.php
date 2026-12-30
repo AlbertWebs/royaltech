@@ -2,6 +2,7 @@
 <html>
 
 <head>
+    @include('partials.google-tag-manager')
     @include('partials.fonts')
 <meta charset="utf-8">
 <title>Laptops For Hire | Royal Tech Template | IT Solutions in Nairobi</title>
