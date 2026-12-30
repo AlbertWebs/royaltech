@@ -9,11 +9,20 @@ use Illuminate\Validation\ValidationException;
 
 class MerchantController extends Controller
 {
+    private function storefrontUrl(): string
+    {
+        // Older cached configurations may predate config/merchant.php.
+        $url = config('merchant.storefront_url');
+
+        return is_string($url) && trim($url) !== '' ? trim($url) : 'https://royaltech.co.ke';
+    }
+
     public function index(Request $request, MerchantFeed $feed)
     {
+        $base = $this->storefrontUrl();
         $products = Product::orderByDesc('id')->get()->map(fn ($product) => [
             'product' => $product,
-            'audit' => $feed->inspect($product, config('merchant.storefront_url')),
+            'audit' => $feed->inspect($product, $base),
         ]);
         $filter = $request->query('status', 'all');
         $counts = [
@@ -56,7 +65,7 @@ class MerchantController extends Controller
 
     public function export(MerchantFeed $feed)
     {
-        $base = config('merchant.storefront_url');
+        $base = $this->storefrontUrl();
         abort_unless(parse_url($base, PHP_URL_SCHEME) === 'https' && parse_url($base, PHP_URL_HOST), 422, 'Set MERCHANT_STOREFRONT_URL to the public HTTPS storefront URL before exporting.');
         $rows = Product::orderBy('id')->get()->map(fn ($p) => $feed->inspect($p, $base))
             ->filter(fn ($audit) => !$audit['issues'] && !$audit['warnings'])->pluck('row')->values();
