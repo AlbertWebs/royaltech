@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <meta name="google-site-verification" content="w9rh7AqhilXPg2hrmfn_KI9vTHq_jGLKdfu2nWA-PvY" />
     @include('partials.google-tag-manager')
     @include('partials.fonts')
 <meta charset="utf-8">
