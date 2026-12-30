@@ -343,11 +343,13 @@
             <div class="my-4 border-t border-gray-700/30"></div>
 
             <!-- Logout -->
-            <a href="{{url('/')}}/logout" 
-               class="flex items-center px-4 py-3 text-sm font-medium rounded-xl text-red-400 hover:bg-red-600/20 hover:text-red-300 hover:border-red-500/30 border border-gray-700/20 transition-all duration-200 group">
-                <i class="fa fa-sign-out mr-3 w-5 text-center group-hover:scale-110 transition-transform"></i> 
-                <span>Logout</span>
-            </a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-xl text-red-400 hover:bg-red-600/20 hover:text-red-300 hover:border-red-500/30 border border-gray-700/20 transition-all duration-200 group">
+                    <i class="fa fa-sign-out mr-3 w-5 text-center group-hover:scale-110 transition-transform"></i>
+                    <span>Logout</span>
+                </button>
+            </form>
         </div>
     </nav>
 </div>

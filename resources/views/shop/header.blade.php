@@ -33,7 +33,12 @@
                         @endif
                       </li>
                       @if(Auth::User())
-                       <li title="Logout" onclick="location='{{url('/')}}/logout'"><span href="{{url('/')}}/logout"><span class="fa fa-power-off"></span></span></li>
+                       <li>
+                           <form method="POST" action="{{ route('logout') }}">
+                               @csrf
+                               <button type="submit" aria-label="Sign out" title="Sign out" style="background:none;border:0;color:inherit"><span class="fa fa-power-off" aria-hidden="true"></span></button>
+                           </form>
+                       </li>
                       @endif
                       <li class="checkout"><a href="{{url('/')}}/e-commerce/shopping-cart/checkout" class="top-link-checkout" title="Checkout"><span >Checkout</span></a></li>
                       <li class="login"><a href="{{url('/')}}/e-commerce/shopping-cart" title="Shopping Cart"><span >Shopping Cart</span></a></li>

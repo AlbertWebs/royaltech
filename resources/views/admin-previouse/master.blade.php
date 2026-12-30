@@ -109,9 +109,12 @@
                                     <i class="fa fa-user-plus mr-3"></i> Add New User
                                 </a>
                                 <div class="border-t border-gray-100"></div>
-                                <a href="{{url('/')}}/logout" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                    <i class="fa fa-sign-out mr-3"></i> Logout
-                                </a>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="w-full text-left flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fa fa-sign-out mr-3"></i> Logout
+                                    </button>
+                                </form>
                             </div>
                         </div>
                     </div>

@@ -189,11 +189,13 @@
                                     <span>Visit Website</span>
                                 </a>
                                 <div class="border-t border-gray-100 my-2"></div>
-                                <a href="{{url('/')}}/logout" 
-                                   class="flex items-center px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors">
-                                    <i class="fa fa-sign-out w-5"></i>
-                                    <span>Logout</span>
-                                </a>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="w-full text-left flex items-center px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors">
+                                        <i class="fa fa-sign-out w-5"></i>
+                                        <span>Logout</span>
+                                    </button>
+                                </form>
                             </div>
                         </div>
                     </div>

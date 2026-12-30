@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Str;
 
+$defaultStore = env('CACHE_STORE', 'database');
+
 return [
 
     /*
@@ -15,7 +17,10 @@ return [
     |
     */
 
-    'default' => env('CACHE_STORE', 'database'),
+    'default' => $defaultStore,
+
+    // Legacy installations may lack the cache table. Keep throttling active.
+    'limiter' => env('CACHE_LIMITER', $defaultStore === 'database' ? 'file' : $defaultStore),
 
     /*
     |--------------------------------------------------------------------------

@@ -38,7 +38,7 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         Session::flash('message', "You have successfully logged out");
-        return redirect()->route('home');
+        return redirect('/');
     }
 
 
