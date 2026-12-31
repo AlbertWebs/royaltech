@@ -3,6 +3,7 @@
    <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
    <head>
     @include('partials.google-tag-manager')
+    @yield('purchase-conversion')
     @include('partials.fonts')
       <!-- Basic page needs -->
       <meta charset="utf-8">

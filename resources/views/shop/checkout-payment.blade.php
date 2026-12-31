@@ -3,6 +3,21 @@
 @section('page-title', 'Payment')
 @section('stage', 'Payment')
 
+@section('purchase-conversion')
+    @if ($payment?->status === 'Confirmed' && config('services.pesapal.environment') === 'live'
+        && auth()->check() && (string) auth()->id() === (string) $payment->user_id
+        && filled($payment->transactionid))
+        <script>
+            gtag('event', 'conversion', {
+                'send_to': 'AW-18665656419/Q0ugCP2QxNgdEOOgvcRF',
+                'value': {{ (float) $payment->amount }},
+                'currency': {{ Js::from($payment->currency) }},
+                'transaction_id': {{ Js::from($payment->transactionid) }}
+            });
+        </script>
+    @endif
+@endsection
+
 @section('content')
 <main class="basket">
     <div class="basket-wrap">

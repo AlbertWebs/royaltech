@@ -46,14 +46,17 @@ class PesapalCheckoutTest extends TestCase
 
     private function fakeGateway(): void
     {
+        $live = config('services.pesapal.environment') === 'live';
+        $host = $live ? 'pay.pesapal.com' : 'cybqa.pesapal.com';
+        $api = $live ? 'v3' : 'pesapalv3';
         Http::fake([
-            'https://cybqa.pesapal.com/pesapalv3/api/Auth/RequestToken' => Http::response(['status' => '200', 'token' => 'fake']),
-            '*/Transactions/SubmitOrderRequest' => function (Request $request) {
+            "https://$host/$api/api/Auth/RequestToken" => Http::response(['status' => '200', 'token' => 'fake']),
+            '*/Transactions/SubmitOrderRequest' => function (Request $request) use ($host) {
                 $this->reference = $request['id'];
 
                 return Http::response([
                     'status' => '200', 'order_tracking_id' => 'tracking', 'merchant_reference' => $this->reference,
-                    'redirect_url' => 'https://cybqa.pesapal.com/payment/fixture',
+                    'redirect_url' => "https://$host/payment/fixture",
                 ]);
             },
             '*/Transactions/GetTransactionStatus*' => fn () => Http::response([
@@ -98,8 +101,32 @@ class PesapalCheckoutTest extends TestCase
         $this->get($this->callbackUrl('pesapal.ipn'))->assertOk()->assertJson(['status' => 200]);
         $this->assertSame('Confirmed', Payment::first()->status);
         $this->assertSame(2, \Cart::getTotalQuantity());
-        $this->get($this->callbackUrl('paymentsuccess'))->assertOk()->assertSee('Payment confirmed');
+        $this->get($this->callbackUrl('paymentsuccess'))->assertOk()->assertSee('Payment confirmed')
+            ->assertDontSee("gtag('event', 'conversion'", false);
         $this->assertSame(0, \Cart::getTotalQuantity());
+    }
+
+    public function test_google_ads_purchase_uses_verified_live_payment_and_stable_reference(): void
+    {
+        config(['services.pesapal.environment' => 'live']);
+        $this->fakeGateway();
+        $label = 'AW-18665656419/Q0ugCP2QxNgdEOOgvcRF';
+        $this->post(route('checkout-update'), self::DETAILS)->assertRedirect(route('payment'));
+        $this->get(route('payment'))->assertOk()->assertDontSee($label);
+        $this->code = 0;
+        $this->get($this->callbackUrl('paymentsuccess'))->assertSee('Payment pending')->assertDontSee($label);
+        $this->code = 1;
+        foreach (['first visit', 'refresh'] as $visit) {
+            $response = $this->get($this->callbackUrl('paymentsuccess'))->assertOk();
+            $response->assertSeeInOrder(["gtag('config', 'AW-18665656419')", "gtag('event', 'conversion'",
+                $label, "'value': 61400", "'currency': 'KES'", "'transaction_id': '$this->reference'", '</head>'], false);
+            $this->assertSame(1, substr_count($response->getContent(), $label));
+        }
+        $this->actingAs(User::create(['name' => 'Another shopper', 'email' => 'other@example.org']));
+        $this->get($this->callbackUrl('paymentsuccess'))->assertOk()->assertDontSee($label);
+        $this->code = 3;
+        $this->actingAs(User::findOrFail(1));
+        $this->get($this->callbackUrl('paymentsuccess'))->assertSee('Payment reversed')->assertDontSee($label);
     }
 
     public function test_mismatched_or_unconfirmed_returns_do_not_clear_cart(): void
