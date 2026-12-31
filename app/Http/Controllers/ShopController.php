@@ -148,10 +148,23 @@ class ShopController extends Controller
 
 
 
-    public function quick_view($slung)
+    public function quick_view(Request $request, string $slung)
     {
-        $Products = DB::table('products')->where('slung',$slung)->get();
-        return view('shop.quick', compact('Products'));
+        $item = DB::table('products')->where('slung', $slung)->first();
+        abort_unless($item, 404);
+
+        // A copied link or a browser without fetch metadata gets the full product.
+        $embedded = $request->header('Sec-Fetch-Dest') === 'iframe'
+            && $request->header('Sec-Fetch-Site') === 'same-origin';
+        $response = $embedded
+            ? response()->view('shop.quick', compact('item'))
+            : redirect()->route('product', $item->slung);
+
+        return $response->withHeaders([
+            'Vary' => 'Sec-Fetch-Dest, Sec-Fetch-Site',
+            'Cache-Control' => 'private, no-store',
+            'X-Frame-Options' => 'SAMEORIGIN',
+        ]);
     }
 
     public function cart()

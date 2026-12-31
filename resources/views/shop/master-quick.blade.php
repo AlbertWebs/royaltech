@@ -1,86 +1,51 @@
-<!DOCTYPE html>
- <html lang="en">
-
-<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<!doctype html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="{{ route('product', $item->slung) }}">
+    <title>{{ $item->name }} | RoyalTech</title>
     @include('partials.google-tag-manager')
     @include('partials.fonts')
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-
-     <!-- Basic page needs
-	============================================ -->
-    <title>RoyalTech Market - E-commerce</title>
-    <meta charset="utf-8">
-    <meta name="keywords" content="" />
-    <meta name="author" content="Magentech">
-    <meta name="robots" content="index, follow" />
-    <!-- Mobile specific metas
-       ============================================ -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-	 <!-- Mobile specific metas
-	============================================ -->
-	 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-
-	 <!-- Favicon
-	============================================ -->
-    @include('favicon')
-
-
-     <!-- Libs CSS
-	============================================ -->
-
-
-{{--  --}}
-<link rel="stylesheet" href="{{asset('commerce/css/bootstrap/css/bootstrap.min.css')}}">
-<link href="{{asset('commerce/css/font-awesome/css/font-awesome.min.css')}}" rel="stylesheet">
-<link href="{{asset('commerce/js/datetimepicker/bootstrap-datetimepicker.min.css')}}" rel="stylesheet">
-<link href="{{asset('commerce/js/owl-carousel/owl.carousel.css')}}" rel="stylesheet">
-<link href="{{asset('commerce/css/themecss/lib.css')}}" rel="stylesheet">
-<link href="{{asset('commerce/js/jquery-ui/jquery-ui.min.css')}}" rel="stylesheet">
-<!-- Theme CSS
-   ============================================ -->
-<link href="{{asset('commerce/css/themecss/so_megamenu.css')}}" rel="stylesheet">
-<link href="{{asset('commerce/css/themecss/so-categories.css')}}" rel="stylesheet">
-<link href="{{asset('commerce/css/themecss/so-listing-tabs.css')}}" rel="stylesheet">
-<link href="{{asset('commerce/css/footer1.css')}}" rel="stylesheet">
-<link href="{{asset('commerce/css/header1.css')}}" rel="stylesheet">
-<link id="color_scheme" href="{{asset('commerce/css/theme.css')}}" rel="stylesheet">
-<link href="{{asset('commerce/css/responsive.css')}}" rel="stylesheet">
-{{--  --}}
-
-
-    @vite('resources/css/typography.css')
- </head>
-
- <body class="res layout-subpage">
-
-  @yield('content')
- <!-- Include Libs & Plugins
-	============================================ -->
- <!-- Placed at the end of the document so the pages load faster -->
- <script type="text/javascript" src="{{asset('commerce/js/jquery-2.2.4.min.js')}}"></script>
- <script type="text/javascript" src="{{asset('commerce/js/bootstrap.min.js')}}"></script>
- <script type="text/javascript" src="{{asset('commerce/js/owl-carousel/owl.carousel.js')}}"></script>
- <script type="text/javascript" src="{{asset('commerce/js/themejs/libs.js')}}"></script>
- <script type="text/javascript" src="{{asset('commerce/js/unveil/jquery.unveil.js')}}"></script>
- <script type="text/javascript" src="{{asset('commerce/js/countdown/jquery.countdown.min.js')}}"></script>
- <script type="text/javascript" src="{{asset('commerce/js/dcjqaccordion/jquery.dcjqaccordion.2.8.min.js')}}"></script>
- <script type="text/javascript" src="{{asset('commerce/js/datetimepicker/moment.js')}}"></script>
- <script type="text/javascript" src="{{asset('commerce/js/datetimepicker/bootstrap-datetimepicker.min.js')}}"></script>
- <script type="text/javascript" src="{{asset('commerce/js/jquery-ui/jquery-ui.min.js')}}"></script>
-
- <!-- Theme files
-============================================ -->
-
-
-<script type="text/javascript" src="{{asset('commerce/js/themejs/so_megamenu.js')}}"></script>
-<script type="text/javascript" src="{{asset('commerce/js/themejs/addtocart.js')}}"></script>
-<script type="text/javascript" src="{{asset('commerce/js/themejs/application.js')}}"></script>
-
+    <style>
+        * { box-sizing: border-box }
+        body { margin: 0; font: 500 14px/1.5 Montserrat, sans-serif; color: #1d315a; background: white }
+        main { display: grid; grid-template-columns: 46% 1fr; min-height: 100vh; align-items: center }
+        section { min-width: 0; padding: clamp(18px, 3.5vw, 40px) }
+        .gallery { text-align: center }
+        #photo { width: 100%; height: clamp(180px, 50vh, 370px); object-fit: contain }
+        .thumbs { display: flex; justify-content: center; gap: 8px; margin-top: 16px }
+        button, input { font: inherit; color: inherit }
+        button { cursor: pointer; background: white; border-radius: 9px; border: 1px solid #d6deeb }
+        .thumbs button { padding: 4px; width: min(22%, 62px); aspect-ratio: 1 }
+        .thumbs img { display: block; width: 100%; height: 100%; object-fit: contain }
+        .thumbs [aria-pressed=true] { border-color: #007571; box-shadow: 0 0 0 1px #007571 }
+        .details { background: #f5f8fc; align-self: stretch; display: flex; flex-direction: column; justify-content: center; overflow-wrap: anywhere }
+        .status { font-size: 12px; font-weight: 700; color: #973524 }
+        .available { color: #006959 }
+        h1 { font-size: clamp(19px, 2.65vw, 28px); line-height: 1.3; letter-spacing: -.025em; margin: 10px 0 }
+        .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px }
+        strong { font-size: 23px }
+        del, dt { color: #56657b }
+        dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 16px; padding: 14px 0; border-block: 1px solid #dae2ed }
+        dd { margin: 0; font-weight: 600 }
+        form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+        input, form button { height: 46px; border-radius: 9px; padding: 0 10px }
+        input { width: 72px; border: 1px solid #bec9da }
+        form button { flex: 1; background: #1d315a; border: 0; color: white; font-weight: 700 }
+        form button:hover { background: #0a6467 }
+        form button:disabled { opacity: .7; cursor: wait }
+        a { display: block; margin-top: 16px; color: #006965; font-weight: 700; text-underline-offset: 4px }
+        [role=alert] { color: #943321; margin-bottom: 0 }
+        @media (max-width: 600px) {
+            main { grid-template-columns: 1fr }
+            #photo { height: 28vh }
+            .thumbs button { max-width: 48px }
+        }
+    </style>
+</head>
+<body>
+    @yield('content')
 </body>
-
-
 </html>
-
-
